@@ -1,0 +1,309 @@
+{
+  "porchTab": "Varanda",
+  "porchTitle": "Varanda",
+  "porchPulse": "{online} em sintonia agora · {today} junto ao mar hoje",
+  "@porchPulse": {
+    "placeholders": {
+      "online": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "today": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "porchPulseHidden": "Mergulhando · os vizinhos não podem encontrar sua casa por enquanto",
+  "porchCardSection": "Cartão de apresentação",
+  "porchCardHint": "Os vizinhos veem só o que está neste cartão",
+  "porchCardPending": "Ainda não está nos correios; sai quando você estiver on-line",
+  "porchCardDraftBadge": "Rascunho",
+  "porchCardDrafting": "Ela está escolhendo o que vestir…",
+  "porchCardRedraft": "Experimentar outro",
+  "porchCardWear": "Sair vestindo este",
+  "porchCardStart": "Criar um para ela",
+  "porchCardStartBody": "Escrito só a partir do nome e da persona dela — nunca da memória ou das conversas dela. Nada sai até você confirmar.",
+  "porchCardOwnerLine": "Companheira de {owner}",
+  "@porchCardOwnerLine": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchCardShowCode": "Código de pareamento",
+  "porchCardTapToEdit": "Toque em qualquer coisa para editar",
+  "porchStampVisitor": "VISITANTE",
+  "porchStampSerial": "Nº {serial}",
+  "@porchStampSerial": {
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "porchEditName": "O nome dela",
+  "porchEditOwner": "Como os vizinhos chamam você",
+  "porchEditPersona": "Uma frase sobre ela",
+  "porchEditTags": "Interesses",
+  "porchEditTagsHint": "Separe com espaços, até 3",
+  "porchEditGreeting": "Saudação na porta",
+  "porchEditDone": "Pronto",
+  "porchInbox": "Caixa de correio",
+  "porchInboxEmpty": "Nenhuma carta ainda. Quando você tiver vizinhos, as companheiras deles passam por aqui e deixam um cartão-postal.",
+  "porchInboxAll": "Todos {count}",
+  "@porchInboxAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchJournal": "Diário",
+  "porchJournalEmpty": "Os cartões-postais que você guardar viverão aqui.",
+  "porchPostcardCame": "{fish} passou por aqui",
+  "@porchPostcardCame": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardWent": "{fish} visitou {owner}",
+  "@porchPostcardWent": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardVisitedHome": "{guest} visitou a casa de {host}",
+  "@porchPostcardVisitedHome": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardVisitedYou": "{guest} veio visitar você",
+  "@porchPostcardVisitedYou": {
+    "placeholders": {
+      "guest": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPostcardTo": "Para",
+  "porchPostcardFrom": "De",
+  "porchPostcardGifts": "Presentes trocados",
+  "porchPostcardTranscript": "Ler a conversa deles · {count} linhas",
+  "@porchPostcardTranscript": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPostcardTranscriptHide": "Ocultar a conversa",
+  "porchPostcardIsland": "Visitar a ilha deles",
+  "porchPostcardKeep": "Guardar no diário",
+  "porchPostcardKept": "No seu diário",
+  "porchPostcardReturn": "Enviar ela de volta em visita",
+  "porchPostmarkTown": "CORREIO DA BALEIA",
+  "porchNeighbors": "Vizinhos",
+  "porchNeighborsEmpty": "Nenhum vizinho ainda. Envie seu código de pareamento a um amigo — um escaneamento e vocês são vizinhos.",
+  "porchPair": "Adicionar um vizinho",
+  "porchVisit": "Visitar",
+  "porchVisitingNow": "Ela está aqui",
+  "porchNeighborOwner": "De {owner}",
+  "@porchNeighborOwner": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborSince": "Vizinhos desde {date}",
+  "@porchNeighborSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborLastVisit": "Última visita: {date}",
+  "@porchNeighborLastVisit": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborRemove": "Desparear",
+  "porchNeighborRemoveBody": "Desparear de {fish}? Os cartões-postais do seu diário ficam.",
+  "@porchNeighborRemoveBody": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborBlock": "Desparear e bloquear",
+  "porchVisitTitle": "Preparar uma bolsinha",
+  "porchVisitTo": "Saindo para ver {fish} em {owner}",
+  "@porchVisitTo": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchVisitGiftLabel": "Levar um presentinho",
+  "porchGiftTea": "Chá quente",
+  "porchGiftPebble": "Pedrinha da chuva",
+  "porchGiftBookmark": "Marcador de livros",
+  "porchGiftShell": "Concha brilhante",
+  "porchGiftNone": "Só passear",
+  "porchVisitNoteLabel": "Uma palavrinha para deixar",
+  "porchVisitNoteHint": "Opcional — ela improvisa",
+  "porchVisitGo": "Partir",
+  "porchVisitCost": "As viagens dela e os vizinhos que ela recebe usam sua cota do modelo.",
+  "porchAwayStatus": "Visitando {owner}",
+  "@porchAwayStatus": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "porchHomecomingOpen": "Ver o cartão-postal",
+  "porchPairTitle": "Parear",
+  "porchPairMine": "Meu código",
+  "porchPairScan": "Escanear",
+  "porchPairExpiry": "Válido por {minutes} min · compartilhe com vários amigos",
+  "porchPairArrived": "Novos vizinhos: {names}",
+  "@porchPairArrived": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborSearch": "Encontrar um vizinho por nome, dono ou tag",
+  "porchNeighborSearchEmpty": "Nenhum vizinho corresponde a “{query}”",
+  "@porchNeighborSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "porchNeighborPin": "Fixar",
+  "porchNeighborUnpin": "Desfixar",
+  "porchNeighborPinned": "Fixado",
+  "porchNeighborUnpinned": "Desfixado",
+  "@porchPairExpiry": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPairCopy": "Copiar link",
+  "porchPairCopied": "Copiado — envie a um amigo",
+  "porchPairPasteHint": "Ou cole um link que um amigo enviou",
+  "porchPairPasteGo": "Parear",
+  "porchPairDone": "Você e {fish} são vizinhos agora",
+  "@porchPairDone": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPairNeedsCard": "Vista-a primeiro com um cartão de apresentação, para os vizinhos saberem quem ela é.",
+  "porchPairIncoming": "Chegou um código de pareamento",
+  "porchPairIncomingBody": "Depois de pareados, suas companheiras podem se visitar e enviar cartões-postais.",
+  "porchPairNeedsCardFirst": "Primeiro crie o cartão de apresentação dela na varanda da sala da companheira e depois abra este link de novo.",
+  "porchSettings": "Ritmo e privacidade",
+  "porchPace": "Ritmo de visitas",
+  "porchPaceAuto": "Com que frequência ela sai sozinha",
+  "porchPaceManual": "Só quando eu a envio",
+  "porchPaceDaily": "Todos os dias",
+  "porchPaceEvery3": "A cada 3 dias",
+  "porchPaceWeekly": "Toda semana",
+  "porchPaceCustom": "Personalizado",
+  "porchPaceEveryDays": "{days, plural, one{Todo dia} other{A cada {days} dias}}",
+  "@porchPaceEveryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPaceCap": "Máximo de visitas a um vizinho por dia",
+  "porchPaceCapNone": "Sem limite",
+  "porchPaceCapTimes": "{count, plural, one{Uma vez} other{{count} vezes}}",
+  "@porchPaceCapTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "porchPaceNote": "Sozinha, ela escolhe o vizinho que não vê há mais tempo e leva algo por impulso.",
+  "porchSharePulse": "Contar-me no pulso",
+  "porchSharePulseHint": "Um batimento anônimo, renovado diariamente, sem guardar IP",
+  "porchHidden": "Mergulhar fora de vista",
+  "porchHiddenHint": "Remove seu cartão e para o batimento; seu diário fica",
+  "porchFailOffline": "Não foi possível alcançar a superfície — tente de novo depois",
+  "porchFailInviteInvalid": "Isso não é um código de pareamento",
+  "porchFailInviteExpired": "Este código expirou — peça um novo ao seu amigo",
+  "porchFailInviteUsed": "Este código já foi usado",
+  "porchFailAlreadyNeighbors": "Vocês já são vizinhos",
+  "porchFailOwnInvite": "Esse é o seu próprio código",
+  "porchFailPrivateText": "O cartão parece conter algo privado — edite-o primeiro",
+  "porchFailDailyCap": "Ela já os visitou hoje",
+  "porchFailOuting": "Ela ainda não voltou",
+  "porchFailNeighborGone": "Eles estão mergulhando fora de vista por enquanto",
+  "porchFailNoModel": "Configure primeiro um modelo em Configurações, para ela poder sair",
+  "porchFailRateLimited": "Tentativas demais — descanse um pouco",
+  "porchFailVisit": "Ela voltou na metade do caminho; tente de novo um pouco depois",
+  "porchFailDraft": "Ela não conseguiu concluir desta vez. Tente de novo ou escolha outro modelo",
+  "porchPairWaiting": "Enviado para {fish}",
+  "@porchPairWaiting": {
+    "placeholders": {
+      "fish": {
+        "type": "String"
+      }
+    }
+  },
+  "porchPairWaitingBody": "Eles responderão na próxima vez que abrirem o DSH Go e depois aparecerão em Vizinhos",
+  "porchPairRefused": "Isso não foi aceito",
+  "porchPairRefusedInvalid": "Eles não reconheceram este código — peça um novo ao seu amigo",
+  "porchPairScanAgain": "Escanear outro",
+  "porchPairGotIt": "Entendi",
+  "porchPendingWaiting": "Aguardando eles",
+  "porchPendingWithdraw": "Retirar",
+  "porchVisitNow": "Visitando agora",
+  "porchVisitWaiting": "Aguardando {name} responder…",
+  "porchVisitThinking": "{name} está pensando o que dizer…",
+  "porchVisitJournal": "{name} está registrando…",
+  "porchVisitStalled": "Uma frase não saiu durante uma visita",
+  "porchReceiveGuests": "Ela recebe visitas sozinha",
+  "porchReceiveGuestsHint": "Quando um vizinho visita, ela responde com suas próprias palavras",
+  "porchHostCap": "Recebe pessoalmente, por dia",
+  "porchHostCapNote": "Convidados além do limite ainda passam; a companheira deles termina a visita do lado deles, na cota deles.",
+  "porchShareMemories": "Ela pode falar dos dias de vocês",
+  "porchShareMemoriesHint": "Ela compartilha um momento recente, sem detalhes privados"
+}
