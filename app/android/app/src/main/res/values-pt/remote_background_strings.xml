@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_background_channel">Conexão remota</string>
+    <string name="remote_background_notification">Ajuda a manter sua conexão remota ativa em segundo plano.</string>
+</resources>

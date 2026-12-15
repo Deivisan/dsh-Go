@@ -4051,6 +4051,7 @@
   "localeSystem": "Sistema",
   "localeZh": "简体中文",
   "localeEn": "English",
+  "localePt": "Português (Brasil)",
   "localEnvChooseTitle": "Onde o DSH deve ser executado?",
   "localEnvChooseMessage": "Você pode alterar isso mais tarde em Configurações",
   "localEnvThisPhoneDetail": "{storage} Armazenamento em MB · {memory} Memória MB",

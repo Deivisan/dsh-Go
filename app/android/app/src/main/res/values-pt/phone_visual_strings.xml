@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_log_coordinate">Gesto de coordenada %1$s · %2$s</string>
+    <string name="phone_confirm_coordinate_long">Pressionar e segurar (%2$s, %3$s) na captura de tela em “%1$s”</string>
+    <string name="phone_confirm_coordinate_swipe">Deslizar de (%2$d,%3$d) para (%4$d,%5$d) em “%1$s”, por %6$d ms</string>
+    <string name="phone_status_coordinate">Executar um gesto na captura de tela</string>
+</resources>

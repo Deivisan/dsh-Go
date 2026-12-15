@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_prompt_allow_visual">Permitir toques visuais neste escopo para esta tarefa</string>
+    <string name="phone_confirm_visual_main">Permitir que esta tarefa use toques por captura de tela em alvos comuns claramente identificados na janela atual de “%1$s”? Alvos desconhecidos ou sensíveis ainda exigem confirmação individual.</string>
+    <string name="phone_confirm_visual_background">Permitir que esta tarefa use toques por captura de tela em alvos comuns claramente identificados no escopo atual da tarefa em segundo plano de “%1$s”? Alvos desconhecidos ou sensíveis ainda exigem confirmação individual. Este cartão não inclui a captura de tela original.</string>
+</resources>

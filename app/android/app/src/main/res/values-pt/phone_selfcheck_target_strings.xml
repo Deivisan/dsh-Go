@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_selfcheck_target_title">Verificação local do celular</string>
+    <string name="phone_selfcheck_target_tap">Incrementar contador de teste</string>
+    <string name="phone_selfcheck_target_input">Teste de substituição de texto fixo</string>
+    <string name="phone_selfcheck_target_pattern">Padrão de pixel de teste local</string>
+</resources>

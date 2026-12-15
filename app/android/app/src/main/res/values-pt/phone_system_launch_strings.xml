@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_system_start_attempted">Tentativa de %1$s. Verifique a tela real; uma chamada de sistema retornada não confirma a conclusão.</string>
+    <string name="phone_system_start_rejected">Tentativa de %1$s, mas a chamada de sistema falhou. Verifique o estado real antes de tentar novamente.</string>
+    <string name="phone_system_review_notice">Verifique se a ação original foi concluída. Se não foi, conclua você mesmo e toque em Continuar. O DSH não enviará o pedido original novamente.</string>
+    <string name="phone_system_review_unavailable">A revisão manual está indisponível. O pedido original foi tentado e não será repetido; verifique a tela de destino diretamente.</string>
+    <string name="phone_system_review_timeout">A revisão manual expirou. O resultado real da ação original ainda é desconhecido; verifique você mesmo antes de qualquer outro pedido.</string>
+    <string name="phone_system_review_continued">Você tocou em Continuar. Use a tela atual para verificar o estado; o pedido original não foi enviado novamente.</string>
+    <string name="phone_system_handler_unconfirmed">A leitura posterior da tela não confirmou o handler planejado em primeiro plano; a ação não será repetida.</string>
+    <string name="phone_system_attempt_stopped">%1$s (tentado; interrompido depois)</string>
+    <string name="phone_system_choose_handler">Escolher um app</string>
+    <string name="phone_system_unknown_app">App desconhecido</string>
+    <string name="phone_system_confirm_unknown">O app responsável é desconhecido. Permitir esta operação (%1$s)?</string>
+    <string name="phone_system_intent_unavailable">Esta ação do sistema não pôde ser preparada. Nenhum pedido foi enviado.</string>
+</resources>

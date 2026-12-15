@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_gate_checking">Conectando o canal da tela de fundo…</string>
+    <string name="background_setup_old_service">Um serviço de fundo antigo, anterior a uma atualização do app, ainda está em execução e não pôde ser substituído. Pare o serviço do DSH Go no Shizuku e reconecte.</string>
+    <string name="background_setup_bind_timeout">A conexão com o Shizuku expirou. Verifique se ele está em execução e reconecte.</string>
+    <string name="background_setup_unbind_wait">A conexão antiga ainda está fechando. Reconecte em instantes.</string>
+    <string name="background_setup_unbind_failed">Não foi possível liberar a conexão antiga. Reinicie o serviço do DSH Go no Shizuku.</string>
+    <string name="background_setup_bind_failed">Não foi possível conectar ao serviço de fundo do Shizuku. Reconecte.</string>
+</resources>

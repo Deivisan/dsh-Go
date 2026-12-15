@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_background_cleanup_busy">A tela de fundo está terminando. Tente novamente em instantes.</string>
+</resources>
