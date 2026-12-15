@@ -1,0 +1,101 @@
+{
+  "workshopMinePublish": "Enviar",
+  "workshopMinePublishHint": "Aparece em Explorar depois de aprovado",
+  "workshopMineCreatorStats": "Estatísticas do criador",
+  "workshopMineCreatorWorks": "Obras aprovadas",
+  "workshopMineCreatorDownloads": "Instalações totais",
+  "workshopMineCreatorLikes": "Curtidas totais",
+  "workshopMineSignInTitle": "Os envios pertencem a uma conta do GitHub",
+  "workshopMineSignInMessage": "Entre para ver o que você enviou.",
+  "workshopMineConsentTitle": "Mais uma etapa",
+  "workshopMineConsentMessage": "A Oficina verifica quem você é com seu login do GitHub. Concorde com isso para ver seus envios.",
+  "workshopMineConsentAction": "Ver detalhes",
+  "workshopMineEmptyTitle": "Nenhum envio ainda",
+  "workshopMineEmptyMessage": "Fez um pet ou uma companheira? Envie-o para outros usarem.",
+  "workshopMineEmptyFiltered": "Nada com este status",
+  "workshopMineLoadFailed": "Não foi possível carregar seus envios",
+  "workshopMineStale": "Não foi possível obter o mais recente. Mostrando o que foi carregado antes.",
+  "workshopMineLoadMore": "Carregar mais",
+  "workshopMineStatusPending": "Em revisão",
+  "workshopMineStatusApproved": "Aprovado",
+  "workshopMineStatusRejected": "Rejeitado",
+  "workshopMineStatusWithdrawn": "Retirado",
+  "workshopMineStatusDraft": "Rascunho",
+  "workshopMineDetailTitle": "Envio",
+  "workshopMineRefreshOne": "Atualizar este",
+  "workshopMineAboutPending": "Enviado e aguardando revisão. Aparece em Explorar depois de aprovado.",
+  "workshopMineAboutApproved": "Aprovado. Explorar mostra se está público agora.",
+  "workshopMineAboutRejected": "Não aprovado.",
+  "workshopMineAboutWithdrawn": "Retirado. Isso não pode ser desfeito.",
+  "workshopMineAboutDraft": "O arquivo ainda não terminou o upload, então não está em revisão.",
+  "workshopMineReviewReason": "Nota do revisor",
+  "workshopMineWithdrawReason": "Motivo da retirada",
+  "workshopMineWithdrawReasonHint": "Por exemplo: arquivo errado, quer alterá-lo primeiro",
+  "workshopMineCreatedAt": "Enviado em",
+  "workshopMineUpdatedAt": "Atualizado em",
+  "workshopMineDetailStale": "Não foi possível atualizar este. Mostrando o status carregado antes.",
+  "workshopMineAccountChanged": "A conta mudou",
+  "workshopMineAccountChangedMessage": "Este envio pertence à conta anterior e não é mais mostrado.",
+  "workshopMineWithdraw": "Retirar",
+  "workshopMineWithdrawConfirmTitle": "Retirar este envio?",
+  "workshopMineWithdrawConfirmMessage": "Isso não pode ser desfeito. Se “{title}” já estiver público, ninguém poderá baixar esta versão, e o mesmo número de versão não poderá ser publicado de novo.",
+  "@workshopMineWithdrawConfirmMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMineWithdrawConfirm": "Retirar",
+  "workshopMineWithdrawing": "Retirando…",
+  "workshopMineWithdrawDone": "Envio retirado",
+  "workshopMineWithdrawUnknown": "Não se sabe se foi retirado. Verifique o resultado primeiro; não retire de novo ainda.",
+  "workshopMineWithdrawQuery": "Verificar resultado",
+  "workshopMineWithdrawStill": "Ainda não foi retirado. Você pode retirá-lo de novo se ainda quiser.",
+  "workshopMineWithdrawReconciled": "Agora está retirado.",
+  "workshopMineReasonEmpty": "Escreva um motivo primeiro.",
+  "workshopMineReasonTooLong": "No máximo {max} caracteres. É longo demais.",
+  "@workshopMineReasonTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopMineReasonBadChars": "Contém caracteres que não podem ser usados. Remova-os e tente de novo.",
+  "workshopMineReasonRejected": "Este motivo não foi aceito. Altere-o e tente de novo.",
+  "workshopReportTarget": "{title} · {version}",
+  "@workshopReportTarget": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReportReason": "Motivo",
+  "workshopReportReasonHint": "O que há de errado, p. ex. infração ou conteúdo inadequado",
+  "workshopReportNote": "Um revisor vai analisar esta denúncia. Denunciar não remove o item por si só.",
+  "workshopReportSubmit": "Enviar denúncia",
+  "workshopReportSending": "Enviando…",
+  "workshopReportDone": "Denúncia recebida. Um revisor vai analisá-la.",
+  "workshopReportSignInTitle": "Denunciar exige uma conta do GitHub",
+  "workshopReportSignInMessage": "Entre para enviar uma denúncia.",
+  "workshopReportConsentMessage": "A Oficina verifica quem você é com seu login do GitHub. Concorde com isso para denunciar.",
+  "workshopReportUnknownTitle": "Não se sabe se chegou",
+  "workshopReportUnknownMessage": "A última denúncia pode ou não ter sido recebida, e não há como verificar. Enviar de novo pode criar uma duplicata.",
+  "workshopReportUnknownOther": "Aquela denúncia era sobre {id} {version}.",
+  "@workshopReportUnknownOther": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "workshopReportUnknownAgain": "Entendi, escrever de novo"
+}

@@ -1,0 +1,67 @@
+{
+  "linuxTitle": "Ambiente Linux",
+  "linuxSubtitle": "Execute gh, Python, git e outras ferramentas de linha de comando neste telefone",
+  "linuxSwitch": "Ativar o Linux",
+  "linuxStatus": "Status",
+  "linuxFirstHint": "A primeira inicialização baixa um sistema base de ~3,5 MB (1–2 min). Depois disso, inicia em segundos.",
+  "linuxMemoryNote": "Usa ~100 MB+ extras de memória enquanto ativo. Desligar libera essa memória, e será preciso reabrir o app para ativá-lo de novo.",
+  "linuxStateOn": "Ativado",
+  "linuxStateOff": "Desativado",
+  "linuxStateInstalling": "Preparando",
+  "linuxStateStopping": "Desligando",
+  "linuxStateFailed": "Falhou",
+  "linuxStateUnavailable": "Indisponível",
+  "linuxStageDownload": "Baixando o sistema base",
+  "linuxStageDisk": "Preparando discos",
+  "linuxStageBoot": "Iniciando",
+  "linuxStageTools": "Instalando ferramentas",
+  "linuxEngineOffline": "O mecanismo no aparelho não está em execução. Inicie-o e depois ative o Linux.",
+  "linuxRequestFailed": "Não foi possível alcançar o mecanismo. Tente de novo em instantes.",
+  "linuxRestartRequired": "O Linux parou. Reabra o app para ativá-lo de novo.",
+  "linuxReopenApp": "Reabrir app",
+  "linuxReopenFailed": "Não foi possível reabrir o app. Saia dele e abra de novo.",
+  "linuxErrorWithCode": "Não foi possível ativar: {code}",
+  "@linuxErrorWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxReinstall": "Reinstalar o Linux",
+  "linuxReinstallHint": "Apaga tudo dentro do Linux; ativar de novo instala do zero",
+  "linuxReinstallAfterRestart": "O Linux já foi executado nesta sessão. Saia e reabra o app para reinstalar",
+  "linuxReinstallTitle": "Reinstalar o Linux?",
+  "linuxReinstallBody": "Limpa tudo dentro do Linux: softwares instalados, pacotes Python, arquivos só do Linux e contas conectadas (como o gh). Os arquivos do espaço de trabalho do chat ficam seguros.\n\nA chave permanece desligada; ativá-la de novo baixa uma cópia nova.",
+  "linuxRetainedRefused": "Os dados Linux existentes não são mais compatíveis (muitas vezes após uma atualização do app) e não serão substituídos automaticamente. Toque em “Reinstalar o Linux” para limpá-los e depois ative o Linux de novo. ({code})",
+  "@linuxRetainedRefused": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxReinstallRestart": "O Linux já foi executado nesta sessão, então seus arquivos ainda podem estar em uso. Saia e reabra o app, depois toque em “Reinstalar o Linux”.",
+  "linuxReinstallFailed": "Não foi possível reinstalar: {code}",
+  "@linuxReinstallFailed": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "linuxProxyTitle": "Proxy de rede",
+  "linuxProxyFooter": "Aplica-se apenas a comandos dentro do Linux. Gitee, Huawei Cloud e outros espelhos na China sempre conectam diretamente.",
+  "linuxProxyMode": "Modo",
+  "linuxProxyInherit": "Igual ao do app",
+  "linuxProxyDirect": "Sem proxy",
+  "linuxProxyManual": "Manual",
+  "linuxProxyHttp": "Proxy HTTP",
+  "linuxProxyHttps": "Proxy HTTPS",
+  "linuxProxyNoProxy": "Ignorar para",
+  "linuxProxyUnset": "Não definido",
+  "linuxProxySameAsHttp": "Igual ao HTTP",
+  "linuxProxyLoopbackNote": "127.0.0.1 significa este telefone, não seu computador.",
+  "linuxProxyUrlInvalid": "Insira um endereço começando com http:// ou https://, como http://127.0.0.1:7890",
+  "searchKwLinux": "Linux,terminal,linha de comando,máquina virtual,gh,GitHub CLI,python,pip,proxy"
+}
