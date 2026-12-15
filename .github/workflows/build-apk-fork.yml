@@ -213,5 +213,5 @@ jobs:
             gh release create "v$VERSION_NAME" "$OUT/$RELEASE_APK" "$OUT/SHA256SUMS" \
               --repo "$GITHUB_REPOSITORY" \
               --title "DeiviCel Go v$VERSION_NAME (fork pt-BR)" \
-              --notes "Primeira versao do fork DeiviCel (base DSH Go 1.9.2): traducao pt-BR completa (93/93 partes + registro do locale), pets animados DeiviTech (Dev/Chefe/Design) e rebrand (DeiviCel Go). Assinatura DEBUG (build inicial de teste): desinstale builds anteriores com outra assinatura antes de instalar. AGPL-3.0, fork nao oficial de ccch1mneyyy/dsh-Go."
+              --notes "Fork DeiviCel Go v$VERSION_NAME (base upstream ccch1mneyyy/dsh-Go): traducao pt-BR completa, voz Google TTS pt-BR, Companion Light via OpenCode Go, pets animados DeiviTech e rebrand io.github.deivisan.deivicel. Assinatura DEBUG (build de teste): desinstale builds anteriores com outra assinatura antes de instalar. AGPL-3.0, fork nao oficial."
           fi
