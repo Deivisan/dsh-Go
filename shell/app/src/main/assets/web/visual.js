@@ -1,10 +1,36 @@
-// DeiviCel — moldura animada leve; idempotente a cada injeção.
+// DeiviCel — moldura animada leve + botão do menu (drawer do DSH Web); idempotente.
 (function () {
   if (!document.getElementById('deivicel-frame')) {
     var frame = document.createElement('div');
     frame.id = 'deivicel-frame';
     frame.setAttribute('aria-hidden', 'true');
     (document.body || document.documentElement).appendChild(frame);
+  }
+
+  // Botão flutuante que abre/fecha a barra lateral (drawer do dsh_web_phone.js:
+  // histórico de chats, plugins, projetos). Fica no compositor, sobre a header
+  // row da conversa; o app reserva o espaço via --dsh-app-lead/--dsh-app-lead-h.
+  if (!document.getElementById('deivicel-menu')) {
+    var btn = document.createElement('button');
+    btn.id = 'deivicel-menu';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Abrir menu lateral');
+    btn.setAttribute('aria-controls', 'deivicel-sidebar');
+    btn.innerHTML = '<span></span><span></span><span></span>';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (window.__dshApp && window.__dshApp.toggleSidebar) {
+        window.__dshApp.toggleSidebar();
+        return;
+      }
+      // Fallback: alterna o atributo que o CSS do drawer usa no frame.
+      var f = document.querySelector('[data-slot="root"] > [class*="_frame"]');
+      if (!f) return;
+      if (f.hasAttribute('data-dsh-app-drawer')) f.removeAttribute('data-dsh-app-drawer');
+      else f.setAttribute('data-dsh-app-drawer', '');
+    });
+    (document.body || document.documentElement).appendChild(btn);
   }
 
   // Diagnóstico único: lista popovers/menus que o back nativo considera

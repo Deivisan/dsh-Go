@@ -680,6 +680,10 @@ public class MainActivity extends Activity {
         String bottom = String.format(Locale.US, "%.1f", insetBottomDp);
         String left = String.format(Locale.US, "%.1f", insetLeftDp);
         String right = String.format(Locale.US, "%.1f", insetRightDp);
+        // Room for the floating menu button (visual.css #deivicel-menu):
+        // 12px left + 44px + 8px gap; bottom edge = insetTop + 8 + 44.
+        String lead = "64px";
+        String leadH = String.format(Locale.US, "%.1f", insetTopDp + 52f);
         String js = "(function(){var html=document.documentElement;if(!html)return;"
                 + "var w=window.innerWidth||html.clientWidth||0;"
                 + "var drawer=w<1024;"
@@ -690,7 +694,7 @@ public class MainActivity extends Activity {
                 + "var root=document.getElementById('root');"
                 + "var vars=':root{--dsh-app-inset-top:" + top + "px;--dsh-app-inset-bottom:" + bottom + "px;"
                 + "--dsh-app-inset-left:" + left + "px;--dsh-app-inset-right:" + right + "px;"
-                + "--dsh-app-lead:0px;--dsh-app-lead-h:0px;--dsh-app-status:" + top + "px;"
+                + "--dsh-app-lead:" + lead + ";--dsh-app-lead-h:" + leadH + "px;--dsh-app-status:" + top + "px;"
                 + "--dsh-app-band:0px;--dsh-app-frame-bottom:" + bottom + "px;}';"
                 + "sheet('dsh-app-insets', root ? vars + '#root{position:fixed!important;top:" + top + "px!important;"
                 + "bottom:" + bottom + "px!important;left:" + left + "px!important;right:" + right + "px!important;"
