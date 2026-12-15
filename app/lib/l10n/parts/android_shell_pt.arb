@@ -1,0 +1,85 @@
+{
+  "androidShellTitle": "Android Shell",
+  "androidShellEntryHint": "Canal separado de comandos do sistema, desativado por padrão",
+  "androidShellSubtitle": "Execute comandos do sistema Android neste telefone via Shizuku ou self-ADB (separado do bash do Ubuntu).",
+  "androidShellEnable": "Permitir o Android Shell",
+  "androidShellEnableHint": "Independente do modo não-disruptivo e da confirmação na tela.\n\nApenas adiciona um canal de comandos do Android; as ferramentas do Ubuntu como bash e run_code continuam funcionando lado a lado.",
+  "androidShellConfirmationNote": "Cada comando precisa de confirmação e pode alterar configurações e arquivos do sistema.",
+  "androidShellMasterOff": "Ative primeiro o Controle do telefone na página anterior.",
+  "androidShellRiskTitle": "Permitir comandos do sistema Android?",
+  "androidShellRiskBody": "Executa com o UID real do canal e pode modificar apps, configurações e arquivos compartilhados — as regras de tela do app não conseguem bloquear totalmente.\n\nCada comando ainda precisa de aprovação nativa. Permita apenas comandos em que você confia.",
+  "androidShellRiskAction": "Permitir o Android Shell",
+  "androidShellBackend": "Método de conexão",
+  "androidShellDetails": "Detalhes",
+  "androidShellReady": "Conectado",
+  "androidShellShizukuHint": "Usa um Shizuku em execução (requer autorização separada). Não precisa de Android 14, acessibilidade nem modo não-disruptivo.",
+  "androidShellAdb": "self-ADB",
+  "androidShellAdbHint": "Conecta-se apenas à depuração sem fio deste telefone, usando somente a identidade ADB privada do app.",
+  "androidShellInstalled": "Shizuku instalado",
+  "androidShellRunning": "Shizuku em execução",
+  "androidShellGranted": "Shizuku autorizado",
+  "androidShellPaired": "ADB pareado",
+  "androidShellConnected": "ADB conectado",
+  "androidShellAuthorize": "Solicitar autorização do Shizuku",
+  "androidShellAuthorizeHint": "Instale e inicie o Shizuku primeiro, depois toque aqui para autorizar o dsh-Go. Abrir ou atualizar esta página não dispara o pedido.",
+  "androidShellStatus": "Status da execução",
+  "androidShellUid": "UID real",
+  "androidShellUidUnknown": "Ainda não informado",
+  "androidShellRefresh": "Atualizar status",
+  "androidShellStop": "Parar o Android Shell",
+  "androidShellStopHint": "Cancela os comandos em execução e para o Android Shell; o controle da tela continua ligado.",
+  "androidShellPairingGuide": "Em Opções do desenvolvedor → Depuração sem fio, toque em “Emparelhar dispositivo com código de pareamento”. O código é de uso único — nunca é salvo nem registrado.",
+  "androidShellStartPairing": "Abrir o guia de pareamento",
+  "androidShellPair": "Digitar código de pareamento",
+  "androidShellPairSubmit": "Parear",
+  "androidShellPairCode": "Código de pareamento de seis dígitos",
+  "androidShellPairPort": "Porta de pareamento (opcional)",
+  "androidShellPairPortHint": "Porta exibida no diálogo de pareamento (não a porta principal da Depuração sem fio). Deixe em branco para descoberta automática.",
+  "androidShellConnect": "Conectar ADB",
+  "androidShellConnectChannel": "Conectar o canal selecionado",
+  "androidShellConnectPort": "Porta de conexão (opcional)",
+  "androidShellConnectPortHint": "Porta em “Endereço IP e porta” na página de Depuração sem fio (não a porta de pareamento). Conecta somente a este telefone; deixe em branco para descoberta automática.",
+  "androidShellErrorCode": "Código de erro: {code}",
+  "@androidShellErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "androidShellLimits": "Até {seconds} segundos e {bytes} bytes de saída por comando",
+  "@androidShellLimits": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "androidShellErrorDisabled": "O Android Shell está desativado.",
+  "androidShellErrorNotConnected": "O canal selecionado não está conectado.",
+  "androidShellErrorShizukuMissing": "Instale o Shizuku primeiro.",
+  "androidShellErrorShizukuStopped": "Inicie o Shizuku e atualize o status.",
+  "androidShellErrorPermissionRequired": "É necessária autorização explícita no Shizuku.",
+  "androidShellErrorAdbNotPaired": "Pareie este telefone com a depuração sem fio e conecte o ADB.",
+  "androidShellErrorConnectFailed": "Falha na conexão. Verifique o canal selecionado e a porta de depuração sem fio, depois tente novamente.",
+  "androidShellErrorIdentityChanged": "A identidade do canal mudou. Pare e autorize ou conecte novamente.",
+  "androidShellErrorHelperStartFailed": "O auxiliar do Android Shell não conseguiu iniciar. O comando não foi executado.",
+  "androidShellErrorBusy": "Outra operação está em andamento. Tente mais tarde ou pare o Android Shell.",
+  "androidShellErrorInvalidArguments": "Entrada inválida: digite um código de pareamento de 6 dígitos e uma porta de 1–65535.",
+  "androidShellErrorCancelled": "A operação foi cancelada.",
+  "androidShellErrorTimeout": "A operação expirou. Verifique o resultado antes de qualquer coisa; nunca repita automaticamente um comando já enviado.",
+  "androidShellErrorConfirmationDenied": "O comando não foi aprovado.",
+  "androidShellErrorCleanupFailed": "A limpeza não foi concluída. Tente parar novamente antes de executar novos comandos.",
+  "androidShellErrorLocked": "O telefone está bloqueado. Desbloqueie e tente de novo.",
+  "androidShellErrorConfirmationUnavailable": "A confirmação nativa não pode ser exibida. Volte ao app e verifique a permissão de notificações.",
+  "androidShellErrorTransportLost": "Canal desconectado. Verifique o resultado primeiro — nunca repita automaticamente um comando enviado. Reconecte se necessário.",
+  "androidShellErrorProtocolMismatch": "Esta versão não suporta o protocolo do Shell. Atualize o app.",
+  "androidShellErrorNativeUnavailable": "O módulo nativo do Android Shell não está disponível nesta versão.",
+  "androidShellErrorInvalidResponse": "Nenhum status nativo válido foi recebido. Atualize o status ou atualize o app.",
+  "androidShellErrorStopped": "Esta rodada terminou ou está pausada. Ative novamente e tente de novo.",
+  "androidShellErrorStopFailed": "A parada não foi confirmada. Atualize o status e tente parar novamente.",
+  "androidShellErrorUnknown": "Não foi possível confirmar o resultado. Verifique antes de qualquer coisa; nunca repita automaticamente um comando já enviado."
+}
