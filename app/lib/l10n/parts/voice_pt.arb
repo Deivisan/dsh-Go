@@ -6,6 +6,12 @@
   "voiceModeAutoHint": "Usa o modelo de voz quando estiver pronto, caso contrário, o serviço do telefone",
   "voiceModeSystemHint": "Use o serviço de reconhecimento selecionado neste telefone",
   "voiceModeEngineHint": "Reconhece a fala com o modelo de voz do mecanismo",
+  "voiceRemoteHint": "Envie as gravações para o host remoto atual, para serem reconhecidas pelo modelo dele ou por um serviço em nuvem",
+  "voiceRemoteNotReady": "O reconhecimento de fala não está pronto neste host. Confira as Configurações de voz ou escolha outro método.",
+  "voiceRemoteUnavailable": "O reconhecimento de fala não é compatível nem está ativado neste host",
+  "voiceRemoteFooter": "Baixar um modelo ou alterar o serviço padrão do host não muda o método de reconhecimento acima.",
+  "voiceRemoteCloud": "Serviço em nuvem",
+  "voiceRemoteUse": "Definir como padrão",
   "voiceFallbackStarted": "Mudou para o modelo de voz. Por favor, fale novamente.",
   "voiceChooseSystem": "Selecione um serviço de reconhecimento de fala nas configurações do sistema",
   "voiceConfigureEngine": "Baixe primeiro o modelo de voz nas configurações de voz",
@@ -64,5 +70,13 @@
   "voiceModelFailedToast": "Falha no download do modelo de voz: {reason}",
   "voiceModelNoticeDownloading": "Baixando o modelo de voz {percent}%",
   "voiceModelNoticePreparing": "Verificando o modelo de voz",
-  "voiceModelNoticeFailed": "Falha no download do modelo de voz. Abra o aplicativo para tentar novamente."
+  "voiceModelNoticeFailed": "Falha no download do modelo de voz. Abra o aplicativo para tentar novamente.",
+  "voiceModeDeepseek": "DeepSeek",
+  "voiceModeDeepseekHint": "O reconhecedor do DeepSeek, pago pela sua conta conectada ou chave de API",
+  "voiceModeCloud": "Outro serviço em nuvem",
+  "voiceModeCloudHint": "Uma API de transcrição compatível com OpenAI, como Whisper ou SiliconFlow",
+  "voiceCloudSection": "Serviço de reconhecimento em nuvem",
+  "voiceCloudFooter": "As gravações são enviadas para este serviço. A chave fica neste telefone.",
+  "voiceCloudBaseHelper": "Até /v1; o app chama …/audio/transcriptions",
+  "voiceCloudModelHelper": "Por exemplo, whisper-1 ou FunAudioLLM/SenseVoiceSmall"
 }

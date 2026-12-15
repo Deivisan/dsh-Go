@@ -40,6 +40,7 @@
   "stateSizeSmall": "Pequeno",
   "stateSizeStandard": "Padrão",
   "stateSizeLarge": "Grande",
+  "stateSizeCustom": "Personalizado",
   "statePetDone": "Concluído",
   "statePetFailed": "Algo deu errado",
   "statePhoneNotReady": "O controle do telefone não está pronto",
@@ -104,6 +105,16 @@
   "stateChatModelUnavailable": "Este modelo não está disponível",
   "stateChatAttachmentInvalid": "Não é possível enviar este anexo",
   "stateChatForkUnavailable": "Não é possível ramificar aqui",
+  "stateChatPresetBroken": "Um plug-in deste preset não carregou",
+  "stateChatPresetMissing": "Este preset não foi encontrado",
+  "stateChatPresetGone": "O preset “{preset}” não está disponível. O plug-in que o fornece pode ter sido removido ou pode não funcionar com esta versão do engine",
+  "@stateChatPresetGone": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      }
+    }
+  },
   "stateChatImagesTooLarge": "As imagens são muito grandes. Envie menos de uma vez.",
   "stateChatSyncInterrupted": "Sincronização de conversa interrompida",
   "stateChatSynchronizing": "Sincronizando conversa",
@@ -168,7 +179,10 @@
   "stateDrawerEarlier": "Anteriormente",
   "stateEngineAuthFailed": "Falha na autenticação do mecanismo",
   "stateChatMissing": "Este conversa desapareceu",
+  "stateChatFormatUnsupported": "Este engine não consegue ler o formato de log desta conversa. Exporte os diagnósticos para conferir.",
   "stateEngineUnsupported": "Não suportado por esta versão do mecanismo",
+  "stateEngineServiceUnavailable": "O serviço do engine não está pronto. Confira os logs ou exporte os diagnósticos.",
+  "stateEngineOperationUnavailable": "O engine não consegue executar isso agora. Confira os logs do engine.",
   "stateSettingsRefreshed": "Alterado em outro lugar. Atualizado.",
   "stateCredentialFromEnvironment": "Esta chave vem do ambiente do mecanismo e não pode ser alterada aqui",
   "stateSettingsFromFile": "Definido por arquivo de configuração",
@@ -304,6 +318,7 @@
   "stateSubscriptionDisconnected": "Mecanismo desconectado. Tente novamente mais tarde.",
   "stateTerminalLimit": "Limite de terminal atingido",
   "stateTerminalStartFailed": "Não foi possível iniciar o terminal",
+  "stateTerminalDisabledOnHost": "O terminal remoto está desativado neste computador. Ative “Terminal” nas Configurações Remote dele e tente de novo.",
   "stateTileDuotone": "Duotônico",
   "stateTileGeometric": "Geométrico",
   "stateTileGlassy": "Vidro",
@@ -370,5 +385,9 @@
   "stateUiWeb": "Rede",
   "statePluginRegistryProgressUnknown": "Baixando de {registry} (registro {attempt}/nulo)",
   "stateProviderTokenCountInvalid": "Insira um número, como 128K",
-  "appSlogan": "A qualquer hora, em qualquer lugar. Apenas vá!"
+  "appSlogan": "A qualquer hora, em qualquer lugar. Apenas vá!",
+  "statePasteEmpty": "Nenhum texto na área de transferência para colar",
+  "statePasteDenied": "Colar não foi permitido. Toque em Colar de novo.",
+  "statePasteBusy": "O aviso de colar ainda está fechando. Conclua-o ou cancele-o e tente de novo.",
+  "statePasteFailed": "Não foi possível ler a área de transferência. Tente de novo ou digite o texto."
 }

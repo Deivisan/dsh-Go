@@ -2,8 +2,19 @@
   "starPromptTitle": "{hours, plural, =0 {Eu fiz companhia para você no DSH Go por meia hora agora ~} =1 {Eu fiz companhia para você no DSH Go por uma hora agora ~} other {Eu fiz companhia para você no DSH Vá em frente {hours} horas agora ~}}",
   "starPromptBody": "DSH Go é gratuito e de código aberto. Se o uso do seu telefone ficou um pouco mais agradável, por favor, dê uma estrela a ele – isso significa muito para esta pequena baleia!",
   "starPromptPlea": "Por favor ~ Isso realmente importa!!",
+  "starPromptBody2": "Parece que você está gostando daqui! Uma estrela leva só alguns segundos, ajuda mais pessoas a encontrarem o DSH Go e mantém esta pequena baleia seguindo em frente!",
+  "starPromptPlea2": "Só uma estrela sua~",
+  "starPromptBody3": "O DSH Go é gratuito e sem anúncios — são as estrelas que fazem mais pessoas o conhecerem. Se ele ajudou você, você daria uma estrela para esta pequena baleia?",
+  "starPromptPlea3": "Esperando aqui de olhos esperançosos~",
+  "starPromptBody4": "Estive aqui o tempo todo. Se o DSH Go é algo que você abre todos os dias agora, uma estrela é o melhor agradecimento que o autor dele poderia receber.",
+  "starPromptPlea4": "Por favorzinho, só um toque~",
+  "starPromptBody5": "Esta é a última vez que vou pedir. Com estrela ou não, continuarei fazendo companhia a você do mesmo jeito. Mas, se quiser, uma estrela deixaria esta pequena baleia muito feliz!",
+  "starPromptPlea5": "Última vez, por favorzinho!",
   "starPromptStar": "Marque com estrela no GitHub",
   "starPromptDone": "Já estrelado",
   "starPromptLater": "Talvez mais tarde",
-  "starSettingsTitle": "Star DSH Vá no GitHub"
+  "starSettingsTitle": "Star DSH Vá no GitHub",
+  "starMonthTitle": "O DSH Go completou um mês⁠~",
+  "starMonthBody": "No primeiro mês de beta público, o DSH Go lançou 20+ versões e um monte de recursos novos, e continua gratuito e de código aberto. Quanto mais estrelas, mais pessoas o encontram — no aniversário de um mês dele, você daria uma estrela a ele?",
+  "starMonthPlea": "Mais de 35.000 pessoas já deram estrela nele — a sua é a que falta⁠~ Ajude a fazer IA para todo mundo!"
 }
