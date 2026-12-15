@@ -1,0 +1,69 @@
+{
+  "visitCalendarTitle": "Dias em que você apareceu",
+  "visitStreakLabel": "Seguidos",
+  "visitDaysUnit": "{count, plural, =1{dia} other{dias}}",
+  "@visitDaysUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitThisMonth": "Este mês",
+  "visitInAll": "No total",
+  "visitMonthPrevious": "Mês anterior",
+  "visitMonthNext": "Próximo mês",
+  "visitDayCame": "{date}, apareceu",
+  "@visitDayCame": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "visitMilestoneFirst": "Sua primeira bolha — bem-vindo ao mar",
+  "visitMilestone3": "Três dias seguidos — a baleia lembra de você",
+  "visitMilestone7": "Uma semana inteira — um rosto familiar à beira-mar",
+  "visitMilestone14": "Duas semanas seguidas — até as ondas conhecem você",
+  "visitMilestone30": "Trinta dias — um mês de bolhas",
+  "visitMilestone100": "Cem dias — parte deste mar é sua",
+  "visitMilestone365": "Um ano inteiro — obrigado por cada dia",
+  "visitTopLine": "{count, plural, =1{{count} dia aqui} other{{count} dias aqui}}",
+  "@visitTopLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "visitStarsLine": "{stars} estrelas no GitHub",
+  "@visitStarsLine": {
+    "placeholders": {
+      "stars": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "talkHeatPastYear": "Conversas no último ano",
+  "talkHeatTurnsUnit": "{count, plural, =1{turno} other{turnos}}",
+  "@talkHeatTurnsUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkHeatLess": "Menos",
+  "talkHeatMore": "Mais",
+  "talkHeatBest": "{count, plural, =1{Maior em um dia: 1 turno} other{Maior em um dia: {count} turnos}}",
+  "@talkHeatBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "talkHeatEmpty": "Tenha uma conversa e o quadrado de hoje acende",
+  "talkHeatFilling": "Lendo conversas anteriores…"
+}

@@ -1,0 +1,27 @@
+{
+  "slimTitle": "Modo simples",
+  "slimFooter": "Só o que está ativado aparece; o que está desativado sai da gaveta, das Configurações e das dicas. Os dados ficam, e tudo volta quando você ativa de novo. Guardar o quarto do companheiro também desativa “Fique comigo”.",
+  "slimInterfaceValue": "{mode} · Simples",
+  "@slimInterfaceValue": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "slimPets": "Pet",
+  "slimWhaleIsland": "Cartão Ilha da Baleia",
+  "slimCompanionDetail": "Alguém para conversar que lembra de você",
+  "slimTavernDetail": "Importe um cartão de personagem e comece uma história",
+  "slimPetsDetail": "O pequeno pet que faz companhia a você nos chats",
+  "slimWhaleIslandDetail": "Uma ilha 3D única, só sua",
+  "slimCommunityDetail": "O fórum e os grupos",
+  "slimStepTitle": "Manter simples?",
+  "slimStepMessage": "O DSH Go faz muita coisa. Guarde o que você não vai usar; mude quando quiser em Configurações › Interface.",
+  "slimStepFull": "Tudo",
+  "slimStepFullDetail": "Todos os recursos ficam",
+  "slimStepSlimDetail": "Deixar de fora o que você não vai usar",
+  "slimPickTitle": "O que você não vai usar?",
+  "slimPickMessage": "Os marcados são guardados mantendo os dados. Traga-os de volta quando quiser em Configurações › Interface.",
+  "slimPickConfirm": "Guardar estes"
+}

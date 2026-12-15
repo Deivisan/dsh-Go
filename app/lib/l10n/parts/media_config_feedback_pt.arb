@@ -1,0 +1,39 @@
+{
+  "mediaConfigKeySaved": "Salvo · não verificado",
+  "mediaConfigKeyUnknown": "Status indisponível",
+  "mediaConfigKeyNote": "O status da chave vem do host. Salvar não verifica suas credenciais nem seu acesso a modelos.",
+  "mediaConfigConsumers": "Usado por: {services}. Alterar ou remover esta chave afeta todos eles, e outras integrações do host também podem usá-la.",
+  "mediaConfigCheck": "Conferir configuração salva",
+  "mediaConfigCheckNote": "Confere apenas sua configuração local — sem chamadas de rede nem cobranças.\n\nNão verifica chaves, conectividade, saldo, acesso a modelos nem região; o host tem a palavra final.",
+  "mediaConfigCheckReady": "Nenhum problema de configuração local encontrado",
+  "mediaConfigCheckMissingKey": "O host não relatou nenhuma chave salva.",
+  "mediaConfigCheckModels": "Nenhum modelo selecionado, ou alguns estão faltando no catálogo ou usam outro protocolo.",
+  "mediaConfigCheckDisabled": "Este serviço está desativado.",
+  "mediaConfigUrlInvalid": "Digite uma raiz de API HTTPS com host — sem credenciais, parâmetros de consulta, fragmentos nem espaços.",
+  "mediaConfigUrlEndpoint": "Isto parece um endpoint completo. Digite apenas a raiz da API — o host acrescenta o restante.",
+  "mediaConfigUrlRoot": "Este protocolo precisa apenas da origem (https://host), sem caminho de API.",
+  "mediaConfigUrlHint": "Digite a raiz da API, não um endpoint de geração. Mantenha o prefixo para APIs compatíveis com OpenAI (ex.: /v1).",
+  "mediaConfigPreview": "Criar pré-visualização da solicitação",
+  "mediaConfigPreviewNote": "Mostra apenas a solicitação de criação/geração (edições e verificações de status podem usar outros caminhos). Não confirma conectividade nem aceitação pelo host.",
+  "mediaConfigPreviewUnavailable": "Caminho da solicitação indisponível neste catálogo do host.",
+  "mediaConfigTargetTitle": "Reutilizar a chave em um destino diferente?",
+  "mediaConfigTargetBody": "O destino mudará de {before} para {after}, e solicitações futuras podem enviar sua chave para lá.\n\nSó continue se você confiar nele; o host ainda valida esta alteração.",
+  "mediaConfigTargetConfirm": "Confiar no destino e continuar",
+  "@mediaConfigConsumers": {
+    "placeholders": {
+      "services": {
+        "type": "String"
+      }
+    }
+  },
+  "@mediaConfigTargetBody": {
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  }
+}

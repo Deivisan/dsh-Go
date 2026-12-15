@@ -1,0 +1,54 @@
+{
+  "selfUpdateTransport": "Via de instalação",
+  "selfUpdateSystem": "Instalação normal (padrão)",
+  "selfUpdateShizuku": "Shizuku",
+  "selfUpdateAdb": "ADB local",
+  "selfUpdateSecurityNote": "Todas as vias seguem a assinatura do APK e as regras de segurança do sistema; verificações ainda podem ser executadas. Root não é compatível, e vias com falha não mudam automaticamente.",
+  "selfUpdateNativeConfirm": "Instala apenas atualizações verificadas deste app, ainda exigindo confirmação do sistema. Autorizar o Shizuku não aprova a instalação, e o Controle do telefone pode permanecer desativado.",
+  "selfUpdateAuthorize": "Solicitar autorização do Shizuku para atualizações",
+  "selfUpdateRefresh": "Atualizar status da via",
+  "selfUpdateShizukuStatus": "Shizuku: {status}",
+  "selfUpdateReady": "Autorizado",
+  "selfUpdatePermissionRequired": "Instale, inicie e autorize o Shizuku primeiro",
+  "selfUpdateUnsupportedIdentity": "Compatível apenas com UID de shell 2000; root e outras identidades não são compatíveis",
+  "selfUpdateAdbHint": "Usa o pareamento de depuração sem fio deste telefone e conecta apenas ao Instalar — sem precisar ativar o Controle do telefone nem o Shell de IA. Códigos de pareamento e portas nunca são salvos nem registrados.",
+  "selfUpdatePairing": "Abrir orientação de pareamento do Android Shell",
+  "selfUpdateAdbPaired": "ADB local pareado",
+  "selfUpdateAdbNotPaired": "ADB local não pareado",
+  "selfUpdatePendingTitle": "Verificando o resultado da instalação",
+  "selfUpdatePendingMessage": "A instalação ainda pode estar em andamento (sem nova tentativa automática nem troca de via). Confira os avisos do sistema e depois atualize o status instalado.",
+  "selfUpdateUnknownTitle": "Resultado da instalação desconhecido",
+  "selfUpdateUnknownMessage": "Um timeout ou desconexão não significa que falhou (sem nova tentativa automática nem troca de via). Confira primeiro o status realmente instalado.",
+  "selfUpdateReadResult": "Ler o estado realmente instalado",
+  "selfUpdateVerifiedTitle": "Versão instalada verificada",
+  "selfUpdateVerifiedVersion": "Verificada na versão {version} (build {code}).",
+  "selfUpdateFailedTitle": "A instalação não foi concluída",
+  "selfUpdateFailedMessage": "A instalação falhou. Confira o aviso do sistema e o código de erro e escolha uma via de instalação para tentar de novo.",
+  "selfUpdateErrorCode": "Código de erro: {code}",
+  "@selfUpdateShizukuStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "@selfUpdateVerifiedVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "@selfUpdateErrorCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "selfUpdateEndWaiting": "Encerrar esta espera",
+  "selfUpdateEndWaitingNote": "Só encerre a espera quando o sistema terminar. Isso limpa nosso estado de espera sem cancelar a instalação do sistema nem tentar de novo automaticamente; reinstalar ainda exige confirmação."
+}
