@@ -17,9 +17,11 @@ editável em `assets/web/visual.css` + `visual.js`.
   host); depois mantém o cookie `dsh-auth-*` (~30 dias) e só reautentica em 401.
 - **Câmera/microfone** para voz e anexos do DSH Web (permissão sob demanda) e
   seletor de arquivos + downloads.
-- **Visual:** splash com logo pulsante, moldura neon animada leve (camada
-  `#deivicel-frame` no compositor) e variáveis CSS em `visual.css` — nome, cores,
-  ícone e molduras são para editar à vontade.
+- **Visual:** splash com logo pulsante; a página do DSH Web aparece no visual
+  padrão dele, **sem molduras, brilhos ou botões injetados**. A barra lateral
+  usa o opener e o drawer oficiais do DSH Web (`[data-sidebar-opener]` /
+  `data-sidebar-drawer`). `visual.css`/`visual.js` continuam editáveis (vazios
+  por padrão, com exemplos comentados; o JS só mantém a sonda de FPS).
 
 ## Backend (host)
 
@@ -56,8 +58,11 @@ debug key, como o APK Flutter do fork).
 - Nome exibido: `app/src/main/res/values/strings.xml` (`app_name`).
 - Cores nativas: `res/values/colors.xml`; splash em `res/layout/activity_main.xml`.
 - Ícone: `res/drawable/ic_launcher_foreground.xml` + `res/values/colors.xml`.
-- Página do DSH: `assets/web/visual.css` e `assets/web/visual.js` (injetados a
-  cada carregamento; idempotentes). Mantenha animações em `transform`/`opacity`.
+- Página do DSH: `assets/web/visual.css` (vazio por padrão, só exemplos
+  comentados) e `assets/web/visual.js` (sonda rAF) são injetados a cada
+  carregamento; idempotentes. Para customizar, edite o CSS mantendo animações
+  em `transform`/`opacity`. O layout mobile (`dsh_web_phone.css/js`) alinha o
+  breakpoint do drawer com o DSH (768px) e não esconde o opener oficial.
 - Package/applicationId: `io.github.deivisan.deivicel` em `app/build.gradle.kts`.
 
 ## Modo voz (STT): Groq Whisper Large V3 Turbo
@@ -77,6 +82,11 @@ endpoint `/openai/v1/audio/transcriptions`, idioma padrão `pt`).
 - Teste direto do provider (voz sintética espeak-ng, 16 kHz mono PCM16):
   transcrição OK em ~0,77 s para 6,17 s de áudio; WAV inválido devolve
   `SpeechTranscriptionError` com `code=invalid-audio`.
+- UI verificada no display virtual (build 26a4f1158): Plugins → **Entrada de
+  voz** habilitada; em detalhes aparece **“Em uso: Reconhecimento na nuvem da
+  Groq Whisper Large V3 Turbo”**, linguagem **português** e status verde
+  “O reconhecimento de fala na nuvem está pronto”. Permissão `RECORD_AUDIO`
+  concedida (durante o uso).
 
 ## Ideias / backlog
 
@@ -101,11 +111,11 @@ endpoint `/openai/v1/audio/transcriptions`, idioma padrão `pt`).
 - Auth: host grava `dsh-web.url` em `getFilesDir()`; app autentica via token
   (303 → cookie `dsh-auth-*`) e carrega `http://127.0.0.1:3080` (widthDp=680,
   layout drawer do DSH Web).
-- Sidebar/drawer: botão flutuante ☰ (`#deivicel-menu`) chama
-  `window.__dshApp.toggleSidebar()`; abre Plug-ins, Tarefas de automação e
-  Espaços de trabalho/histórico. O botão some enquanto o drawer está aberto.
-  Back com drawer aberto fecha o drawer (`step=layer`); back no root fecha o
-  app (`step=none`).
+- Sidebar/drawer (build 26a4f1158, display virtual widthDp=680): opener oficial
+  do DSH Web no canto superior esquerdo (ícone de painel, sem botão neon);
+  drawer oficial abre com Plug-ins, Tarefas de automação, Espaços de trabalho e
+  histórico de chats, sem sobreposição no logo; fecha tocando no scrim ou com
+  back (`step=layer`; depois fecha o app com `step=none`).
 - **120 Hz reais (tela física, app em foreground):**
   `dumpsys SurfaceFlinger` → display integrado `activeMode id=1`,
   `vsyncRate=120.00 Hz`; `dumpsys display` → `modeId 5`,
