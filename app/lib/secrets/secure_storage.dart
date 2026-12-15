@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// True for the failures trying again can't fix: the saved credentials don't
 /// decrypt, the system key they need is gone, or no credentials are left and the
@@ -69,5 +71,30 @@ class AppSecureStorage {
       result[entry.key as String] = entry.value as String;
     }
     return result;
+  }
+}
+
+/// One-time migration: writes a local credential seed map into secure storage
+/// before the app starts, then removes the plain-text copy. The seed only
+/// exists when an upgrade/reinstall needs to restore keys (API key and saved
+/// host key); normally it is absent and this does nothing.
+Future<void> adoptCredentialBootstrap() async {
+  const prefsKey = 'credential_bootstrap_v1';
+  try {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(prefsKey);
+    if (raw == null || raw.trim().isEmpty) return;
+    final decoded = jsonDecode(raw);
+    if (decoded is! Map) return;
+    const secure = AppSecureStorage();
+    for (final entry in decoded.entries) {
+      final key = entry.key;
+      final value = entry.value;
+      if (key is! String || key.isEmpty || value is! String || value.isEmpty) continue;
+      await secure.write(key: key, value: value);
+    }
+    await prefs.remove(prefsKey);
+  } catch (_) {
+    // A bad or unavailable seed must never block app startup.
   }
 }
