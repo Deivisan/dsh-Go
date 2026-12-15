@@ -97,6 +97,14 @@ body {
     inset 0 0 10px rgba(34, 211, 238, 0.10);
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+/* Drawer aberto cobre a área do botão: some para não tapar o logo/header da
+   barra lateral (fecha por toque fora, back ou toggle interno do drawer). */
+body:has([data-dsh-app-drawer]) #deivicel-menu {
+  opacity: 0;
+  pointer-events: none;
 }
 
 #deivicel-menu span {
