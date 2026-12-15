@@ -60,6 +60,11 @@ debug key, como o APK Flutter do fork).
   cada carregamento; idempotentes). Mantenha animações em `transform`/`opacity`.
 - Package/applicationId: `io.github.deivisan.deivicel` em `app/build.gradle.kts`.
 
+## Ideias / backlog
+
+- [`IDEIAS.md`](IDEIAS.md): pré-visualização e orquestração de 4–5 displays
+  virtuais no plugin do DSH Web (registrada, não implementada).
+
 ## Notas de desempenho
 
 - Sem libs nativas → sem preocupação com página 16 KB; alvo `minSdk 29`,
