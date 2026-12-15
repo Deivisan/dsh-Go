@@ -13,7 +13,14 @@ import 'pet_library.dart';
 import 'pet_state.dart';
 
 /// The pets that ship with the app, in picker order.
-const builtInPets = ['deepy-whale', 'whale-girl', 'pink-fish'];
+const builtInPets = [
+  'deepy-whale',
+  'whale-girl',
+  'pink-fish',
+  'deivitech-dev',
+  'deivitech-chefe',
+  'deivitech-design',
+];
 
 /// The default pet.
 const defaultPetId = 'deepy-whale';
