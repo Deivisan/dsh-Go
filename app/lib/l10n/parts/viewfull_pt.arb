@@ -1,0 +1,9 @@
+{
+  "viewFullOpen": "Ver em tela cheia",
+  "viewFullReset": "Redefinir visualização",
+  "viewFullPlotHint": "Amplie com dois dedos · arraste para mover · toque duas vezes para redefinir",
+  "viewFullChartHint": "Amplie com dois dedos · deslize para os lados",
+  "viewFullChart": "Gráfico",
+  "viewFullPlot": "Gráfico de função",
+  "viewFullTable": "Tabela"
+}

@@ -1,0 +1,13 @@
+{
+  "phoneStartupFailureStopping": "Falha na inicialização; parando",
+  "phoneStartupFailureStoppingDetail": "Falha na inicialização; parando. {reason}",
+  "@phoneStartupFailureStoppingDetail": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneStartupTokenTimeout": "A inicialização expirou (nenhum token de inicialização após 180 segundos). Confira os registros.",
+  "phoneStartupPortNotReady": "Token de inicialização recebido, mas a porta do serviço local não está pronta. Confira os registros."
+}

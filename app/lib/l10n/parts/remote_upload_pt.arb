@@ -1,0 +1,9 @@
+{
+  "stateWorkspaceFilesHint": "Arquivos enviados para o espaço de trabalho atual:",
+  "stateRemoteUploadNameInvalid": "O host rejeitou o nome do arquivo. Encurte-o ou remova caracteres especiais e tente novamente.",
+  "stateRemoteUploadWorkspaceUnavailable": "Esta conversa não tem um diretório de trabalho gravável",
+  "stateRemoteUploadWorkspaceChanged": "O diretório de trabalho mudou. Confira-o antes de enviar novamente.",
+  "stateRemoteUploadLimit": "O host recusou o upload. Confira o tamanho do arquivo ou tente novamente mais tarde.",
+  "stateRemoteUploadUnsupported": "Este host não suporta uploads de arquivos. Atualize o plugin remoto dele e reconecte-se.",
+  "stateRemoteUploadTooLarge": "O arquivo excede o limite de tamanho do protocolo de upload remoto"
+}

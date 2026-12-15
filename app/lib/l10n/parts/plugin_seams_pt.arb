@@ -1,0 +1,8 @@
+{
+  "seamsTitle": "Interface no aplicativo",
+  "seamsOverlay": "Sobreposição no chat",
+  "seamsOverlayNote": "Fica sobre o chat e cede quando a memória está apertada",
+  "seamsSidebarPage": "Entrada na barra lateral",
+  "seamsSettingsPage": "Página de configurações do plugin",
+  "seamsDetailPage": "Extensão de detalhes do plugin"
+}
