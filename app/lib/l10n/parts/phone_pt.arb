@@ -38,6 +38,7 @@
   "phoneEngineReset": "Redefinir tempo de execução",
   "phoneEngineResetHint": "Exclua conversas e arquivos e extraia novamente",
   "phoneEngineResetTitle": "Redefinir o tempo de execução?",
+  "phoneResetAlsoDeletes": "Tudo o resto em /root também é apagado — arquivos do workspace, AGENTS.md e dados de plugins (como memórias).",
   "phoneEngineKeepUiSkills": "Mantenha as configurações e habilidades da interface",
   "phoneEngineKeepPluginsSettings": "Manter plug-ins e configurações instalados",
   "phoneEngineDeleteReset": "Excluir e redefinir",
@@ -107,6 +108,23 @@
   "phoneAppRulesAcceptRisk": "Mude de qualquer maneira",
   "phoneAppRulesPackage": "Nome do pacote",
   "phoneAppRulesPackageHint": "Encontre-o em Configurações → Aplicativos → Informações do aplicativo",
+  "phoneAlwaysAllowTitle": "Permitir sempre",
+  "phoneAlwaysAllowOff": "Desligado",
+  "phoneAlwaysAllowCount": "{count} apps permitidos",
+  "@phoneAlwaysAllowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneAlwaysAllowSwitchHint": "Enviar conteúdo aos apps escolhidos sem perguntar",
+  "phoneAlwaysAllowWarning": "Quando ativado, o DSH envia conteúdo a esses apps sem perguntar — e o que foi enviado não pode ser desfeito.",
+  "phoneAlwaysAllowConfirm": "Ativar",
+  "phoneAlwaysAllowAdd": "Adicionar app",
+  "phoneAlwaysAllowEmpty": "Nenhum app permitido ainda",
+  "phoneAlwaysAllowRemove": "Remover",
+  "phoneAlwaysAllowSaveFailed": "Não foi possível salvar",
   "phoneDndRequiresAndroid": "Requer Android 14 ou posterior",
   "phoneDndHiddenScreen": "Funciona em uma tela oculta",
   "phoneNotReadyYet": "Ainda não está pronto",
@@ -202,6 +220,11 @@
   "phoneControlTaskNoConfirmHint": "Confirmação ignorada para esta tarefa · Pausar ou parar na barra flutuante",
   "phoneControlFloatingBarHint": "Pausar ou parar na barra flutuante",
   "phoneControlAdvanced": "Avançado",
+  "phoneDndMoreChannels": "Mais conexões (Root / Sui)",
+  "phoneDndChangeChannel": "Mudar conexão",
+  "phoneDndPairingHelp": "Ajuda de emparelhamento / entrada manual",
+  "phoneDndConnectHelp": "Não consegue conectar?",
+  "phoneDndPairNext": "Ative “Depuração sem fio” nas opções do desenvolvedor, toque em “Iniciar emparelhamento” e insira o código na notificação.",
   "phoneControlKeepAliveHint": "Impedir que o Android desative a acessibilidade",
   "phoneControlReadingEllipsis": "Lendo…",
   "phoneControlNotReady": "Não está pronto",
@@ -311,12 +334,15 @@
   "phoneFailureKilledHint": "Provavelmente pouca memória ou restrições de bateria",
   "phoneFailureLaunch": "O tempo de execução local não pôde ser iniciado",
   "phoneFailureLaunchHint": "Verifique os registros ou conecte-se a um host remoto para continuar",
+  "phoneFailureTawcHint": "O PRoot não conseguiu iniciar o mecanismo local. Tente iniciar com tawcroot — seu runtime e dados existentes ficam intactos.",
+  "phoneFailureRetryWithTawcroot": "Iniciar com tawcroot",
   "phoneFailureNoSpaceHint": "Libere espaço e tente novamente",
   "phoneFailureStartup": "DSH não pôde iniciar",
   "phoneFailureCrashedEarly": "DSH travou logo após iniciar",
   "phoneFailureCrashedLate": "DSH travou durante a execução",
   "phoneFailureFatal": "O mecanismo relatou um erro fatal",
   "phoneFailureRestore": "Restaurar configuração",
+  "phoneFailureDisableThirdParty": "Desativar plugins de terceiros",
   "phoneFailureEnterSafe": "Entre no modo de segurança",
   "phoneFailureStartNormal": "Comece normalmente",
   "phoneFailureGlobalPatch": "Patch global",
@@ -332,9 +358,20 @@
   "phoneSafeRestoreStart": "Restaurar e iniciar",
   "phoneSafeRestoredStarting": "Restaurou a última configuração de trabalho. Começando…",
   "phoneSafeRestoreFailed": "Não foi possível restaurar",
+  "phoneSafeStopIncomplete": "Não foi possível confirmar que o mecanismo parou, então as configurações não foram alteradas. Verifique os registros e tente novamente.",
+  "phoneSafeRestartIncomplete": "Configuração atualizada, mas o mecanismo ainda não parou. Aguarde ele parar e inicie novamente.",
   "phoneSafeRestoreIntro": "O DSH restaurará a última configuração de trabalho:",
   "phoneSafeRestoreSettings": "• Restaure as configurações para essa versão (salve as configurações atuais como backup)",
   "phoneSafeRestoreNote": "Nenhum plug-in será desinstalado. Não é necessária internet. Você pode reativar os plug-ins desativados posteriormente.",
+  "phoneSafeDisableThirdPartyTitle": "Desativar plugins de terceiros e reiniciar normalmente?",
+  "phoneSafeDisableThirdPartyStart": "Desativar e reiniciar",
+  "phoneSafeDisableThirdPartyNone": "Nenhum plugin de terceiros está ativado no momento",
+  "phoneSafeDisableThirdPartyIntro": "Estes plugins de terceiros serão desativados antes de reiniciar no modo normal:",
+  "phoneSafeDisableThirdPartyNote": "Nenhum plugin é desinstalado e seus chats e configurações ficam intactos. Reative-os quando quiser no Gerenciador de plugins.",
+  "phoneSafeDisableThirdPartyStarting": "Plugins de terceiros desativados. Iniciando normalmente…",
+  "phoneSafeDisableThirdPartyReopening": "Plugins de terceiros desativados. Reabrindo o app para aplicar…",
+  "phoneSafeDisableThirdPartyFailed": "Não foi possível desativar os plugins de terceiros",
+  "phoneSafeDisableThirdPartySettings": "Desativar plugins de terceiros e reiniciar",
   "phoneSafeLeaveTitle": "Voltar ao modo normal?",
   "phoneSafeLeaveBody": "Comece com sua configuração e plug-ins originais. As configurações da Web alteradas no modo de segurança não serão mantidas.",
   "phoneSafeLeave": "Voltar ao modo normal",
@@ -367,6 +404,7 @@
   "phoneEngineInstallPercent": "Instalando · {percent}%",
   "phoneEngineStatusSemantics": "{prefix} mecanismo: {status}",
   "phoneLogLineCount": "{count, plural, =1 {1 linha} other {{count} linhas}}",
+  "phoneSafeDisableThirdPartySettingsHint": "{count, plural, =1{Desativar 1 plugin de terceiros ativado e reiniciar normalmente sem desinstalar ou apagar chats} other{Desativar {count} plugins de terceiros ativados e reiniciar normalmente sem desinstalar ou apagar chats}}",
   "phoneLogCopiedLines": "{count, plural, =1 {Copiado 1 linha} other {Copiado {count} linhas}}",
   "phoneAppRuleDefault": "Padrão: {rule}",
   "phoneAppRulesLoosenTitle": "Deixe o DSH operar “{app}”?",
@@ -414,6 +452,12 @@
   "phoneIdleOpacity": "Opacidade ociosa",
   "phoneAutoCollapse": "Recolher quando estiver inativo",
   "phoneAutoCollapseHint": "Encolhe até virar uma bola; toque para abrir",
+  "phoneEdgeGlow": "Brilho na borda da tela",
+  "phoneEdgeGlowHint": "Luz ao redor da tela enquanto o DSH trabalha",
+  "phoneSystemIsland": "Mostrar na ilha do sistema",
+  "phoneSystemIslandHint": "Usa a ilha do sistema em vez da barra flutuante no HyperOS, ColorOS e MagicOS",
+  "phoneSystemIslandOff": "Ative primeiro “Atividade ao vivo” nas configurações de notificação; até lá, usa a barra flutuante",
+  "phoneSystemIslandUnsupported": "Este telefone não tem ilha do sistema para usar; a barra flutuante será exibida",
   "phoneDeveloperOptions": "Opções do desenvolvedor",
   "phoneDirectEngine": "Lançamento direto do mecanismo local",
   "phoneDirectHint": "Experimental e desativado por padrão; aplica-se na próxima partida. Alguns telefones (Android 16, por exemplo) bloqueiam a inicialização direta e o aplicativo volta para a inicialização compatível por conta própria. Seus dados não são afetados.",
@@ -423,6 +467,13 @@
   "phoneDirectSafeHint": "O modo de segurança usa inicialização compatível. Esta escolha se aplica quando você retorna ao modo normal.",
   "phoneDirectNeedsRuntime": "Esta opção precisa de um tempo de execução com suporte direto ao lançamento.",
   "phoneDirectChangeFailed": "Não foi possível alterar o método de inicialização. Pare o mecanismo local e tente novamente.",
+  "phoneTawcEngine": "Inicialização rápida com tawcroot",
+  "phoneTawcHint": "Ativado por padrão; vale a partir da próxima inicialização (exclusivo com a inicialização direta). Inicia ~3× mais rápido e acelera a instalação de pacotes e o apt, voltando para a inicialização compatível se falhar.\n\nA primeira inicialização depois de desligar converte seus hard links de volta em arquivos comuns, então pode demorar um pouco mais.",
+  "phoneTawcFailedHint": "O tawcroot não conseguiu iniciar, então a inicialização compatível está em uso. Pare o mecanismo e ative novamente para tentar outra vez.",
+  "phoneTawcUnavailable": "O tawcroot não está incluído nesta versão, ou o Android é anterior ao 10",
+  "phoneLaunchTawcroot": "tawcroot",
+  "phoneTawcLaunchFailed": "O tawcroot não conseguiu iniciar",
+  "phoneTawcUnsupported": "As configurações desta inicialização ainda não são suportadas pelo tawcroot; usando a inicialização compatível por enquanto",
   "phoneActualLaunchMode": "Lançamento atual",
   "phoneLaunchNotObserved": "Não está em execução",
   "phoneLastLaunchSelection": "Último lançamento",
@@ -439,5 +490,229 @@
   "phoneLaunchExited": "Código de saída {code}",
   "phoneDndManualConnect": "Conectar por porta",
   "phoneDndConnectPortLabel": "Porta de conexão",
-  "phoneDndConnectPortHint": "Na página principal de configurações de depuração sem fio, encontre “Endereço IP e porta” e insira a porta após os dois pontos. Não use a porta da caixa de diálogo do código de emparelhamento."
+  "phoneDndConnectPortHint": "Na página principal de configurações de depuração sem fio, encontre “Endereço IP e porta” e insira a porta após os dois pontos. Não use a porta da caixa de diálogo do código de emparelhamento.",
+  "phonePreviewTitle": "Prévia ao vivo da tela em segundo plano",
+  "phonePreviewDescription": "Captura quadros apenas enquanto visível, fica no aparelho e é somente leitura.",
+  "phonePreviewOpen": "Ver tela em segundo plano",
+  "phonePreviewTask": "Prévia da tarefa {taskId}",
+  "@phonePreviewTask": {
+    "placeholders": {
+      "taskId": {
+        "type": "String"
+      }
+    }
+  },
+  "phonePreviewInUse": "Outra tarefa está sendo visualizada em prévia",
+  "phonePreviewOff": "A tarefa terminou ou a prévia está desligada",
+  "phonePreviewUnavailable": "A prévia está indisponível ou a tela está protegida",
+  "phonePreviewWaiting": "Aguardando um novo quadro em segundo plano",
+  "phoneViewportTitle": "Viewport em segundo plano",
+  "phoneViewportDescription": "Vale para a próxima nova tela em segundo plano (inclusive após a troca); a atual fica inalterada. Não força os apps a girar.",
+  "phoneViewportPortrait": "Retrato",
+  "phoneViewportLandscape": "Paisagem",
+  "phoneResumeTask": "Permitir controle do telefone novamente",
+  "phoneResumeTaskHint": "Permite ações futuras no telefone neste chat sem repetir as concluídas.",
+  "phoneResumeTaskFailed": "Não foi possível retomar. A ação anterior talvez ainda esteja terminando.",
+  "phoneStoppedTask": "Tarefa no telefone {task} parada",
+  "phoneTaskDrainingHint": "Aguardando a ação anterior e a limpeza da tela em segundo plano terminarem.",
+  "phoneTaskCleanupFailedHint": "Limpeza da tela em segundo plano não confirmada — o controle do telefone continua bloqueado.",
+  "phoneFinishingTask": "Tarefa no telefone {task} terminando",
+  "phoneCleanupRetry": "Tentar limpeza novamente",
+  "phoneCleanupRetryFailed": "A limpeza anterior da tela em segundo plano ainda não foi confirmada — a tela continua reservada.",
+  "phoneSelfCheckTitle": "Verificar o controle do telefone",
+  "phoneOperatorModelTitle": "Controle rápido do telefone",
+  "phoneOperatorModelHint": "Escolha um modelo rápido para decidir cada passo no telefone (raciocínio mínimo) enquanto o modelo do chat define o objetivo.\n\nSe o seu modelo de chat já é rápido, deixar isto desligado é mais rápido.",
+  "phoneOperatorModelOff": "Desligado",
+  "phoneOperatorModelOffDetail": "O modelo do chat opera o telefone por conta própria",
+  "phoneSelfCheckTechnicalDetails": "Detalhes técnicos",
+  "phoneLocalOcrSummary": "Reconhecimento no aparelho; os resultados podem ir para o seu modelo. O SDK coleta estatísticas de uso.",
+  "phoneLocalOcrPrivacyDetails": "Detalhes de privacidade",
+  "phoneSelfCheckPartial": "Verificação parcial — somente os itens observados têm resultados",
+  "phoneTraceSelfCheckScope": "Lê a tela atual localmente 3 vezes e verifica cada registro de tempo salvo relendo-o (nenhum modelo é chamado). Independente da autoverificação em segundo plano acima.",
+  "phoneTraceSelfCheckTiming": "T vai do início do lote até a conclusão real da leitura (excluindo salvar/reler); Σ é a soma dos 3 intervalos de leitura; R = T − Σ.\n\nA verificação da soma só passa quando os intervalos estão completos, ordenados e R ≥ 0. Um 0 ms medido continua zero; valores não zero são verificados separadamente.",
+  "phoneSelfCheckScope": "Usa o canal ativo e uma tela temporária. Lançamento de apps, entrada de texto, capturas de tela, OCR e perturbação da MAIN não são testados. Passar na limpeza sozinho não prova a criação da tela.",
+  "phoneSelfCheckStart": "Iniciar verificação",
+  "phoneSelfCheckCancel": "Solicitar cancelamento",
+  "phoneSelfCheckRefresh": "Atualizar status",
+  "phoneSelfCheckSave": "Salvar relatório sanitizado",
+  "phoneSelfCheckSaving": "Salvando…",
+  "phoneSelfCheckSaved": "Relatório salvo em Downloads/DSH-Go",
+  "phoneSelfCheckSaveFailed": "Não foi possível salvar o relatório.",
+  "phoneSelfCheckReportHint": "Exportado somente quando você salva. Contém apenas resultados fixos — sem capturas de tela, texto reconhecido, registros, dados de conta ou IDs de execução.",
+  "phoneSelfCheckRunState": "{state, select, idle{Não iniciada} running{Executando verificação parcial} cleaning{Limpando (cancelar não desfaz a entrada enviada)} done{Verificação terminou; veja Detalhes técnicos} cancelled{Cancelada; as ações observadas ficam registradas} other{Status indisponível}}",
+  "@phoneSelfCheckRunState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckStepState": "{state, select, not_run{Não executado / sem observação} running{Executando} pass{Passou na observação} fail{Falhou} skipped{Pulado} unknown{Não confirmado} cancelled{Cancelado} other{Não confirmado}}",
+  "@phoneSelfCheckStepState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckStage": "{stage, select, device{Pré-condições do aparelho} channel{Canal selecionado} display{Tela temporária em segundo plano} input_probe{Receptor de toque} launch{Lançamento de app} tree{Árvore de acessibilidade} tap{Toque em botão do app} scroll{Rolagem do app} back{Ação voltar do app} text_ascii{Entrada ASCII fixa} text_zh{Entrada chinesa fixa} capture{Captura local de padrão} continuity{Atualização controlada limitada} main{Observações limitadas da MAIN} ocr{OCR local} cleanup{Limpeza rigorosa} other{Item desconhecido}}",
+  "@phoneSelfCheckStage": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckReason": "{reason, select, busy{O telefone ou o canal está ocupado.} unsupported{O aparelho ou o peer privilegiado não suporta esta verificação.} cancelled{A solicitação foi cancelada ou expirou.} disabled{O controle do telefone está desligado.} locked{O aparelho está bloqueado.} identity{A execução original ou a identidade do canal mudou.} invalid{A solicitação ou o resultado não pôde ser verificado.} display{A tela temporária não foi confirmada.} input{A entrega da entrada não foi confirmada; a entrada enviada não é repetida.} cleanup{A limpeza de recursos não foi confirmada. Reconecte o canal e verifique novamente.} denied{O sistema negou esta ação.} timeout{Tempo esgotado; o trabalho enviado talvez ainda termine.} unavailable{O estado local ou o canal selecionado está indisponível.} target_unavailable{Não foi possível verificar o alvo fixo. Termine a limpeza antes de reiniciar.} target_changed{O alvo original mudou. Continue somente a limpeza.} target_cleanup{A limpeza do alvo não foi confirmada. Reconecte o canal e verifique novamente.} target_main{O alvo apareceu na MAIN; os passos restantes pararam. Complete a limpeza.} target_readback{A contagem do alvo fixo ou a releitura do texto não bateu. Não tente de novo — complete a limpeza.} tree_cleanup{A limpeza da árvore não foi confirmada. Reconecte o canal e verifique novamente.} target_launch{O lançamento do alvo foi negado ou não confirmado. Verifique o aparelho e complete a limpeza.} frame_unavailable{Nenhum quadro de padrão local utilizável foi capturado. Complete a limpeza antes de reiniciar.} frame_mismatch{O quadro capturado não bateu com este alvo e etapa. Complete a limpeza.} continuity{A atualização controlada limitada não foi confirmada (não é um resultado de taxa de quadros).} main_changed{As amostras da MAIN mudaram (podem incluir ações do usuário). Complete a limpeza; a causa não foi estabelecida.} main_unchanged{Nenhuma mudança nestas amostras finitas; a perturbação entre amostras continua desconhecida.} main_incomplete{As amostras da MAIN estão incompletas; não é possível provar perturbação zero.} not_installed{O OCR não está incluído nesta verificação e não foi testado.} other{Resultado não reconhecido recebido.}}",
+  "@phoneSelfCheckReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckTargetScope": "Usa uma tela temporária e um alvo local fixo para verificar lançamento, árvore de acessibilidade e um toque em botão (texto, rolagem, capturas de tela e OCR não são testados).\n\nA MAIN registra somente falhas observadas — nunca um sucesso. A limpeza sozinha não prova a criação da tela.",
+  "phoneSelfCheckProfileChoice": "Escolha a próxima verificação (não altera o relatório abaixo)",
+  "phoneSelfCheckProfile": "{profile, select, probe_b{Verificação do receptor de entrada (B)} target_c1{Verificação de alvo fixo (C1)} target_c2{Entrada fixa e quadros (C2)} other{Perfil desconhecido}}",
+  "@phoneSelfCheckProfile": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckReportProfile": "{profile, select, probe_b{Perfil do relatório: receptor de entrada (B)} target_c1{Perfil do relatório: alvo fixo (C1)} target_c2{Perfil do relatório: entrada fixa e quadros (C2)} other{Perfil do relatório: não confirmado}}",
+  "@phoneSelfCheckReportProfile": {
+    "placeholders": {
+      "profile": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSelfCheckTargetC2Scope": "Usa um alvo local fixo para verificar lançamento, árvore de acessibilidade, um toque, substituição e releitura de texto ACTION_SET_TEXT em ASCII/chinês, captura local de padrão e atualização controlada limitada (não FPS nem fluidez).\n\nAmostras finitas da MAIN não podem provar perturbação zero entre amostras. OCR, sonda de toque, rolagem e voltar não são testados; a limpeza sozinha não prova a criação da tela.",
+  "phoneTaskWaiting": "Tarefa {taskId} · Aguardando recursos",
+  "phoneTaskWaitingApp": "Aguardando o app {packageName} · {seconds} segundos decorridos.",
+  "phoneTaskWaitingUnknown": "Aguardando a interface (identidade do app não confirmada) · {seconds} segundos decorridos.",
+  "phoneTaskWaitingScreen": "Aguardando {screen} · {seconds} segundos decorridos.",
+  "phoneTaskMainResource": "a tela principal",
+  "phoneTaskBackgroundResource": "a tela em segundo plano",
+  "@phoneTaskWaiting": {
+    "placeholders": {
+      "taskId": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneTaskWaitingApp": {
+    "placeholders": {
+      "packageName": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneTaskWaitingUnknown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneTaskWaitingScreen": {
+    "placeholders": {
+      "screen": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneInterruptionTitle": "Tarefas anteriores no telefone não confirmaram a conclusão",
+  "phoneInterruptionLoading": "Lendo registros de tarefas interrompidas…",
+  "phoneInterruptionStorageError": "Não foi possível salvar ou ler os registros das tarefas. Tente de novo — isso não significa que os recursos em segundo plano foram liberados.",
+  "phoneInterruptionCorrupt": "Ações anteriores talvez já tenham sido executadas. Reconstruir corrige somente este registro danificado e não repete nada.",
+  "phoneInterruptionRebuild": "Reconstruir registro",
+  "phoneInterruptionNoticeTitle": "A última tarefa no telefone foi interrompida",
+  "phoneInterruptionUnknownAction": "Ação não registrada",
+  "phoneInterruptionHint": "{count, plural, =1{Esta tarefa não tinha terminado quando o app fechou, então sua ação talvez já tenha acontecido. Verifique o app que ela estava usando.} other{{count} tarefas não tinham terminado quando o app fechou (a mais recente é mostrada acima), então suas ações talvez já tenham acontecido. Verifique os apps que elas estavam usando.}}\nO controle do telefone continua funcionando. Limpar este registro não refaz nada.",
+  "phoneInterruptionAcknowledge": "Verificado, continuar usando",
+  "phoneInterruptionRetry": "Tentar salvar ou ler novamente",
+  "phoneInterruptionActionFailed": "Os registros das tarefas ainda não foram confirmados. Tente novamente.",
+  "@phoneInterruptionHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneLocalOcrTitle": "Reconhecimento de texto",
+  "phoneAutoDismissTitle": "Fechar pop-ups automaticamente",
+  "phoneAutoDismissSummary": "Toca automaticamente botões como “Pular”, “Agora não” ou “Entendi” enquanto aguarda páginas — sem precisar chamar o modelo.",
+  "phoneLocalOcrUnknown": "Esta configuração não pôde ser lida. Atualize e tente novamente.",
+  "phoneLocalOcrDisclosure": "Roda no aparelho — capturas de tela e texto nunca vão para o Google. O SDK do Google coleta estatísticas de uso como modelo do aparelho, versão do app e latência.",
+  "phoneLocalOcrDetails": "Ativado por padrão. Quando desligado, o OCR não carrega nem inicializa o SDK nem inicia novas execuções (o trabalho em andamento talvez ainda termine). O emparelhamento por QR remoto inicializa o SDK compartilhado de forma independente, sem ativar o OCR.\n\nCapturas de tela e o texto reconhecido podem ir para o seu modelo configurado. Desligar isso não desinstala o SDK nem garante limpar ou interromper estatísticas do SDK coletadas anteriormente.",
+  "phoneBackgroundParallelTitle": "Limite de tarefas em segundo plano",
+  "phoneBackgroundParallelStatus": "Limite: {configured} · Disponível: {effective} · Em uso: {held}",
+  "phoneBackgroundParallelDescription": "Reduzir o limite mantém as tarefas em execução; as novas ainda aguardam o app e a disponibilidade da tela principal.",
+  "phoneBackgroundParallelChoice": "{limit} espaços para tarefas em segundo plano",
+  "phoneBackgroundParallelOff": "O canal em segundo plano está desligado. Salvar esta preferência não o ativa.",
+  "phoneBackgroundParallelUnsupported": "A operação em segundo plano está indisponível neste aparelho.",
+  "phoneBackgroundParallelConnection": "Uma conexão é necessária antes de uma nova tarefa em segundo plano poder começar.",
+  "phoneBackgroundParallelBusy": "O canal em segundo plano está sendo preparado ou mantido. Novas tarefas ainda não podem começar.",
+  "phoneGateRetest": "Verificar este canal novamente",
+  "phoneBackgroundParallelSerial": "Esta conexão suporta um espaço em segundo plano. Sua preferência continua salva.",
+  "@phoneBackgroundParallelStatus": {
+    "placeholders": {
+      "configured": {
+        "type": "int"
+      },
+      "effective": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "@phoneBackgroundParallelChoice": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "phoneSkillBundlePublishedUnverified": "Os arquivos foram publicados, mas a verificação completa não teve sucesso. Não salve de novo.",
+  "phoneSkillBundleUnknown": "O resultado do salvamento não foi confirmado. Os arquivos talvez já tenham sido escritos. Não salve de novo.",
+  "phoneSkillBundleRevision": "Revisão da rota: {revision}",
+  "@phoneSkillBundleRevision": {
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillReplayReview": "Revisar rota do telefone",
+  "phoneSkillReplaySourceChanged": "A sessão local ou a conexão mudou. Selecione novamente a partir do seu chat local atual.",
+  "phoneSkillReplayUnavailable": "Esta rota não pode ser executada em modo controlado neste telefone, mas ainda funciona como um modelo de skill comum.",
+  "phoneSkillReplayConfirm": "Revisei esta rota e o app selecionado para este uso.",
+  "phoneSkillReplayToComposer": "Inserir nesta conversa",
+  "phoneSkillReplayStartText": "Uma rota do telefone foi selecionada e revisada localmente. Chame somente mcp__phone__replay com {request}. Se estiver indisponível ou for recusado, devolva ao usuário/modelo; não a repita como ações comuns.",
+  "@phoneSkillReplayStartText": {
+    "placeholders": {
+      "request": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneSkillReplayQueue": "Enviar rota (enfileirar)",
+  "phoneSkillReplayQueued": "Mensagem da rota aceita ou enfileirada — ainda não é sinal de execução bem-sucedida.",
+  "phoneSkillReplaySendUncertain": "Entrega da rota não confirmada; não é repetida automaticamente. Verifique o chat original.",
+  "phoneIosServiceTitle": "Serviço de automação iOS",
+  "phoneIosServiceHint": "Inicia sob demanda após aprovação e para ao terminar, limpando o banner do sistema “Automação em execução”.",
+  "phoneIosSetupHint": "Mantenha o LocalDevVPN conectado. No primeiro uso, permita o controle por 30 minutos.",
+  "phoneIosReturnHint": "Volte para esta conversa quando a tarefa terminar e depois pare o serviço de controle do telefone.",
+  "phoneIosNeedsSetup": "Runner não está pronto. Verifique o mecanismo local e a configuração do desenvolvedor."
 }
