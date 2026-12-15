@@ -30,6 +30,10 @@ env:
   NODE_VERSION: 24.22.3
   GRADLE_VERSION: 9.3.1
   TZ: Asia/Shanghai
+  # Hosted ubuntu image SDK root; pinned so every step (sdkmanager,
+  # local.properties, tawcroot NDK lookup) resolves the same directory.
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
   # Aliyun Maven mirrors are slow from a hosted US runner (ci.yml android job).
   DSH_MAVEN_MIRRORS: "0"
   # Same bounds as release-apk.yml: no daemon, capped workers/heap.
@@ -100,6 +104,8 @@ jobs:
           "$sdkmanager" --sdk_root="$sdk_root" \
             "platform-tools" "platforms;android-${COMPILE_SDK}" "build-tools;${COMPILE_SDK}.0.0" \
             "ndk;${NDK_VERSION}" "cmake;3.22.1"
+          ls "$sdk_root/ndk"
+          grep '^Pkg.Revision' "$sdk_root/ndk/${NDK_VERSION}/source.properties"
           flutter config --no-analytics --android-sdk "$sdk_root" --jdk-dir "$JAVA_HOME" >/dev/null
 
       - name: Cache pub packages
@@ -144,6 +150,8 @@ jobs:
       - name: Build the arm64 APK (debug-signed, no companion pack)
         env:
           VERSION_NAME: ${{ steps.version.outputs.name }}
+          # runtime/tawcroot/build.py pins this exact NDK (source.json).
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.NDK_VERSION }}
         run: |
           rm -f app/android/key.properties
           tooling/build-apk.sh --no-companion --keep-daemon --build-name "$VERSION_NAME"
