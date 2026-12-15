@@ -88,6 +88,7 @@
   "engineSettingsVersionRequired": "Requer DSH 0.2.1 ou posterior",
   "engineGeneralWebDisplay": "Exibição na web",
   "engineGeneralWebSending": "Envio pela Web",
+  "engineGeneralWebOnlyHint": "Afeta apenas o app web deste host, não a conversa nativa",
   "engineGeneralData": "Dados",
   "engineSubagentModelsTitle": "Modelos de subagentes",
   "engineChatLogTitle": "Registros de conversa",
@@ -224,6 +225,16 @@
   "engineProviderIssues": "Problemas",
   "engineProviderRejectedConfig": "O mecanismo rejeitou algumas configurações",
   "engineProviderConnection": "Conexão",
+  "engineProviderHeaders": "Cabeçalhos da requisição (opcional)",
+  "engineProviderHeadersWarning": "Os cabeçalhos são salvos em texto puro e não são ocultados dos registros. Use API Key ou uma referência de credencial para segredos.",
+  "engineProviderHeaderName": "Nome",
+  "engineProviderHeaderValue": "Valor",
+  "engineProviderHeaderAdd": "Adicionar cabeçalho",
+  "engineProviderHeaderInvalidName": "Use apenas letras, dígitos ou símbolos de token HTTP — sem espaços nem dois-pontos",
+  "engineProviderHeaderReserved": "O User-Agent é definido pelo engine; remova este cabeçalho",
+  "engineProviderHeaderLocked": "Gerenciado pelo engine; a configuração existente é preservada",
+  "engineProviderHeaderDuplicate": "Os nomes dos cabeçalhos devem ser únicos (sem diferenciar maiúsculas/minúsculas)",
+  "engineProviderHeaderInvalidValue": "Apenas texto Latin-1 em uma linha — sem quebras de linha nem caracteres de controle (exceto tabulações)",
   "engineProviderDefaultUrl": "URL padrão",
   "engineProviderKeyNotRequired": "Não é necessário",
   "engineProviderNoModels": "Ainda não há modelos",
@@ -263,10 +274,16 @@
   "engineProvidersNotConnected": "Não conectado ao mecanismo",
   "engineProvidersStartEngine": "Inicie o mecanismo para adicionar provedores",
   "engineProvidersUnsupported": "Este host não oferece suporte a provedores personalizados",
+  "engineProvidersUnavailableBody": "O host não está oferecendo configurações personalizadas de provider. Geralmente, o plug-in de modelo não iniciou, por exemplo porque uma configuração de modelo importada é inválida. Também pode significar que o DSH do host é anterior ao 0.2.1. Confira a página de plug-ins procurando um plug-in que não carregou ou reinicie o engine e tente novamente.",
   "engineProvidersNotConfiguredHere": "Não configurado neste host",
   "engineProvidersSigningIn": "Fazendo login…",
   "engineProvidersSignInOrKey": "Faça login ou insira uma chave de API",
   "engineProvidersOfficial": "Oficial",
+  "engineProvidersChatGptOfficial": "Assinatura oficial do ChatGPT",
+  "engineSubscriptionReconnectAccount": "Entrar na conta anterior",
+  "engineSubscriptionUseAnotherAccount": "Usar outra conta",
+  "engineSubscriptionPlanNotEnabled": "Esta concessão não permite modelos de assinatura do ChatGPT.",
+  "engineSubscriptionRevocationUnconfirmed": "Você saiu localmente, mas não conseguiu confirmar a revogação com a OpenAI.",
   "engineProvidersSubscription": "Assinaturas",
   "engineProvidersCustom": "Personalizado",
   "engineProvidersCompatibleHint": "Serviços compatíveis com OpenAI e Anthropic",
@@ -340,6 +357,13 @@
   "engineModelContextOverrideHint": "Vazio usa a figura do catálogo. Um valor maior é o valor contra o qual o mecanismo conta a pressão de contexto e a compactação.",
   "engineModelMaxOutput": "Saída máxima",
   "engineModelDefaultSize": "Padrão {size}",
+  "@engineModelDefaultSize": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "engineModelCapabilities": "Capacidades",
   "engineModelInputType": "Entrada",
   "engineModelInputText": "Texto",
@@ -351,5 +375,15 @@
   "engineFieldEditOnWeb": "Edite este item na web",
   "engineSettingsHostChanged": "O host mudou. Reabra essas configurações para editar.",
   "engineSecretTargetChanged": "Este campo mudou. Reabra-o para editar.",
-  "engineSettingsGroupCount": "{count, plural, =1 {1 configuração} other {{count} configurações}}"
+  "engineSettingsGroupCount": "{count, plural, =1 {1 configuração} other {{count} configurações}}",
+  "engineGeneralFoldedReplies": "Respostas após o recolhimento",
+  "engineGeneralFoldedAll": "Todas as respostas",
+  "engineGeneralFoldedFinal": "Só a resposta final",
+  "engineGeneralParallelUploads": "Arquivos enviados ao mesmo tempo",
+  "enginePersonaTitle": "Persona",
+  "enginePersonaPrefix": "Prefixo da persona",
+  "enginePersonaSuffix": "Sufixo da persona",
+  "enginePersonaFooter": "Adicionado no início e no fim do prompt do sistema, a partir do próximo turno. Chaves duplas referenciam uma variável; uma grafia incorreta faz o turno falhar.",
+  "engineActionCards": "Recomendações personalizadas",
+  "engineActionCardsHint": "Cartões abaixo das respostas"
 }

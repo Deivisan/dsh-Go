@@ -39,6 +39,22 @@
   "shellEngineLogs": "Registros do mecanismo",
   "shellWelcomeMessage": "O agente DeepSeek,\nno seu bolso",
   "shellGetStarted": "Começar",
+  "shellOfficialChannelsTitle": "Baixe apenas de canais oficiais",
+  "shellOfficialChannelsMessage": "Surgiram sites não oficiais e builds modificadas se passando pelo DSH Go, que podem conter malware. Baixe apenas dos canais oficiais abaixo, nunca de fontes de terceiros.",
+  "shellOfficialDownloadSection": "Canais oficiais de download",
+  "shellOfficialGithubRepo": "Repositório no GitHub",
+  "shellOfficialWebsite": "Site oficial",
+  "shellOfficialAuthorSection": "Perfis do autor · {author}",
+  "shellOfficialChannelsContinue": "Entendi, continuar",
+  "shellUsagePrivacyNotice": "Aviso de uso e privacidade",
+  "shellUsageTermsTitle": "Licença de código aberto e uso",
+  "shellUsageTermsBody": "O DSH Go é um app de código aberto não oficial construído sobre o DeepSeek Harness (AGPL-3.0). Modelos, hosts remotos e plug-ins têm seus próprios termos.",
+  "shellUsageDisclaimerTitle": "Riscos e isenção de responsabilidade",
+  "shellUsageDisclaimerBody": "A IA pode cometer erros. Revise ações importantes antes de executar comandos, editar arquivos ou controlar seu telefone, e conceda apenas as permissões necessárias. Fornecido como está, onde a lei permite, sem limitar seus direitos legais.",
+  "shellUsagePrivacyTitle": "Aviso de privacidade",
+  "shellUsagePrivacyBody": "Rodar o engine localmente não significa que o modelo esteja offline. Modelos em nuvem, hosts remotos e plug-ins de terceiros podem enviar dados a esses serviços; recursos como leitura de tela também podem enviar o conteúdo da tela ao seu modelo.",
+  "shellUsagePrivacyStats": "Estatísticas de uso anônimas estão ativadas por padrão e nunca incluem conversas, arquivos ou informações da conta. Desative-as em Configurações › Privacidade e compartilhamento.",
+  "shellUsagePrivacyAndroid": "O Android ainda relata atividade diária básica mesmo com as estatísticas anônimas desativadas. O reconhecimento de texto e o pareamento por QR usam o Google ML Kit, que pode enviar suas próprias métricas ao Google independentemente dessa opção.",
   "shellSearchChats": "Pesquisar conversas",
   "shellCollapseChatList": "Recolher lista de conversa",
   "shellExpandChatList": "Expandir lista de conversa",
@@ -259,6 +275,78 @@
   "shellSkillInstallCheck": "3. Corra {command} depois de escrever os arquivos. Se for executado, a instalação estará concluída (uma mensagem sobre ui.json ainda não existente é normal).",
   "shellSemanticsSeparator": ", ",
   "shellChatsArchivedPartial": "{count, plural, =1 {1 conversa arquivado} other {Arquivado {count} conversas}}; {failed, plural, =1 {não foi possível arquivar 1 conversa} other {não foi possível arquivar {failed} conversas}}",
+  "shellPanelOverview": "Info",
+  "shellPanelWorkspace": "Espaço de trabalho",
+  "shellPanelModel": "Modelo",
+  "shellPanelHost": "Host",
+  "shellPanelOpenFull": "Abrir página completa",
+  "shellPanelNoPlugins": "Nenhum painel de plug-in para esta conversa ainda",
+  "shellPanelTokensUsed": "{tokens} tokens usados",
+  "shellPanelMore": "{count, plural, =1{mais 1} other{mais {count}}}",
+  "shellPanelTodosLeft": "{count, plural, =1{mais 1 tarefa} other{mais {count} tarefas}}",
   "shellQuickPanel": "Atalhos",
-  "shellQuickPanelHint": "Altere-os em {path}"
+  "shellQuickPanelHint": "Altere-os em {path}",
+  "autoResumeTitle": "Após a reinicialização",
+  "autoResumeWaiting": "{count, plural, =1{O host reiniciou com 1 sessão no meio de uma tarefa} other{O host reiniciou com {count} sessões no meio de uma tarefa}}",
+  "@autoResumeWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoResumeWaitingBody": "Retome-as e o DSH continua de onde parou",
+  "autoResumeMoving": "{count, plural, =1{Trazendo 1 sessão de volta} other{Trazendo {count} sessões de volta}}",
+  "@autoResumeMoving": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoResumeMovingBody": "Você verá aqui quando elas voltarem",
+  "autoResumeSettled": "A recuperação após a reinicialização terminou",
+  "autoResumeSettledBody": "{resumed} retomadas, {failed} não puderam ser recuperadas",
+  "@autoResumeSettledBody": {
+    "placeholders": {
+      "resumed": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "autoResumeAll": "Retomar tudo",
+  "autoResumeDetails": "Detalhes",
+  "autoResumeClear": "Entendi",
+  "autoResumeFailed": "Isso não passou. Tente de novo",
+  "autoResumeNothing": "Nada para recuperar agora",
+  "autoResumeSheetHint": "Estas sessões estavam no meio de uma tarefa quando o host reiniciou. Escolha quais retomar, até {limit} de cada vez; o restante é abandonado.",
+  "@autoResumeSheetHint": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "autoResumeSheetSettled": "Como cada sessão voltou após a reinicialização.",
+  "autoResumeGroupWaiting": "Aguardando você",
+  "autoResumeGroupNow": "Desta vez",
+  "autoResumeGroupEarlier": "Anteriores",
+  "autoResumeLetGo": "Deixá-las ir",
+  "autoResumeChosen": "{count, plural, =1{Retomar 1} other{Retomar {count}}}",
+  "@autoResumeChosen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoResumeQueued": "Na fila",
+  "autoResumeResuming": "Retomando",
+  "autoResumeResumed": "Retomada",
+  "autoResumeUnflushed": "De volta, embora sua última saída possa não ter sido salva",
+  "autoResumeFailedItem": "Não pôde ser recuperada",
+  "autoResumeUntitled": "Sessão sem título"
 }
