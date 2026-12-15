@@ -17,7 +17,10 @@ on:
         type: string
   push:
     paths:
-      - 'shell/**'
+      - 'shell/app/**'
+      - 'shell/build.gradle.kts'
+      - 'shell/settings.gradle.kts'
+      - 'shell/gradle.properties'
       - '.github/workflows/build-shell.yml'
 
 permissions:

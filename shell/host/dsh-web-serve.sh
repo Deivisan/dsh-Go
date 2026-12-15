@@ -29,17 +29,20 @@ fi
 if [ "$running" -eq 0 ]; then
   rm -f "$PIDFILE"
   : > "$LOG"
+  mkdir -p "/home/${DSH_USER}/.cache/tmp"
+  chown "${DSH_USER}:${DSH_USER}" "/home/${DSH_USER}/.cache" "/home/${DSH_USER}/.cache/tmp" 2>/dev/null || true
+  chmod 700 "/home/${DSH_USER}/.cache/tmp" 2>/dev/null || true
   chown "${DSH_USER}:${DSH_USER}" "$LOG"
-  runuser -u "$DSH_USER" -- \
+  setsid nohup runuser -u "$DSH_USER" -- \
     env HOME="/home/${DSH_USER}" \
         DSH_HOME="/home/${DSH_USER}/.dsh" \
+        TMPDIR="/home/${DSH_USER}/.cache/tmp" \
         PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
-    sh -c "cd /home/${DSH_USER} && exec dsh web --host 127.0.0.1 --port ${PORT} --no-open" \
-    >>"$LOG" 2>&1 &
-  bg=$!
-  echo "$bg" > "$PIDFILE"
-  chown "${DSH_USER}:${DSH_USER}" "$PIDFILE" 2>/dev/null || true
-  chmod 600 "$PIDFILE" 2>/dev/null || true
+    sh -c "cd /home/${DSH_USER} && echo \$\$ > '${PIDFILE}' && exec dsh web --host 127.0.0.1 --port ${PORT} --no-open" \
+    >>"$LOG" 2>&1 </dev/null &
+  sleep 0.5
+  [ -f "$PIDFILE" ] && chown "${DSH_USER}:${DSH_USER}" "$PIDFILE" 2>/dev/null || true
+  [ -f "$PIDFILE" ] && chmod 600 "$PIDFILE" 2>/dev/null || true
 fi
 
 url=""
