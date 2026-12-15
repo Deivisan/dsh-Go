@@ -60,6 +60,24 @@ debug key, como o APK Flutter do fork).
   cada carregamento; idempotentes). Mantenha animações em `transform`/`opacity`.
 - Package/applicationId: `io.github.deivisan.deivicel` em `app/build.gradle.kts`.
 
+## Modo voz (STT): Groq Whisper Large V3 Turbo
+
+O DSH Web usa o bundle experimental `@deepseek-ai/dsh-experimental-voice-input-bundle`
+(botão de microfone no compositor) + o provider próprio `groq-whisper`
+(`host/deivicel-stt-groq.mjs`, modelo **`whisper-large-v3-turbo`** na Groq,
+endpoint `/openai/v1/audio/transcriptions`, idioma padrão `pt`).
+
+- Instalação idempotente no perfil web: `shell/host/install-dsh-stt-groq.sh`
+  (copia o plugin para `~/.dsh/profiles/web/plugins/`, adiciona o bundle em
+  `dsh.profile.bundles` e insere o provider + `defaultProvider: groq-whisper`
+  / `autoOrder: [groq-whisper, deepseek-asr, sensevoice-local]` / `language: pt`
+  no `cordis.patch.yml`).
+- A chave vem de `GROQ_API_KEY` em `~/.secrets/env`, carregada só no processo
+  filho pelo `host/dsh-web-serve.sh` (nunca vai para argv/log).
+- Teste direto do provider (voz sintética espeak-ng, 16 kHz mono PCM16):
+  transcrição OK em ~0,77 s para 6,17 s de áudio; WAV inválido devolve
+  `SpeechTranscriptionError` com `code=invalid-audio`.
+
 ## Ideias / backlog
 
 - [`IDEIAS.md`](IDEIAS.md): pré-visualização e orquestração de 4–5 displays
