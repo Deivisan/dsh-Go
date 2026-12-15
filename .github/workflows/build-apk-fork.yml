@@ -8,10 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version name, without a leading v (e.g. 1.9.2-ptbr.1)
+        description: Version name, without a leading v (e.g. 0.0.1)
         required: true
-        default: 1.9.2-ptbr.1
+        default: 0.0.1
         type: string
+      upload_release:
+        description: Also create/update the GitHub Release (fork) with the APK
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -150,8 +155,8 @@ jobs:
         run: |
           set -euo pipefail
           out=app/build/app/outputs/flutter-apk
-          rm -f "$out"/dsh-go-*.apk "$out/SHA256SUMS"
-          release_apk="dsh-go-$VERSION_NAME-arm64.apk"
+          rm -f "$out"/deivicel-go-*.apk "$out/SHA256SUMS"
+          release_apk="deivicel-go-$VERSION_NAME-arm64.apk"
           mv "$out/app-arm64-release.apk" "$out/$release_apk"
           (cd "$out" && sha256sum "$release_apk" > SHA256SUMS)
           {
@@ -165,6 +170,25 @@ jobs:
         with:
           name: apk-${{ steps.version.outputs.name }}
           path: |
-            ${{ steps.assets.outputs.out }}/dsh-go-*.apk
+            ${{ steps.assets.outputs.out }}/deivicel-go-*.apk
             ${{ steps.assets.outputs.out }}/SHA256SUMS
           retention-days: 14
+
+      - name: Publish the fork GitHub Release
+        if: ${{ inputs.upload_release }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+          OUT: ${{ steps.assets.outputs.out }}
+          RELEASE_APK: ${{ steps.assets.outputs.release }}
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "v$VERSION_NAME" "$OUT/$RELEASE_APK" "$OUT/SHA256SUMS" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "v$VERSION_NAME" "$OUT/$RELEASE_APK" "$OUT/SHA256SUMS" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "DeiviCel Go v$VERSION_NAME (fork pt-BR)" \
+              --notes "Primeira versao do fork DeiviCel (base DSH Go 1.9.2): traducao pt-BR completa (93/93 partes + registro do locale), pets animados DeiviTech (Dev/Chefe/Design) e rebrand (DeiviCel Go). Assinatura DEBUG (build inicial de teste): desinstale builds anteriores com outra assinatura antes de instalar. AGPL-3.0, fork nao oficial de ccch1mneyyy/dsh-Go."
+          fi
