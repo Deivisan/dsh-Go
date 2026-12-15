@@ -55,6 +55,19 @@ object AppStrings {
 
     fun get(ctx: Context, @StringRes id: Int, vararg args: Any): String = context(ctx).getString(id, *args)
 
+    /** Resolves [id] using an explicit [localeOverride] ("zh" | "en" | "pt") when given, else [get]. */
+    fun getForLocale(ctx: Context, localeOverride: String?, @StringRes id: Int): String {
+        val lang = localeOverride?.takeIf { it == "zh" || it == "en" || it == "pt" } ?: return get(ctx, id)
+        val app = ctx.applicationContext ?: ctx
+        val locale = when (lang) {
+            "zh" -> Locale.SIMPLIFIED_CHINESE
+            "pt" -> Locale("pt", "BR")
+            else -> Locale.ENGLISH
+        }
+        val config = Configuration(app.resources.configuration).apply { setLocale(locale) }
+        return app.createConfigurationContext(config).getString(id)
+    }
+
     fun plural(ctx: Context, @PluralsRes id: Int, count: Int, vararg args: Any): String =
         context(ctx).resources.getQuantityString(id, count, *args)
 }
