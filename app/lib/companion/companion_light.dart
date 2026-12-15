@@ -15,12 +15,28 @@ import 'package:http/http.dart' as http;
 
 import 'companion_context.dart';
 
-const companionLightEndpoint = 'https://api.deepseek.com/anthropic/v1/messages';
+/// OpenCode Go serves the DeepSeek models on an Anthropic Messages route with
+/// the person's OpenCode API key (`x-api-key`) and a session header.
+const companionLightEndpoint = 'https://opencode.ai/inference/go/v1/messages';
 
 /// The fast model of the official route (text and images); thinking off, so a
 /// line comes back as quickly as she would say it.
 /// The DeepSeek models she can talk with in light mode, cheapest first.
 const companionLightModels = ['deepseek-flash', 'deepseek-v4-pro'];
+
+/// OpenCode Go's model id for the app's light-mode DeepSeek choices. Go
+/// currently exposes DeepSeek V4.1 Flash under this id; both app choices map
+/// to it so "DeepSeek Flash" keeps working through OpenCode Go.
+const companionLightOpenCodeModel = 'deepseek-v4.1-flash';
+String companionLightWireModel(String model) =>
+    model == companionLightOpenCodeModel ? model : companionLightOpenCodeModel;
+
+/// Routing session header required by OpenCode Go; stable for this process.
+final String _companionOpenCodeSession = () {
+  final rnd = Random.secure();
+  final bytes = List<int>.generate(16, (_) => rnd.nextInt(256));
+  return 'deivicel-companion-${bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join()}';
+}();
 
 /// Her light-mode model for every phone request (chat, screen, memory,
 /// notices, lookup): the person's choice in 伙伴小屋, set by
@@ -416,7 +432,7 @@ Map<String, Object?> companionAgentRequestBody({
   String? model,
   int maxTokens = 800,
 }) => {
-  'model': model ?? companionLightModel,
+  'model': companionLightWireModel(model ?? companionLightModel),
   'stream': true,
   'max_tokens': maxTokens,
   'thinking': {'type': 'disabled'},
@@ -553,6 +569,7 @@ Stream<String> _streamCompanionMessage({
       'accept': 'text/event-stream',
       'x-api-key': apiKey,
       'anthropic-version': '2023-06-01',
+      'x-opencode-session': _companionOpenCodeSession,
     })
     ..body = jsonEncode(
       companionAgentRequestBody(system: system, messages: messages(), tools: tools, model: model, maxTokens: maxTokens),
