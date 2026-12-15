@@ -1,4 +1,21 @@
 {
+  "remoteDshMode": "Gerenciamento de instância",
+  "remoteManaged": "Gerenciado",
+  "remoteAttachOnly": "Somente anexar",
+  "remoteManagedHelp": "Inicia ou reutiliza o DSH gerenciado pelo app. Nunca substitui automaticamente uma instância em execução que não pode ser reutilizada.",
+  "remoteAttachOnlyHelp": "Encaminha somente para uma porta fixa no 127.0.0.1 remoto — nunca inicia, para ou reinicia o DSH.",
+  "remoteDshPort": "Porta DSH remota",
+  "remoteDshToken": "Token de inicialização do DSH",
+  "remoteDshTokenHelp": "Cole o token da URL de inicialização da instância existente. Armazenado com segurança somente neste telefone.",
+  "remoteAttachWorkingDirectoryHelp": "Instâncias existentes não são verificadas quanto a uma pasta inicial. Insira um caminho absoluto remoto ou deixe em branco para o padrão do DSH.",
+  "remoteSshCompression": "Compressão SSH",
+  "remoteSshCompressionHelp": "Ativada por padrão. Ativa a compressão após a autenticação, voltando ao modo sem compressão se não houver suporte.",
+  "remoteRestartManaged": "Reiniciar DSH gerenciado",
+  "remoteRestartManagedWarning": "Para e reinicia o DSH remoto controlado pelo app, o que pode interromper outros clientes e conversas ativas.\n\nCertifique-se de que ninguém mais está usando antes. Testes regulares de conexão nunca fazem isso.",
+  "remoteErrSharedInstance": "O DSH gerenciado está em execução no host, mas o comando de inicialização difere ou o log de inicialização está faltando.\n\nEle não foi reiniciado automaticamente para proteger o uso compartilhado. Verifique as configurações, mude para “Somente anexar” ou escolha “Reiniciar DSH gerenciado” em Editar host.",
+  "remoteErrAttachSettings": "Insira uma porta DSH remota e um token de inicialização válidos",
+  "remoteDshAttached": "Conectado ao DSH existente",
+  "remoteConnectionSettings": "Configurações de conexão",
   "remoteAutoConnectOnStartup": "Conecte-se ao último host",
   "remoteAutoConnectOnStartupHint": "Quando desligado, comece neste telefone",
   "remoteStepConnect": "Conecte-se ao servidor",
@@ -225,6 +242,7 @@
   "remoteErrSignIn": "Não foi possível fazer login",
   "remoteSelfHostedServer": "Servidor auto-hospedado",
   "remoteSelfHostedSignInHelp": "Faça login em seu próprio liguobao/ds-harness-remote com e-mail e senha",
+  "remoteUseServer": "Usar este servidor",
   "remoteServerAddress": "Endereço do servidor",
   "remoteEmail": "E-mail",
   "remotePassword": "Senha",
@@ -252,6 +270,14 @@
   "remoteConnectedSsh": "Conectado · SSH {address}",
   "remoteErrRefreshHosts": "Não foi possível atualizar a lista de hosts",
   "remoteSwitchWarning": "Conecta-se a um host por vez. A comutação desconecta o host anterior.",
+  "remoteHostOfflineHint": "“{name}” está off-line. Inicie o DSH nesse computador e tente novamente.",
+  "@remoteHostOfflineHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "remoteRefreshHosts": "Atualizar hosts",
   "remoteSignOut": "Sair",
   "remoteErrHostsRetry": "Não foi possível carregar os hosts · Toque para tentar novamente",
@@ -290,6 +316,8 @@
   "remoteAuthentication": "Método de login",
   "remotePasswordStorageHelp": "Salvo apenas neste telefone, criptografado pelo Android Keystore",
   "remoteKeyStorageHelp": "Salvo apenas neste telefone, criptografado pelo Android Keystore. Suporta Ed25519, RSA e ECDSA.",
+  "remotePasswordStorageHelpIos": "Salvo somente neste telefone, criptografado pelo chaveiro do sistema",
+  "remoteKeyStorageHelpIos": "Salvo somente neste telefone, criptografado pelo chaveiro do sistema. Suporta Ed25519, RSA e ECDSA.",
   "remotePrivateKey": "Chave privada",
   "remoteShow": "Mostrar",
   "remoteImportKeyFile": "Importar do arquivo",
@@ -421,5 +449,204 @@
   "remoteNetworkFallbackTurnTimeout": "TURN expirou; usando Relé.",
   "remoteNetworkFallbackPathUnverified": "O tipo de rota WebRTC não foi confirmado.",
   "remoteNetworkSnapshotHint": "Mostra a última rota confirmada e latência. Atualize para verificar novamente.",
-  "remoteNetworkObservedAt": "Última verificação"
+  "remoteNetworkObservedAt": "Última verificação",
+  "remoteHostedLoadFailed": "Não foi possível carregar os links salvos. Tente novamente.",
+  "remoteHostedSaveFailed": "Não foi possível salvar as alterações do link. Tente novamente.",
+  "remoteHostedDeleteSaveFailed": "A exclusão não foi salva — o link ainda está ativo. Tente novamente.",
+  "remoteHostedUndoUnsaved": "Exclusão cancelada por enquanto, mas o desfazer não foi salvo e pode ser retomado após a reinicialização. Tente salvar novamente em “Meus links compartilhados”.",
+  "remoteHostedUndoFailed": "Não foi possível restaurar o compartilhamento — a exclusão pode ter começado. Verifique “Meus links compartilhados”.",
+  "remoteHostedCreatedUnsaved": "Link criado e pronto para compartilhar, mas não salvo localmente. Guarde uma cópia e tente salvar novamente em “Meus links compartilhados”.",
+  "remoteHostedStopFailed": "Não foi possível interromper o compartilhamento — o link ainda está ativo. Tente novamente.",
+  "remoteNetworkLocalIpVersion": "Versão do IP ICE do telefone",
+  "remoteNetworkRemoteIpVersion": "Versão do IP ICE do host",
+  "remoteNetworkIceProtocol": "Protocolo ICE",
+  "remoteCompactHistory": "Histórico compacto",
+  "remoteErrHistoryModeChanged": "Este host não suporta mais histórico compacto. Troque de host e volte, ou reinicie o app para recarregar.",
+  "remoteCompactHistoryHint": "Reduz os detalhes de ferramentas em mensagens antigas, mantendo respostas e aprovações ativas intactas.\n\nAplica-se após trocar de host ou reiniciar o app; hosts antigos ainda enviam o histórico completo.",
+  "searchKwRemoteCompactHistory": "compacto resumido leve histórico ferramentas transferência largura de banda remoto",
+  "devicesTitle": "Dispositivos conectados",
+  "devicesHint": "Telefones, computadores e navegadores conectados a este host. Encerre a sessão de qualquer um que você não reconheça.",
+  "devicesEntryHint": "Veja quais dispositivos estão conectados a este host",
+  "devicesLoadFailed": "Não foi possível carregar a lista de dispositivos",
+  "devicesUnavailable": "Este host não fornece uma lista de dispositivos",
+  "devicesThisDevice": "Este dispositivo",
+  "devicesOnline": "On-line",
+  "devicesLastSignIn": "Sessão iniciada {when}",
+  "@devicesLastSignIn": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesInsecure": "Não criptografado",
+  "devicesKindPhone": "Telefone",
+  "devicesKindDesktop": "App para desktop",
+  "devicesKindBrowser": "Navegador",
+  "devicesKindOther": "Outro dispositivo",
+  "devicesSignOut": "Encerrar sessão",
+  "devicesSignOutTitle": "Encerrar a sessão de “{name}”?",
+  "@devicesSignOutTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesSignOutBody": "Ele terá de entrar novamente para se conectar a este host.",
+  "devicesSignedOut": "A sessão de “{name}” foi encerrada",
+  "@devicesSignedOut": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesSignOutUnconfirmed": "Não foi possível confirmar se “{name}” encerrou a sessão completamente. Alguns logins podem já ter sido revogados; verifique novamente em instantes.",
+  "@devicesSignOutUnconfirmed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "devicesSignOutNotFound": "Esse dispositivo não foi encontrado. Ele já pode ter encerrado a sessão.",
+  "devicesSignOutInProgress": "Encerrando a sessão. Verifique novamente em instantes.",
+  "devicesSignOutUnsupported": "O login deste dispositivo não pode ser revogado remotamente",
+  "devicesSignOutFailed": "Não foi possível encerrar a sessão. Tente novamente.",
+  "dsImportTitle": "Importar conversas do DeepSeek",
+  "dsImportHint": "O histórico de conversas do DeepSeek entra neste espaço de trabalho, uma sessão por conversa, até {max} por vez.",
+  "@dsImportHint": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportUnavailable": "Este host não pode importar conversas do DeepSeek",
+  "dsImportFromAccount": "Da conta DeepSeek do host",
+  "dsImportFromAccountHint": "O host solicita uma exportação ao DeepSeek, depois baixa e importa. Isso pode levar alguns minutos.",
+  "dsImportFromArchive": "Escolher um ZIP exportado",
+  "dsImportFromArchiveHint": "O arquivo de “Exportar todas as conversas” nas configurações do DeepSeek",
+  "dsImportStarting": "Iniciando…",
+  "dsImportExporting": "O DeepSeek está preparando a exportação…",
+  "dsImportDownloading": "Baixando a exportação {received} / {total} MB",
+  "@dsImportDownloading": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dsImportProgress": "Importando {done} / {total}",
+  "@dsImportProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportKeepsWritten": "Se você cancelar ou a conexão cair, as conversas já importadas serão mantidas",
+  "dsImportDone": "{count, plural, =1{1 conversa importada} other{{count} conversas importadas}}",
+  "@dsImportDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportSkipped": "{count, plural, =1{1 conversa não pôde ser importada} other{{count} conversas não puderam ser importadas}}",
+  "@dsImportSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportOmitted": "{count, plural, =1{mais 1 conversa excede o limite e não foi importada} other{mais {count} conversas excedem o limite e não foram importadas}}",
+  "@dsImportOmitted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dsImportOpen": "Abrir a primeira",
+  "dsImportCancelled": "Cancelado. As conversas já importadas foram mantidas.",
+  "dsImportInterrupted": "A conexão caiu. As conversas já importadas foram mantidas; você pode importar novamente.",
+  "dsImportFailed": "A importação falhou. Tente novamente.",
+  "dsImportBusy": "Outra importação está em andamento no host. Tente novamente mais tarde.",
+  "dsImportSignedOut": "O host não está conectado ao DeepSeek, ou a conta não tem conversas",
+  "dsImportExportTimeout": "O DeepSeek demorou demais para exportar. Tente novamente mais tarde.",
+  "dsImportExportFailed": "Não foi possível obter a exportação do DeepSeek. Tente novamente mais tarde.",
+  "dsImportTooLarge": "O arquivo é maior do que o host permite",
+  "dsImportNotExport": "Este não é um ZIP de exportação do DeepSeek, ou está danificado",
+  "dsImportEmpty": "A exportação não tem conversas",
+  "dsImportNoWorkspace": "Este espaço de trabalho não existe mais",
+  "dsImportPhaseExport": "Exportar",
+  "dsImportPhaseDownload": "Baixar",
+  "dsImportPhaseWrite": "Gravar",
+  "dsImportWriting": "Gravando sessões",
+  "devicesSignOutShort": "Encerrar sessão",
+  "execHostTitle": "Executa em",
+  "execHostLocal": "Este host",
+  "execHostLocalHint": "Comandos e arquivos ficam na máquina onde o DSH está em execução",
+  "execHostHint": "Onde os comandos e as leituras e gravações de arquivos desta sessão acontecem. Outros computadores se conectam via SSH: escolha um e depois uma pasta.",
+  "execHostPickFolder": "Escolher uma pasta",
+  "execHostFailed": "Isso não mudou. Tente novamente",
+  "execHostListFailed": "Não foi possível ler as pastas deste computador",
+  "execHostNoFolders": "Não há pastas aqui",
+  "execHostTruncated": "Pastas demais; apenas algumas estão listadas",
+  "execHostRunHere": "Executar em “{folder}”",
+  "execHostRunHereEmpty": "Executar aqui",
+  "execHostLocalPhone": "Este telefone",
+  "execHostLocalPhoneHint": "Comandos e arquivos ficam neste telefone",
+  "execHostEmptyTitle": "Nenhum computador para executar ainda",
+  "execHostEmptyRemote": "Adicione um Host ao ~/.ssh/config no computador onde o DSH está em execução, e ele aparecerá aqui.",
+  "execHostEmptyLocal": "Computadores adicionados em Remoto aparecem aqui. Escolha um e os comandos são executados lá, enquanto a conversa continua no seu telefone.",
+  "execHostAdd": "Adicionar um computador",
+  "execHostConnecting": "Conectando a {host}…",
+  "execHostPreparing": "A primeira conexão prepara um local para executar neste computador. Pode levar cerca de meio minuto",
+  "execHostHome": "Página inicial",
+  "execHostEnterPath": "Inserir um caminho",
+  "execHostPathHint": "Caminho completo",
+  "execHostHiddenCount": "{count, plural, =1{mais 1 pasta oculta} other{mais {count} pastas ocultas}}",
+  "execHostShowHidden": "Mostrar",
+  "execHostErrNoFolder": "Essa pasta não está neste computador",
+  "execHostErrUnknownHost": "Este computador não está mais na lista",
+  "execHostErrRefused": "Esta sessão não pode mudar onde executa agora",
+  "execHostErrHostKey": "A chave de host deste computador não corresponde à registrada, então ele não foi conectado",
+  "execHostErrAuth": "O login foi recusado. Verifique o nome de usuário e a chave",
+  "execHostErrNoHost": "Não foi possível encontrar este computador. Verifique o endereço",
+  "execHostErrConnRefused": "Este computador recusou a conexão. Certifique-se de que o SSH está ativado",
+  "execHostErrNetwork": "Não foi possível alcançar este computador. Verifique a rede",
+  "execHostErrPrepare": "Não foi possível preparar um local para executar neste computador",
+  "execHostErrUnavailable": "Não foi possível alcançar este computador",
+  "@execHostConnecting": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "@execHostHiddenCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@execHostRunHere": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  }
 }
