@@ -267,6 +267,11 @@ public class MainActivity extends Activity {
                     hideSplash();
                     injectPage();
                     applyMaxRefreshRate();
+                    int widthDp = Math.round(getResources().getConfiguration().screenWidthDp);
+                    Log.i(TAG, "page ready at " + uri.getScheme() + "://" + uri.getAuthority()
+                            + " widthDp=" + widthDp
+                            + " display=" + getWindowManager().getDefaultDisplay().getDisplayId()
+                            + " preferred=" + getWindow().getAttributes().preferredRefreshRate);
                 }
             }
 
@@ -647,6 +652,9 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= 35 && webView != null) {
                 webView.setRequestedFrameRate(maxRate);
             }
+            Log.i(TAG, "refresh request display=" + getWindowManager().getDefaultDisplay().getDisplayId()
+                    + " maxRate=" + maxRate
+                    + " preferred=" + getWindow().getAttributes().preferredRefreshRate);
         } catch (Exception e) {
             Log.w(TAG, "refresh rate request failed", e);
         }
@@ -704,6 +712,7 @@ public class MainActivity extends Activity {
         }
         webView.evaluateJavascript("(window.__dshAppBack ? window.__dshAppBack() : 'none')", value -> {
             String result = value == null ? "none" : value.replace("\"", "");
+            Log.i(TAG, "back step=" + result);
             if (result.isEmpty() || "none".equals(result) || "null".equals(result)) {
                 finish();
             }
@@ -744,6 +753,9 @@ public class MainActivity extends Activity {
         }
         if (webView != null) {
             webView.stopLoading();
+            if (webView.getParent() instanceof android.view.ViewGroup) {
+                ((android.view.ViewGroup) webView.getParent()).removeView(webView);
+            }
             webView.destroy();
             webView = null;
         }
