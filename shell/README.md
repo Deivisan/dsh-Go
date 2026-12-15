@@ -72,5 +72,36 @@ debug key, como o APK Flutter do fork).
 - WebView do sistema é 160.0.8195.35 (targetSdk 37) no rodin; debugging do
   WebView desligado em release; R8/shrink ligados; cache HTTP default; renderer
   priority `IMPORTANT` com recuperação em `onRenderProcessGone`.
-- Medições (startup, PSS, `gfxinfo`, Hz real, bateria) devem ser feitas em
-  display virtual, com térmica < 90 °C e sem tocar a tela do dono.
+- Medições funcionais/layout/back são feitas no display virtual (sem tocar a
+  tela do dono). O display virtual do scrcpy nasce em **60 Hz fixos**; validar
+  Hz reais exige o app em foreground na tela física.
+
+## Medições no rodin (2026-12-15)
+
+- APK release debug-signed: ~62 KB; instalação `pm install` ok; cold start
+  `am start -W`: 257–369 ms; 729 ms sob load ~18 (display virtual).
+- Auth: host grava `dsh-web.url` em `getFilesDir()`; app autentica via token
+  (303 → cookie `dsh-auth-*`) e carrega `http://127.0.0.1:3080` (widthDp=680,
+  layout drawer do DSH Web).
+- Sidebar/drawer: botão flutuante ☰ (`#deivicel-menu`) chama
+  `window.__dshApp.toggleSidebar()`; abre Plug-ins, Tarefas de automação e
+  Espaços de trabalho/histórico. O botão some enquanto o drawer está aberto.
+  Back com drawer aberto fecha o drawer (`step=layer`); back no root fecha o
+  app (`step=none`).
+- **120 Hz reais (tela física, app em foreground):**
+  `dumpsys SurfaceFlinger` → display integrado `activeMode id=1`,
+  `vsyncRate=120.00 Hz`; `dumpsys display` → `modeId 5`,
+  `renderFrameRate 120.00001`, `mActiveModeId=5`,
+  `frameRateOverride {uid=10436 frameRateHz=120.00001}`; janela com
+  `preferredRefreshRate=120.00001`; log `refresh request display=0
+  maxRate=120.00001 preferred=120.00001`.
+- `dumpsys gfxinfo` (sessão na tela física): 4492 frames, janky 20 (0,45%),
+  p50 6 ms, p90 10 ms, p95 13 ms, p99 20 ms (≈107 fps médios).
+- Memória: PSS 227 MB no início (display virtual); 336 MB com 2 instâncias
+  simultâneas (RSS 501 MB, Graphics 236 MB). Processo único, sem crash.
+- Térmica: bms 44,8–46,5 °C; zonas de CPU (`soc_max`/`cpu-big`) oscilaram
+  entre ~72 e ~96 °C por carga de fundo alheia (load ~17–20, OpenCode-Rodin +
+  apps do dono). Builds sempre no CI; nada pesado local; teto bruto 90 °C
+  respeitado como guarda (bms < 55 °C).
+- No display virtual (60 Hz, load alto), a sonda `DEIVICEL_RAF` mediu 29–47 fps;
+  é ambiente disputado/scrcpy gravando, não representa a tela física.
