@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">DeiviCel</string>
+    <string name="splash_tagline">DSH • OpenCode Go</string>
+    <string name="splash_connecting">Conectando ao backend DSH…</string>
+    <string name="splash_retry">Tentar novamente</string>
+</resources>

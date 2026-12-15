@@ -1,0 +1,81 @@
+/*
+ * DeiviCel — camada visual editável (injetada depois do DSH Web carregar).
+ * Tudo aqui é intencionalmente leve: compositor (transform/opacity), sem blur
+ * em área grande e sem animar layout. Ajuste as variáveis e as molduras à vontade.
+ */
+:root {
+  --dv-bg: #070b14;
+  --dv-accent: #22d3ee;
+  --dv-accent-2: #a78bfa;
+  --dv-frame-alpha: 0.22;
+}
+
+html,
+body {
+  background: var(--dv-bg) !important;
+  overscroll-behavior: none !important;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.30);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--dv-accent), var(--dv-accent-2));
+  border-radius: 999px;
+}
+
+#deivicel-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(34, 211, 238, var(--dv-frame-alpha)),
+    inset 0 0 30px rgba(34, 211, 238, 0.05);
+}
+
+#deivicel-frame::before,
+#deivicel-frame::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dv-accent), var(--dv-accent-2), transparent);
+  opacity: 0.55;
+  will-change: transform;
+  animation: dv-scan 9s ease-in-out infinite alternate;
+}
+
+#deivicel-frame::before {
+  top: 0;
+}
+
+#deivicel-frame::after {
+  bottom: 0;
+  opacity: 0.3;
+  animation-duration: 13s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes dv-scan {
+  from { transform: translate3d(-18%, 0, 0); }
+  to   { transform: translate3d(18%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #deivicel-frame::before,
+  #deivicel-frame::after {
+    animation: none;
+  }
+}

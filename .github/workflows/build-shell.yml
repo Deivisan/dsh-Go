@@ -1,0 +1,89 @@
+# Build do DeiviCel Shell (APK nativo Kotlin-free/Java WebView, sem Flutter).
+# Dispatch manual ou push que toque shell/. Assinatura debug para sideload.
+name: Build DeiviCel Shell APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: Version name (e.g. 0.1.0)
+        required: false
+        default: 0.1.0
+        type: string
+      app_version_code:
+        description: Android version code
+        required: false
+        default: "1"
+        type: string
+  push:
+    paths:
+      - 'shell/**'
+      - '.github/workflows/build-shell.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-shell-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GRADLE_VERSION: 9.3.1
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+  GRADLE_OPTS: -Xmx2560m -XX:MaxMetaspaceSize=768m -XX:ReservedCodeCacheSize=256m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2
+
+jobs:
+  apk:
+    name: Build shell APK (debug-signed)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --sdk_root="$sdk_root" --licenses >/dev/null || true
+          "$sdkmanager" --sdk_root="$sdk_root" "platform-tools" "platforms;android-36" "build-tools;36.0.0" >/dev/null
+          printf 'sdk.dir=%s\n' "$sdk_root" > shell/local.properties
+
+      - name: Build debug + release APK
+        env:
+          VERSION_NAME: ${{ inputs.app_version || '0.1.0' }}
+          VERSION_CODE: ${{ inputs.app_version_code || '1' }}
+        run: |
+          set -euo pipefail
+          cd shell
+          gradle --no-daemon :app:assembleDebug :app:assembleRelease \
+            -PappVersionName="$VERSION_NAME" -PappVersionCode="$VERSION_CODE"
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk "out/deivicel-shell-${VERSION_NAME}.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/deivicel-shell-${VERSION_NAME}-debug.apk"
+          (cd out && sha256sum *.apk > SHA256SUMS)
+          cat out/SHA256SUMS
+          ls -lh out
+
+      - name: Keep APKs as run artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shell-apk-${{ inputs.app_version || '0.1.0' }}
+          path: |
+            shell/out/*.apk
+            shell/out/SHA256SUMS
+          retention-days: 14
