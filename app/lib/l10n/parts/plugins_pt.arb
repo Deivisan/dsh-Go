@@ -54,6 +54,11 @@
   "pluginsSettingsReadFailed": "Não foi possível ler as configurações deste host",
   "pluginsSettingUnavailable": "Este host não tem essa configuração",
   "pluginsSettingsReadOnly": "As configurações deste host são somente leitura",
+  "pluginsImportLocal": "Importar de arquivo local",
+  "pluginsImportLocalConfirm": "Pacote: {name} · Versão: {version}\n\nO código roda na engine local deste aparelho. Instale só pacotes em que você confia.",
+  "pluginsImportLocalInvalid": "Escolha um plug-in DSH .tgz criado com npm pack.",
+  "pluginsImportLocalTooLarge": "Pacote grande demais: máx. 32 MB compactado, 128 MB descompactado.",
+  "pluginsImportLocalReadFailed": "Não foi possível ler ou salvar o pacote. Escolha o arquivo de novo.",
   "pluginsImportLocalOnly": "Só é possível importar para este telefone",
   "pluginsReplaceSkill": "Substitua a habilidade pelo mesmo nome",
   "pluginsReplaceContent": "Substitua o conteúdo existente",
@@ -61,6 +66,7 @@
   "pluginsHostInstallBlocked": "Não é possível instalar plug-ins neste host daqui",
   "pluginsInstallFailed": "Falha na instalação",
   "pluginsAfterRestart": "Entra em vigor após reiniciar",
+  "pluginsPhoneSkillNotCarried": "Arquivos importados. As habilidades do aparelho não são transferidas; este aparelho precisa aprendê-las de novo",
   "pluginsSettingsChanged": "As configurações acabaram de ser alteradas",
   "pluginsWriteFailed": "Não foi possível escrever",
   "pluginsHostUnreachable": "Não é possível entrar em contato com o host",
@@ -354,5 +360,68 @@
   "pluginsLoadRunningCount": "{running} de {total} componentes em execução",
   "pluginsLoadUnreported": "Não relatado",
   "pluginsLoadNoRuntimeDetail": "O host não retornou os detalhes do erro de tempo de execução. Verifique os registros do mecanismo.",
-  "pluginsLoadRemoteLogs": "Verifique os logs do mecanismo neste host."
+  "pluginsLoadRemoteLogs": "Verifique os logs do mecanismo neste host.",
+  "pluginsWorkshopSection": "Itens da Oficina",
+  "pluginsWorkshopCount": "{count, plural, =1{1 item da Oficina} other{{count} itens da Oficina}}",
+  "@pluginsWorkshopCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pluginsWorkshopNotFound": "Não encontrado na Oficina",
+  "pluginsWorkshopUnavailable": "Não disponível na Oficina",
+  "pluginsWorkshopNeedHostForPlugins": "Conecte um host que possa instalar plug-ins",
+  "pluginsWorkshopShareTitle": "Compartilhar configuração",
+  "pluginsWorkshopShareDefaultName": "Minha configuração",
+  "pluginsWorkshopShareNameHint": "Nome da configuração (opcional)",
+  "pluginsWorkshopKindPet": "Pet em pixel",
+  "pluginsWorkshopKindCompanion": "Companheiro",
+  "pluginsWorkshopKindTheme": "Tema",
+  "pluginsWorkshopInstallFailed": "Não foi possível instalar da Oficina",
+  "connectorsTitle": "Conectores e MCP",
+  "connectorsEntrySubtitle": "Contas de conectores e servidores MCP do host",
+  "connectorsHint": "Conectores oficiais como Feishu e DingTalk, e os servidores MCP que o host executa. Abra um conector para entrar na conta dele.",
+  "connectorsAccounts": "Contas",
+  "connectorsServers": "Servidores MCP",
+  "connectorsEmpty": "Nenhum conector ou servidor MCP ainda",
+  "connectorsEmptyHint": "Ative um conector oficial como Feishu, DingTalk ou Notion nos plug-ins, ou adicione um servidor MCP na configuração do host",
+  "connectorsFailed": "Não funcionou. Tente de novo",
+  "connectorsActions": "Mais ações",
+  "connectorsProbe": "Testar conexão",
+  "connectorsRestart": "Reiniciar",
+  "connectorsStateConnected": "Conectado",
+  "connectorsStateConnecting": "Conectando",
+  "connectorsStateAuthorize": "Precisa de autorização",
+  "connectorsStateFailed": "Erro",
+  "connectorsStateStopped": "Parado",
+  "connectorsRemoved": "Removido da configuração; limpeza não concluída",
+  "connectorsProbeOk": "Alcançado em {ms} ms",
+  "@connectorsProbeOk": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "connectorsProbeFailed": "Não foi possível alcançá-lo",
+  "connectorsTools": "{count, plural, =1{1 ferramenta} other{{count} ferramentas}}",
+  "@connectorsTools": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "connectorsToolsTruncated": "Ferramentas demais; só algumas são listadas",
+  "connectorsStateTools": "{count, plural, =1{Conectado · 1 ferramenta} other{Conectado · {count} ferramentas}}",
+  "connectorsStateCredentials": "Credenciais faltando",
+  "@connectorsStateTools": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
