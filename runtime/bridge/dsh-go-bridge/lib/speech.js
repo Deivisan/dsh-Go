@@ -3,7 +3,7 @@
 import { once } from "node:events";
 
 const ROOT = "/dsh-go/v1/speech";
-const OFFICIAL_ORIGIN = "https://api.deepseek.com";
+const OFFICIAL_ORIGIN = "https://opencode.ai/inference/go"; // DeiviCel: DeepSeek speech disabled
 const STATUS_URL = `${OFFICIAL_ORIGIN}/v1/tools/tts`;
 const TTS_LIMIT = 64 * 1024;
 const ASR_LIMIT = 8 * 1024 * 1024;
@@ -321,6 +321,11 @@ export function createSpeechRoutes(ctx, { send, fetch: fetchImpl = globalThis.fe
     },
     async handle(req, res, path) {
       if (path !== ROOT && path !== `${ROOT}/tts` && path !== `${ROOT}/asr`) return false;
+      // DeiviCel fork: never contact DeepSeek speech. The app uses the phone's
+      // Google TTS / system recognizer; refuse every legacy bridge speech call.
+      req.resume();
+      send(res, 501, { error: { code: "speech/disabled", message: "DeepSeek speech is disabled in DeiviCel" } });
+      return true;
       const controller = new AbortController();
       const { signal } = controller;
       let credential, authorization;

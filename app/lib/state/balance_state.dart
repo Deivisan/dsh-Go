@@ -107,30 +107,12 @@ BalanceResult balanceResultOf(int status, String body) {
 
 typedef BalanceFetcher = Future<BalanceResult> Function(String apiKey);
 
-const deepSeekBalanceUrl = 'https://api.deepseek.com/user/balance';
-const deepSeekTopUpUrl = 'https://platform.deepseek.com/top_up';
+const deepSeekBalanceUrl = '';
+const deepSeekTopUpUrl = 'https://opencode.ai/';
 
-/// Real request with `dart:io`. The key only ever goes into the
-/// Authorization header; nothing here logs or rethrows (an exception string
-/// could end up in a log).
-Future<BalanceResult> fetchDeepSeekBalance(String apiKey) async {
-  final client = HttpClient()
-    ..connectionTimeout = const Duration(seconds: 8)
-    ..idleTimeout = const Duration(seconds: 2);
-  try {
-    final request = await client.getUrl(Uri.parse(deepSeekBalanceUrl));
-    request.headers
-      ..set(HttpHeaders.authorizationHeader, 'Bearer $apiKey')
-      ..set(HttpHeaders.acceptHeader, 'application/json');
-    final response = await request.close().timeout(const Duration(seconds: 12));
-    final body = await response.transform(utf8.decoder).join().timeout(const Duration(seconds: 12));
-    return balanceResultOf(response.statusCode, body);
-  } catch (_) {
-    return const BalanceUnavailable();
-  } finally {
-    client.close(force: true);
-  }
-}
+/// DeiviCel fork: no direct request to api.deepseek.com. The app talks to
+/// OpenCode Go; balance display is intentionally unavailable.
+Future<BalanceResult> fetchDeepSeekBalance(String apiKey) async => const BalanceUnavailable();
 
 /// Swappable for tests.
 final balanceFetcherProvider = Provider<BalanceFetcher>((ref) => fetchDeepSeekBalance);

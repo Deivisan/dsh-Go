@@ -7,21 +7,10 @@ import 'package:dsh_client/dsh_client.dart';
 import 'phone_operator_model.dart';
 
 PhoneOperatorModel? officialPhoneOperatorModel(ModelInfo model, String key, {required bool verified}) {
-  if (!verified || key.trim().isEmpty || model.provider != 'deepseek-official') return null;
-  final level = _requiredThinking(model);
-  return PhoneOperatorModel(
-    endpoint: Uri.parse('https://api.deepseek.com/anthropic/v1/messages'),
-    thinkingOptions: level == null
-        ? const {}
-        : {
-            'thinking': {'type': 'enabled'},
-            'output_config': {'effort': level},
-          },
-    protocol: ProviderApi.anthropicMessages,
-    model: model.id,
-    apiKey: key.trim(),
-    supportsImages: model.id == 'deepseek-flash',
-  );
+  // DeiviCel fork: no DeepSeek official account/API-key route and no direct
+  // api.deepseek.com call from the phone operator. Keyed routes (OpenCode Go)
+  // are bound through bindPhoneOperatorRoute below.
+  return null;
 }
 
 bool keyedPhoneOperatorRoute(ProviderProfile profile) =>
@@ -270,17 +259,8 @@ Map<String, Object?>? _thinkingOff(
 /// An official route name can still point at a configured gateway. A missing
 /// baseURL also inherits DEEPSEEK_BASE_URL, so its absence must be read back.
 bool phoneOperatorUsesOfficialEndpoint(Map<String, Object?> settings, {required bool baseEnvironmentAbsent}) {
-  final keyRef = settings['apiKeyEnv'];
-  if (keyRef != null && keyRef != 'DEEPSEEK_API_KEY') return false;
-  final base = settings['baseURL'];
-  if (base == null) return baseEnvironmentAbsent;
-  return base is String &&
-      const {
-        'https://api.deepseek.com/anthropic',
-        'https://api.deepseek.com/anthropic/',
-        'https://api.deepseek.com/anthropic/v1',
-        'https://api.deepseek.com/anthropic/v1/',
-      }.contains(base);
+  // DeiviCel fork: the DeepSeek official endpoint is never used.
+  return false;
 }
 
 Uri? phoneOperatorEndpoint(ProviderApi api, String baseUrl) {

@@ -59,39 +59,8 @@ OnboardingStep? initialOnboardingStep({
   required OnboardingPrefs prefs,
   bool hasCustomProvider = false,
 }) {
-  final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
-  final needsRuntime = switch (status.phase) {
-    RuntimePhase.notInstalled || RuntimePhase.installing => true,
-    RuntimePhase.error => !installedCurrent,
-    _ => false,
-  };
-  final freshWelcome =
-      needsRuntime && !prefs.localDeclined && prefs.setupStep == null && runtimeStepAsks(status) && !prefs.welcomeSeen;
-  if (freshWelcome) return OnboardingStep.welcome;
-  if (!prefs.officialChannelsSeen && status.phase != RuntimePhase.installing) {
-    return OnboardingStep.officialChannels;
-  }
-  // Only a first install (nothing older to upgrade) that was not given up for
-  // a remote host.
-  if (prefs.setupStep case final resume?
-      when !prefs.localDeclined && (installedCurrent || status.installedVersion == null)) {
-    final connected = hasApiKey || hasCustomProvider || prefs.keySkipped;
-    return switch (resume) {
-      SetupStep.slim => OnboardingStep.slim,
-      SetupStep.appearance => OnboardingStep.appearance,
-      SetupStep.access => OnboardingStep.access,
-      SetupStep.connect when !connected => OnboardingStep.apiKey,
-      _ => needsRuntime ? OnboardingStep.finishing : null,
-    };
-  }
-  if (needsRuntime) {
-    // An install that was running when the app went away carries on.
-    if (status.phase == RuntimePhase.installing) return OnboardingStep.runtime;
-    // Runs without it (also after leaving a failed upgrade for a remote host).
-    if (prefs.localDeclined) return null;
-    return OnboardingStep.runtime;
-  }
-  if (!hasApiKey && !hasCustomProvider && !prefs.keySkipped) return OnboardingStep.apiKey;
+  // DeiviCel fork: sem onboarding, sem login DeepSeek, sem aviso de canais
+  // oficiais e sem pedido de API key. O app abre direto no host/Companion.
   return null;
 }
 
@@ -374,18 +343,8 @@ class _RootGateState extends ConsumerState<RootGate> {
     // the runtime doesn't open on 本机 for a frame before its remote host.
     ref.read(activeHostProvider);
 
-    // "重置运行环境" sends the user back through setup; 「卸载运行环境」
-    // (localDeclined) stays home.
-    ref.listen(localRuntimeProvider.select((s) => s.status.phase), (prev, next) {
-      if (_decided &&
-          _step == null &&
-          next == RuntimePhase.notInstalled &&
-          prev != RuntimePhase.notInstalled &&
-          !ref.read(onboardingPrefsProvider).localDeclined) {
-        _chooseRuntime = false;
-        _goTo(OnboardingStep.runtime);
-      }
-    });
+    // DeiviCel fork: resetting/uninstalling the local runtime never sends the
+    // person back through the DeepSeek login/onboarding flow.
     // Setting up beside the unpack: the engine starts the moment the runtime
     // is there (the waiting page goes on by itself and starts it then).
     ref.listen(setupRuntimeProvider, (prev, next) {
@@ -437,9 +396,6 @@ class _RootGateState extends ConsumerState<RootGate> {
         _chooseRuntime = runtimeStepAsks(runtime.status);
         // The choice shows what installing costs: read it before it opens.
         if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
-        if (_step != OnboardingStep.officialChannels) {
-          _resumeBeside(prefs.setupStep, runtime.status);
-        }
       }
       if (_step case final step?) {
         child = OnboardingFlow(

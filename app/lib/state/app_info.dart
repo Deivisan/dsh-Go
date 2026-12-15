@@ -7,7 +7,7 @@ import '../update/update_config.dart' show updateMirrorOrigin, updateRepo;
 /// constant kept in sync with `pubspec.yaml` (checked by tooling tests). Release builds can
 /// override it with `--dart-define=DSH_APP_VERSION=1.2.0+7`.
 abstract final class AppInfo {
-  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '0.0.3+1');
+  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '0.0.4+1');
 
   /// "1.0.0 (1)" for display.
   static String get displayVersion {
@@ -47,7 +47,9 @@ abstract final class AppInfo {
   static const authorXUrl = 'https://x.com/cccch1mneyyyy';
   static const authorGithubUrl = 'https://github.com/ccch1mneyyy';
 
-  static const deepseekPlatform = 'https://platform.deepseek.com/api_keys';
+  // DeiviCel fork: DeepSeek platform links removed; kept for the dead legacy
+  // API-key page only and never pointing at DeepSeek.
+  static const deepseekPlatform = 'https://opencode.ai/';
   static const remoteConsole = 'https://dsh.r2049.cn/app';
 
   /// DSH Remote's upstream, credited under the DSH Remote card as its GitHub

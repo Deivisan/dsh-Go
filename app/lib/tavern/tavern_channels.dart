@@ -15,8 +15,9 @@ import 'package:http/http.dart' as http;
 
 import '../secrets/secure_storage.dart';
 
-/// DeepSeek's own API, the built-in channel.
-const tavernDeepSeekBaseUrl = 'https://api.deepseek.com';
+/// OpenCode Go (OpenAI-compatible), the built-in channel of the DeiviCel fork.
+const tavernOpenCodeBaseUrl = 'https://opencode.ai/inference/go/openai/v1';
+const tavernOpenCodeModel = 'deepseek-v4.1-flash';
 
 /// One endpoint the person added.
 class TavernChannel {

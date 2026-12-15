@@ -30,10 +30,8 @@ class AccountNoticesController extends Notifier<List<AccountNotification>> {
 
   @override
   List<AccountNotification> build() {
-    _client = ref.watch(activeConnectionProvider.select((c) => c.value?.client));
-    ref.onDispose(() => _next?.cancel());
-    final client = _client;
-    if (client != null) unawaited(_fetch(client));
+    // DeiviCel fork: DeepSeek account notices are removed and never fetched.
+    _client = null;
     return const [];
   }
 

@@ -66,18 +66,20 @@ TavernModelConfig tavernModelConfig(
     String model, {
     bool thinking = false,
     TavernModelConfig? auxiliary,
-  }) => TavernModelConfig(
-    apiKey: () async {
-      final key = (channel == null ? appKey() : await keys.read(channel.id))?.trim();
-      return key == null || key.isEmpty ? null : key;
-    },
-    baseUrl: channel?.baseUrl ?? tavernDeepSeekBaseUrl,
-    model: model,
-    deepseek: channel?.deepseek ?? true,
-    thinking: thinking,
-    headers: channel?.headers ?? const {},
-    auxiliary: auxiliary,
-  );
+  }) {
+    return TavernModelConfig(
+      apiKey: () async {
+        final key = (channel == null ? appKey() : await keys.read(channel.id))?.trim();
+        return key == null || key.isEmpty ? null : key;
+      },
+      baseUrl: channel == null ? tavernOpenCodeBaseUrl : channel.baseUrl,
+      model: channel == null ? tavernOpenCodeModel : model,
+      deepseek: channel == null ? false : channel.deepseek,
+      thinking: thinking,
+      headers: channel == null ? const {} : channel.headers,
+      auxiliary: auxiliary,
+    );
+  }
   final helper = settings.auxiliaryChannel;
   return config(
     settings.activeChannel,

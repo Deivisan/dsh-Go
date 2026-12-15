@@ -275,7 +275,7 @@ class _ApiKeyPageState extends ConsumerState<ApiKeyPage> with FieldPaste<ApiKeyP
                 children: [
                   Text(l10n.shellGetApiKey, style: theme.textTheme.titleSmall),
                   const SizedBox(height: 2),
-                  Text('platform.deepseek.com', style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
+                  Text('OpenCode Go · opencode.ai', style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
                 ],
               ),
             ),

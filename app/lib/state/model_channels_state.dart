@@ -40,11 +40,14 @@ typedef ChannelPreset = ({
 
 const channelPresets = <ChannelPreset>[
   (
-    id: 'deepseek',
-    name: 'DeepSeek',
-    endpoints: {'anthropic': 'https://api.deepseek.com/anthropic', 'openai': 'https://api.deepseek.com'},
-    models: ['deepseek-flash[1m]'],
-    piProvider: 'deepseek',
+    id: 'opencode-go',
+    name: 'OpenCode Go',
+    endpoints: {
+      'anthropic': 'https://opencode.ai/inference/go',
+      'openai': 'https://opencode.ai/inference/go/openai/v1',
+    },
+    models: ['deepseek-v4.1-flash'],
+    piProvider: null,
   ),
   (
     id: 'anthropic',

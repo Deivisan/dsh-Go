@@ -32,7 +32,7 @@ typedef _Preset = ({String name, String baseUrl, String model});
 
 const _claudeOfficial = (name: 'Anthropic', baseUrl: 'https://api.anthropic.com', model: '');
 const _claudeVendors = <_Preset>[
-  (name: 'DeepSeek', baseUrl: 'https://api.deepseek.com/anthropic', model: 'deepseek-flash[1m]'),
+  (name: 'OpenCode Go', baseUrl: 'https://opencode.ai/inference/go', model: 'deepseek-v4.1-flash'),
   (name: 'Kimi', baseUrl: 'https://api.moonshot.cn/anthropic', model: 'kimi-k3[1m]'),
   (name: '智谱 GLM', baseUrl: 'https://open.bigmodel.cn/api/anthropic', model: 'glm-5.4[1m]'),
 ];

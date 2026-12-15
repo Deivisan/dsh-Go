@@ -347,10 +347,13 @@ class CompanionVoiceSettings {
     String text(String key, String fallback) => map[key] is String ? map[key] as String : fallback;
     final voices = map['presetVoices'];
     final d = defaults;
+    final rawSource = CompanionVoiceSource.values.asNameMap()[map['source']] ?? d.source;
+    // DeiviCel fork: a voz DeepSeek foi removida; cai na voz do sistema (Google TTS).
+    final source = rawSource == CompanionVoiceSource.deepseek ? CompanionVoiceSource.system : rawSource;
     return CompanionVoiceSettings(
       on: on,
       follow: map['follow'] == true,
-      source: CompanionVoiceSource.values.asNameMap()[map['source']] ?? d.source,
+      source: source,
       deepseekVoice: deepSeekVoices.contains(map['deepseekVoice']) ? map['deepseekVoice'] as String : d.deepseekVoice,
       preset: text('preset', d.preset),
       presetVoices: {

@@ -33,7 +33,9 @@ const deepSeekVoices = ['stella', 'tide'];
 const deepSeekAsrMaxSeconds = 118;
 const deepSeekAsrMaxBytes = 8 * 1024 * 1024;
 
-const _api = 'https://api.deepseek.com';
+// DeiviCel fork: kept non-DeepSeek; the provider resolver below always
+// returns null so this path is never used in production.
+const _api = 'https://opencode.ai/inference/go';
 const _bridge = '/dsh-go/v1/speech';
 
 enum DeepSeekSpeechFailure {
@@ -455,26 +457,9 @@ class AccountThenKeySpeech implements DeepSeekSpeech {
 final deepSeekSpeechHttpProvider = Provider<http.Client Function()>((ref) => http.Client.new);
 
 final deepSeekSpeechProvider = Provider<DeepSeekSpeechResolver>((ref) {
-  return ({DshHttpAbort? abort}) async {
-    final client = ref.read(activeConnectionProvider).value?.client;
-    final bridge = client == null ? null : await _bridgeRoute(client, abort: abort);
-    if (abort?.isAborted == true) return null;
-    final carrier = client?.carrier;
-    final key = ref.read(settingsProvider).apiKey.trim();
-    DeepSeekSpeech direct() => DirectDeepSeekSpeech(key, client: ref.read(deepSeekSpeechHttpProvider));
-    if (Platform.operatingSystem == 'ohos') {
-      return _resolveOhosSpeech(bridge, carrier, key, ref.read(deepSeekSpeechHttpProvider));
-    }
-    if (bridge == DeepSeekSpeechRoute.account && carrier is DshHttpCarrier && !(_accountRefused && key.isNotEmpty)) {
-      final account = BridgeDeepSeekSpeech(carrier.connection, bridge!);
-      return key.isEmpty ? account : AccountThenKeySpeech(account, direct);
-    }
-    if (key.isNotEmpty) return direct();
-    if (bridge == DeepSeekSpeechRoute.hostKey && carrier is DshHttpCarrier) {
-      return BridgeDeepSeekSpeech(carrier.connection, bridge!);
-    }
-    return null;
-  };
+  // DeiviCel fork: nunca fala com a API de voz da DeepSeek. TTS e
+  // reconhecimento usam o Google TTS / reconhecedor do sistema Android.
+  return ({DshHttpAbort? abort}) async => null;
 });
 
 /// Why [deepSeekSpeechProvider] has nothing to offer: signed in, the account

@@ -476,9 +476,9 @@ final class TavernDeepSeekImported {
 class TavernModelConfig {
   const TavernModelConfig({
     required this.apiKey,
-    this.baseUrl = 'https://api.deepseek.com',
-    this.model = 'deepseek-flash',
-    this.deepseek = true,
+    this.baseUrl = 'https://opencode.ai/inference/go/openai/v1',
+    this.model = 'deepseek-v4.1-flash',
+    this.deepseek = false,
     this.thinking = false,
     this.headers = const {},
     this.auxiliary,

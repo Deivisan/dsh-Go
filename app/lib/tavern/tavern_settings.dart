@@ -147,7 +147,7 @@ class TavernSettings {
   String get activeModel => activeChannel?.model ?? model;
 
   /// The request speaks DeepSeek's API, so 思考 applies.
-  bool get deepseekApi => activeChannel?.deepseek ?? true;
+  bool get deepseekApi => activeChannel?.deepseek ?? false;
 
   /// The added channel the background requests use, when one is chosen.
   TavernChannel? get auxiliaryChannel {
