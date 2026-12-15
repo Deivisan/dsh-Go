@@ -23,7 +23,7 @@ enum class PetSize(val dp: Float) {
 
         /** 宠物设置 › 自定义's range of body height, dp (the app's `PetSize.customMin` / `customMax`). */
         const val CUSTOM_MIN = 15f
-        const val CUSTOM_MAX = 90f
+        const val CUSTOM_MAX = 300f
 
         /** A size key as [PetPush.size] holds it: a preset name, or `custom:<dp>`. */
         fun customDp(key: String?): Float? =

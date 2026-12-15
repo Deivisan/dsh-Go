@@ -57,7 +57,12 @@ class _PetCustomSizePanelState extends ConsumerState<PetCustomSizePanel> {
               height: _previewHeight,
               child: LayoutBuilder(
                 builder: (context, box) {
-                  final s = petScale(pack, PetSize.custom, dpr, customHeight: height);
+                  // Fit the preview box even when the chosen size is larger
+                  // than the box; the slider label still shows the real size.
+                  final s = math.min(
+                    petScale(pack, PetSize.custom, dpr, customHeight: height),
+                    (_previewHeight - 12) / pack.canvas.height,
+                  );
                   final perchTop = _previewHeight - 10;
                   final left = box.maxWidth / 2 - ((pack.contentBox.left + pack.contentBox.right) / 2) * s;
                   final top = perchTop - pack.baseline * s;

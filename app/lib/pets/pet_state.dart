@@ -40,8 +40,8 @@ enum PetSize {
   /// The three with a height of their own.
   static const presets = [small, medium, large];
 
-  /// 自定义's range, dp of body height: half to three times 标准.
-  static const customMin = 15.0, customMax = 90.0;
+  /// 自定义's range, dp of body height: half to ten times 标准.
+  static const customMin = 15.0, customMax = 300.0;
 
   String get label => switch (this) {
     small => appL10n.stateSizeSmall,
