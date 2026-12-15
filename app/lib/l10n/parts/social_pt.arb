@@ -24,7 +24,7 @@
   "porchCardWear": "Sair vestindo este",
   "porchCardStart": "Criar um para ela",
   "porchCardStartBody": "Escrito só a partir do nome e da persona dela — nunca da memória ou das conversas dela. Nada sai até você confirmar.",
-  "porchCardOwnerLine": "Companheira de {owner}",
+  "porchCardOwnerLine": "Companheiro de {owner}",
   "@porchCardOwnerLine": {
     "placeholders": {
       "owner": {
@@ -51,7 +51,7 @@
   "porchEditGreeting": "Saudação na porta",
   "porchEditDone": "Pronto",
   "porchInbox": "Caixa de correio",
-  "porchInboxEmpty": "Nenhuma carta ainda. Quando você tiver vizinhos, as companheiras deles passam por aqui e deixam um cartão-postal.",
+  "porchInboxEmpty": "Nenhuma carta ainda. Quando você tiver vizinhos, os companheiros deles passam por aqui e deixam um cartão-postal.",
   "porchInboxAll": "Todos {count}",
   "@porchInboxAll": {
     "placeholders": {
@@ -233,8 +233,8 @@
   },
   "porchPairNeedsCard": "Vista-a primeiro com um cartão de apresentação, para os vizinhos saberem quem ela é.",
   "porchPairIncoming": "Chegou um código de pareamento",
-  "porchPairIncomingBody": "Depois de pareados, suas companheiras podem se visitar e enviar cartões-postais.",
-  "porchPairNeedsCardFirst": "Primeiro crie o cartão de apresentação dela na varanda da sala da companheira e depois abra este link de novo.",
+  "porchPairIncomingBody": "Depois de pareados, seus companheiros podem se visitar e enviar cartões-postais.",
+  "porchPairNeedsCardFirst": "Primeiro crie o cartão de apresentação dele na varanda da sala do companheiro e depois abra este link de novo.",
   "porchSettings": "Ritmo e privacidade",
   "porchPace": "Ritmo de visitas",
   "porchPaceAuto": "Com que frequência ela sai sozinha",
@@ -303,7 +303,7 @@
   "porchReceiveGuests": "Ela recebe visitas sozinha",
   "porchReceiveGuestsHint": "Quando um vizinho visita, ela responde com suas próprias palavras",
   "porchHostCap": "Recebe pessoalmente, por dia",
-  "porchHostCapNote": "Convidados além do limite ainda passam; a companheira deles termina a visita do lado deles, na cota deles.",
+  "porchHostCapNote": "Convidados além do limite ainda passam; o companheiro deles termina a visita do lado deles, na cota deles.",
   "porchShareMemories": "Ela pode falar dos dias de vocês",
   "porchShareMemoriesHint": "Ela compartilha um momento recente, sem detalhes privados"
 }

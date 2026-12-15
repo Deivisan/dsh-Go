@@ -1,6 +1,6 @@
 {
   "workshopInstalledEmptyTitle": "Nada da Oficina ainda",
-  "workshopInstalledEmptyMessage": "Os pets e companheiras que você obtém em Explorar aparecem aqui.",
+  "workshopInstalledEmptyMessage": "Os pets e companheiros que você obtém em Explorar aparecem aqui.",
   "workshopInstalledEmptyAction": "Explorar",
   "workshopInstalledLoadFailedTitle": "Não foi possível ler o que está instalado",
   "workshopInstalledLoadStale": "Não foi possível ler este telefone de novo. Mostrando o último resultado.",
@@ -10,7 +10,7 @@
   "workshopInstalledStatusWithdrawn": "Esta versão foi retirada",
   "workshopInstalledStatusOtherOrigin": "De outra Oficina",
   "workshopInstalledStatusNotListed": "Não está na Oficina agora",
-  "workshopInstalledStatusCompanionOff": "Itens de companheira estão desativados por enquanto",
+  "workshopInstalledStatusCompanionOff": "Itens de companheiro estão desativados por enquanto",
   "workshopInstalledStatusRewritten": "Difere da mesma versão na Oficina",
   "workshopInstalledStatusRemoving": "Desinstalando…",
   "workshopInstalledStatusRemoveFailed": "Não foi possível desinstalar",

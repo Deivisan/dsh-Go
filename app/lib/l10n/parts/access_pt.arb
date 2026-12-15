@@ -66,7 +66,7 @@
   "accessSummaryLeft": "{count, plural, =1 {1 ainda desligado} other {{count} ainda desligado}}",
   "accessSummaryMessage": "Ative o restante a qualquer momento em Ajustes › Geral › Permissões do sistema",
   "accessFinishFailed": "Não foi possível concluir a configuração",
-  "accessVoiceDownload": "O modelo de voz (cerca de {size} MB) inicia o download assim que o mecanismo estiver pronto. Siga-o em Configurações › Geral › Entrada de voz.",
+  "accessVoiceDownload": "O modelo de voz (cerca de {size} MB) inicia o download assim que o engine estiver pronto. Siga-o em Configurações › Geral › Entrada de voz.",
   "accessPageTitle": "Permissões do sistema",
   "accessPageSubtitle": "O que cada recurso precisa do Android"
 }

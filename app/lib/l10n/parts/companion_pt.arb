@@ -15,15 +15,15 @@
   "@companionHostSelectionChanged": {
     "description": "Companion session status displayed in the room."
   },
-  "companionLocalDisconnected": "O mecanismo local desconectou. Verifique se ele está em execução.",
+  "companionLocalDisconnected": "O engine local desconectou. Verifique se ele está em execução.",
   "@companionLocalDisconnected": {
     "description": "Companion session status displayed in the room."
   },
-  "companionLocalUnavailable": "O mecanismo local não consegue abrir a conversa com o companheiro. Confira o mecanismo e o preset do companheiro.",
+  "companionLocalUnavailable": "O engine local não consegue abrir a conversa com o companheiro. Confira o engine e o preset do companheiro.",
   "@companionLocalUnavailable": {
     "description": "Companion session status displayed in the room."
   },
-  "companionLocalModelUnavailable": "O mecanismo local não consegue usar o modelo anterior dela. Confira suas configurações de modelo.",
+  "companionLocalModelUnavailable": "O engine local não consegue usar o modelo anterior dela. Confira suas configurações de modelo.",
   "@companionLocalModelUnavailable": {
     "description": "Companion session status displayed in the room."
   },
@@ -64,7 +64,7 @@
   "companionAssistantAppPermissions": "Abrir as permissões do app no Android",
   "companionStop": "Pedir para ela parar",
   "companionSend": "Enviar",
-  "companionNotConnected": "Não consigo alcançar o mecanismo agora. Repete daqui a pouco?",
+  "companionNotConnected": "Não consigo alcançar o engine agora. Repete daqui a pouco?",
   "companionSendFailed": "Isso não chegou. Repete?",
   "companionAgentRetryClosed": "Talvez eu já tenha começado isso e não quero fazer duas vezes. Dá uma olhada em Tarefas e depois me diga se devo continuar?",
   "companionPhoneRunStopped": "O trabalho no telefone parou no meio, então pausei em vez de repetir uma etapa. Confira o telefone como está agora e me diga se devo continuar.",
@@ -238,7 +238,7 @@
   "companionTouchHintHome": "Toque na concha, na bolha e na almofada, ou arraste um lanche até a boca dela",
   "companionMenuMode": "Como ela fala",
   "companionModeLight": "Leve",
-  "companionModeLightHint": "Só conversa. O telefone fala com o modelo; sem mecanismo",
+  "companionModeLightHint": "Só conversa. O telefone fala com o modelo; sem engine",
   "companionModeFull": "Completo",
   "companionModeFullHint": "DSH no host, com ferramentas e controle do telefone",
   "companionModelTitle": "Modelo dela",
@@ -1424,7 +1424,7 @@
   },
   "companionBindSessionConfirmAction": "Vincular",
   "companionBindSessionDone": "Voltou para aquela conversa.",
-  "companionBindSessionUnsupported": "Este mecanismo do host é antigo demais para revincular uma conversa existente. Atualize o host primeiro.",
+  "companionBindSessionUnsupported": "Este engine do host é antigo demais para revincular uma conversa existente. Atualize o host primeiro.",
   "companionBindSessionInUse": "Essa conversa já está vinculada a outro companheiro.",
   "companionBindSessionFailed": "Não foi possível vincular essa conversa. Tente de novo depois."
 }

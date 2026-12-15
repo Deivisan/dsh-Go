@@ -5,12 +5,12 @@
   "workspaceRecoveryHint": "Apenas local: mude para um índice de recuperação separado se o índice principal do espaço de trabalho quebrar.",
   "workspaceRecoveryActive": "Usando o índice de recuperação (os índices original e de recuperação são mantidos).",
   "workspaceRecoveryWorking": "Trabalhando…",
-  "workspaceRecoveryEnableBody": "Reinicia o mecanismo local em um índice de recuperação separado. Seu índice original, conversas, plugins e credenciais ficam intocados.\n\nNa primeira execução, a lista é reconstruída a partir das pastas existentes: nomes antigos, ordem e itens arquivados não são transferidos, e pastas vazias ou ausentes podem não aparecer. Grupos locais e fixados são mantidos.\n\nObservação: isso contorna a falha sem reparar o índice original.",
-  "workspaceRecoveryDisableBody": "Reinicia o mecanismo local no índice original; a falha anterior pode voltar.\n\nO índice de recuperação e as conversas criadas durante a recuperação são mantidos, mas os dois índices não sincronizam. Novas conversas podem não aparecer no índice original; você pode voltar quando quiser.",
+  "workspaceRecoveryEnableBody": "Reinicia o engine local em um índice de recuperação separado. Seu índice original, conversas, plugins e credenciais ficam intocados.\n\nNa primeira execução, a lista é reconstruída a partir das pastas existentes: nomes antigos, ordem e itens arquivados não são transferidos, e pastas vazias ou ausentes podem não aparecer. Grupos locais e fixados são mantidos.\n\nObservação: isso contorna a falha sem reparar o índice original.",
+  "workspaceRecoveryDisableBody": "Reinicia o engine local no índice original; a falha anterior pode voltar.\n\nO índice de recuperação e as conversas criadas durante a recuperação são mantidos, mas os dois índices não sincronizam. Novas conversas podem não aparecer no índice original; você pode voltar quando quiser.",
   "workspaceRecoveryEnableStart": "Ativar e reiniciar",
   "workspaceRecoveryDisableStart": "Usar o original e reiniciar",
-  "workspaceRecoveryUnavailable": "A recuperação do índice não é suportada nesta versão. Confira o mecanismo local ou atualize o app.",
-  "workspaceRecoveryRestartIncomplete": "O modo foi alternado, mas o mecanismo ainda não terminou de parar. Aguarde até ele parar e inicie-o novamente.",
-  "workspaceRecoverySaveFailed": "Não foi possível salvar o modo do índice; o mecanismo não foi reiniciado. Confira o status e os registros do mecanismo.",
-  "workspaceRecoveryFailed": "A operação não terminou. Confira o status e os registros do mecanismo; esta página reflete o modo ativo."
+  "workspaceRecoveryUnavailable": "A recuperação do índice não é suportada nesta versão. Confira o engine local ou atualize o app.",
+  "workspaceRecoveryRestartIncomplete": "O modo foi alternado, mas o engine ainda não terminou de parar. Aguarde até ele parar e inicie-o novamente.",
+  "workspaceRecoverySaveFailed": "Não foi possível salvar o modo do índice; o engine não foi reiniciado. Confira o status e os registros do engine.",
+  "workspaceRecoveryFailed": "A operação não terminou. Confira o status e os registros do engine; esta página reflete o modo ativo."
 }

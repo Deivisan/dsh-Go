@@ -99,7 +99,7 @@
   "harmonyLaunchEmbedded": "Dentro do app",
   "harmonyLaunchNodeExited": "O engine saiu",
   "harmonyKwAccent": "cor,cor de destaque,paleta",
-  "harmonyKwPets": "pet,pets,companheira,baleia",
+  "harmonyKwPets": "pet,pets,companheiro,baleia",
   "harmonyKwVoice": "reconhecimento de fala,ditado,microfone,microfone,voz",
   "harmonyBackgroundSubtitleLong": "Uma conversa em execução tenta continuar depois que o app sai da tela",
   "harmonyBackgroundLocalLong": "Pode solicitar uma tarefa em segundo plano para as conversas continuarem (mostrada na barra de notificações).\n\nSe for negada ou recuperada pelo sistema, a conversa pausa e tenta retomar quando você volta",

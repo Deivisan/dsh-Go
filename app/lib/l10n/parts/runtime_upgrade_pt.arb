@@ -1,7 +1,7 @@
 {
-  "phoneRuntimeUpgradeBase": "Atualização pausada: o novo mecanismo pode não corresponder ao seu ambiente Linux. Tudo o que você instalou está intacto.\n\nFaça um backup completo e entre em contato com o mantenedor para migrar — não redefina nem desinstale o app.",
+  "phoneRuntimeUpgradeBase": "Atualização pausada: o novo engine pode não corresponder ao seu ambiente Linux. Tudo o que você instalou está intacto.\n\nFaça um backup completo e entre em contato com o mantenedor para migrar — não redefina nem desinstale o app.",
   "phoneRuntimeUpgradeManifest": "Não foi possível verificar o manifesto da atualização do runtime. A atualização foi pausada e seu ambiente está intacto. Confira o APK e entre em contato com o mantenedor — não redefina.",
   "phoneRuntimeUpgradeInterrupted": "A atualização do runtime foi interrompida; seus dados e arquivos de recuperação estão seguros. Tente instalar novamente — se ainda falhar, exporte os diagnósticos para o mantenedor sem redefinir nem apagar as pastas de recuperação.",
   "phoneRuntimeUpgradeSymlink": "A atualização foi pausada porque um caminho do sistema usa um symlink personalizado. Seu ambiente está intacto — faça backup dele e entre em contato com o mantenedor.",
-  "phoneRuntimeUpgradeRunning": "O mecanismo ou processos restantes ainda estão parando, então a atualização não começou. Pare o mecanismo local, aguarde a limpeza e tente novamente — não é preciso redefinir."
+  "phoneRuntimeUpgradeRunning": "O engine ou processos restantes ainda estão parando, então a atualização não começou. Pare o engine local, aguarde a limpeza e tente novamente — não é preciso redefinir."
 }

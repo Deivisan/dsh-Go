@@ -11,7 +11,7 @@
   "workshopMineConsentMessage": "A Oficina verifica quem você é com seu login do GitHub. Concorde com isso para ver seus envios.",
   "workshopMineConsentAction": "Ver detalhes",
   "workshopMineEmptyTitle": "Nenhum envio ainda",
-  "workshopMineEmptyMessage": "Fez um pet ou uma companheira? Envie-o para outros usarem.",
+  "workshopMineEmptyMessage": "Fez um pet ou um companheiro? Envie-o para outros usarem.",
   "workshopMineEmptyFiltered": "Nada com este status",
   "workshopMineLoadFailed": "Não foi possível carregar seus envios",
   "workshopMineStale": "Não foi possível obter o mais recente. Mostrando o que foi carregado antes.",

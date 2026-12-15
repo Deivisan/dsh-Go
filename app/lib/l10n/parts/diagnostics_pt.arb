@@ -7,7 +7,7 @@
   "automaticDiagnosticsConsent": "Quando algo falha, o app envia detalhes de versão, aparelho, runtime, erro, etapa de voz e saída, já anonimizados, ao seu provedor local de modelo (podem incidir cobranças do modelo). Nunca inclui chats, gravações, credenciais ou logs brutos.\n\nOs relatórios abrem em um chat separado somente leitura, sem interromper você, corrigir automaticamente ou publicar no GitHub. Desligar ou trocar de host interrompe novas execuções; dados enviados não podem ser retirados.",
   "automaticDiagnosticsEnable": "Concordar e ativar",
   "automaticDiagnosticsOff": "Desativada",
-  "automaticDiagnosticsWaiting": "Aguardando o mecanismo local em primeiro plano",
+  "automaticDiagnosticsWaiting": "Aguardando o engine local em primeiro plano",
   "automaticDiagnosticsReady": "Ativada; aguardando uma nova falha",
   "automaticDiagnosticsCollecting": "Coletando detalhes da falha",
   "automaticDiagnosticsAnalyzing": "Analisando em um chat separado (até 2 min)",

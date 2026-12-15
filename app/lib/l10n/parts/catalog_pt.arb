@@ -71,8 +71,8 @@
   "catalogRemoteSummary": "Conecte-se a um computador ou servidor",
   "catalogPhoneControl": "Controle de telefone",
   "catalogPhoneControlSummary": "Veja sua tela e toque para você",
-  "catalogEngine": "Mecanismo local",
-  "catalogEngineSummary": "Status do mecanismo e registros neste telefone",
+  "catalogEngine": "Engine local",
+  "catalogEngineSummary": "Status do engine e registros neste telefone",
   "catalogDiagnostics": "Diagnóstico",
   "catalogDiagnosticsSummary": "Exportar pacote de diagnóstico",
   "catalogWebSummary": "Interface DSH oficial",
@@ -104,7 +104,7 @@
   "catalogToolsSection": "Ferramentas",
   "catalogAllSettings": "Todas as configurações",
   "diagnosticsForAi": "Deixe a IA ler o diagnóstico",
-  "diagnosticsForAiHint": "Escreva o instantâneo onde o mecanismo possa lê-lo",
+  "diagnosticsForAiHint": "Escreva o instantâneo onde o engine possa lê-lo",
   "diagnosticsForAiDone": "Escrito – peça à IA para “verificar o diagnóstico”",
   "diagnosticsForAiFailed": "Não escrito: o tempo de execução local não está instalado"
 }

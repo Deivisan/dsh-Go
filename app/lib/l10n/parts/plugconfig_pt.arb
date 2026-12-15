@@ -44,6 +44,6 @@
   "pluginConfigNameTerminalTools": "Ferramentas terminais",
   "pluginConfigNameWorktree": "Gerenciador de árvore de trabalho",
   "pluginConfigNameWorktreeTools": "Ferramentas de árvore de trabalho",
-  "pluginConfigNameRalphWorkflow": "Mecanismo de fluxo de trabalho",
+  "pluginConfigNameRalphWorkflow": "Engine de fluxo de trabalho",
   "pluginConfigNameRalphTools": "Ferramentas Ralph"
 }
