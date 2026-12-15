@@ -73,7 +73,7 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
     }
     if (!s.follow) return s;
     final shared = ref.read(speechVoiceSettingsProvider);
-    return (shared ?? const CompanionVoiceSettings(source: CompanionVoiceSource.deepseek)).copyWith(on: s.on);
+    return (shared ?? const CompanionVoiceSettings(source: CompanionVoiceSource.system)).copyWith(on: s.on);
   }
 
   CompanionVoiceSettings? _seen;

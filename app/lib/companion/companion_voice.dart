@@ -36,6 +36,9 @@ enum CompanionVoiceEventType {
   fallback,
 }
 
+/// Locale asked from the phone's text-to-speech engine (Google TTS here).
+const companionVoiceLanguage = 'pt-BR';
+
 class CompanionVoiceEvent {
   const CompanionVoiceEvent(this.type, this.id, {this.start, this.end, this.loudness});
 
@@ -79,7 +82,7 @@ class CompanionVoice {
   }
 
   /// Whether the phone's engine can speak [language] (starting it the first time).
-  Future<bool> ready({String language = 'zh-CN'}) async {
+  Future<bool> ready({String language = companionVoiceLanguage}) async {
     try {
       return await _channel.invokeMethod<bool>('ready', {'language': language}) ?? false;
     } on Object {

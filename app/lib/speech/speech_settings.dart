@@ -21,14 +21,14 @@ const speechVoiceKeys = VoiceSettingsKeys(
   presetKeys: 'speech_voice_preset_keys',
 );
 
-/// The 朗读 voice: DeepSeek's until the person picks another. Its `on` is
-/// unused (reading aloud is a button, not a switch).
+/// The 朗读 voice: the phone's own (Google TTS) until the person picks another.
+/// Its `on` is unused (reading aloud is a button, not a switch).
 class SpeechVoiceSettingsController extends VoiceOutputSettingsController {
   @override
   VoiceSettingsKeys get keys => speechVoiceKeys;
 
   @override
-  CompanionVoiceSettings get defaults => const CompanionVoiceSettings(source: CompanionVoiceSource.deepseek);
+  CompanionVoiceSettings get defaults => const CompanionVoiceSettings(source: CompanionVoiceSource.system);
 }
 
 final speechVoiceSettingsProvider = NotifierProvider<SpeechVoiceSettingsController, CompanionVoiceSettings?>(
