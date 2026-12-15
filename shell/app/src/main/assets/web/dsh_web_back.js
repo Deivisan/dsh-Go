@@ -40,7 +40,23 @@
   var tries = null;
 
   function shown(el) {
-    return !!el && el.isConnected && el.getClientRects().length > 0;
+    if (!el || !el.isConnected || el.getClientRects().length === 0) return false;
+    // DSH Web keeps unmounted/closed popovers in the DOM with opacity 0 or
+    // 0x0 boxes; those must not swallow the first back press.
+    try {
+      if (el.checkVisibility && !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) {
+        return false;
+      }
+      var cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity || '1') <= 0.01) {
+        return false;
+      }
+      var r = el.getBoundingClientRect();
+      if (r.width < 1 || r.height < 1) return false;
+    } catch (e) {
+      /* fall back to the DOM check above */
+    }
+    return true;
   }
 
   function lastShown(selector, root) {
