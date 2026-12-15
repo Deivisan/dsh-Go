@@ -13,6 +13,8 @@
   "accessFeatureBackgroundNeeds": "Informa quando as tarefas terminam; precisa de notificações e acesso em segundo plano",
   "accessFeatureVoice": "Entrada de voz",
   "accessFeatureVoiceNeeds": "Precisa do microfone",
+  "accessFeatureAlerts": "Alertas de resposta",
+  "accessFeatureAlertsNeeds": "Precisa de notificações",
   "accessVoiceModel": "Funciona off-line; baixa um modelo de voz de cerca de {size} MB",
   "accessVoiceMetered": "Você está usando dados móveis; o download irá usá-lo",
   "accessFilesRiskBody": "A IA pode ler e alterar suas fotos, downloads e documentos.",

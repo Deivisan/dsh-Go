@@ -185,6 +185,7 @@
   "featuresRepeatInterval": "Intervalo",
   "featuresRepeatOnce": "Uma vez",
   "featuresRepeatAdvanced": "Avançado",
+  "featuresRepeatCustom": "Personalizado",
   "featuresIntervalSeconds": "Segundos",
   "featuresZoneUnavailable": "Fuso horário indisponível",
   "featuresChooseDay": "Escolha pelo menos um dia",

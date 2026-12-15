@@ -39,5 +39,6 @@
   "webTargetCordisMissing": "Não foi possível encontrar o painel Cordis. O plugin pode ter sido removido.",
   "webTargetNewChatFailed": "Não foi possível iniciar um conversa. Você está na página inicial do DSH Web.",
   "webTargetPageFailed": "Não foi possível abrir esta página. Você está na página inicial do DSH Web.",
-  "webConnectHostFirst": "Conecte-se a “{name}”para abrir o DSH Web"
+  "webConnectHostFirst": "Conecte-se a “{name}”para abrir o DSH Web",
+  "webTargetTabMissing": "Não foi possível encontrar esta aba. Seu plug-in pode estar desligado."
 }

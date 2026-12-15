@@ -22,5 +22,11 @@
   "liveSettingsFooter": "Atualizações ao vivo do Android 16. Exibido no Xiaomi HyperOS 3.1+, OPPO / OnePlus ColorOS 16, Honor MagicOS 10 e Pixel; O Atomic Island da vivo e o Now Bar da Samsung estão abertos apenas para aplicativos com os quais o fabricante tem parceria.",
   "liveUnsupported": "O sistema deste telefone ainda não suporta atividades ao vivo",
   "liveBlockedTitle": "As atividades ao vivo estão desativadas para DSH Go",
-  "liveBlockedText": "Ative atividades ao vivo para DSH Go nas configurações do sistema (alguns telefones chamam isso de “Mostrar em alertas ao vivo”)"
+  "liveBlockedText": "Ative atividades ao vivo para DSH Go nas configurações do sistema (alguns telefones chamam isso de “Mostrar em alertas ao vivo”)",
+  "liveStop": "Parar",
+  "liveStale": "Sem atualizar · abra o app",
+  "liveIosSubtitle": "Mostre seu pet, progresso e timer na Dynamic Island e na tela de bloqueio",
+  "liveIosFooter": "Requer iOS 16.2+ (Dynamic Island ou tela de bloqueio; os títulos ficam ocultos na tela de bloqueio). O iOS 17+ permite parar um turno pelo cartão; apps suspensos mostram “Sem atualizar”.",
+  "liveIosUnsupported": "Requer iOS 16.2 ou posterior",
+  "liveIosBlockedText": "Ative as Live Activities em Configurações → DSH Go"
 }

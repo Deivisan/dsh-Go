@@ -1,4 +1,7 @@
 {
+  "plugslotsSurfaceComposerTools": "Ferramentas do painel +",
+  "plugslotsSurfaceSessionActions": "Ações da conversa",
+  "plugslotsSurfaceTurnNote": "Notas do turno",
   "plugslotsSurfaceComposerActions": "Botões do compositor",
   "plugslotsSurfaceMessageActions": "Menu de mensagens",
   "plugslotsSurfaceComposerStrip": "Linha de status",

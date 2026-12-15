@@ -4,6 +4,9 @@
   "usageStatsFooter": "Apenas contagens de uso, versões e fabricante do telefone. Nunca conversas, arquivos ou contas.",
   "usageNoticeBody": "Sem conversas ou informações pessoais.\nDesligue a qualquer momento.",
   "usageUpgradeNotice": "Novo: estatísticas de uso anônimas, para ajudar a melhorar o DSH Go.\nSem conversas ou informações pessoais.",
+  "usageV4Welcome": "Resumos diários de recursos e tokens. Sem conversas. Desligue quando quiser.",
+  "usageV4Notice": "Resumos diários de uso de recursos, contagem de tokens e falhas. Sem conversas.",
   "usageUpgradeLearn": "Saiba mais",
-  "usageUpgradeOff": "Desligue"
+  "usageUpgradeOff": "Desligue",
+  "usageStatsAndroidFooter": "Envia estatísticas anônimas de recursos (sem conversas, arquivos ou contas). Quando desligado, o Android coleta apenas contagens diárias de atividade."
 }
