@@ -32,7 +32,7 @@
   "linuxReinstallHint": "Apaga tudo dentro do Linux; ativar de novo instala do zero",
   "linuxReinstallAfterRestart": "O Linux já foi executado nesta sessão. Saia e reabra o app para reinstalar",
   "linuxReinstallTitle": "Reinstalar o Linux?",
-  "linuxReinstallBody": "Limpa tudo dentro do Linux: softwares instalados, pacotes Python, arquivos só do Linux e contas conectadas (como o gh). Os arquivos do espaço de trabalho do chat ficam seguros.\n\nA chave permanece desligada; ativá-la de novo baixa uma cópia nova.",
+  "linuxReinstallBody": "Limpa tudo dentro do Linux: softwares instalados, pacotes Python, arquivos só do Linux e contas conectadas (como o gh). Os arquivos do espaço de trabalho da conversa ficam seguros.\n\nA chave permanece desligada; ativá-la de novo baixa uma cópia nova.",
   "linuxRetainedRefused": "Os dados Linux existentes não são mais compatíveis (muitas vezes após uma atualização do app) e não serão substituídos automaticamente. Toque em “Reinstalar o Linux” para limpá-los e depois ative o Linux de novo. ({code})",
   "@linuxRetainedRefused": {
     "placeholders": {

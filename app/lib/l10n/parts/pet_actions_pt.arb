@@ -2,7 +2,7 @@
   "petActionSending": "Enviando…",
   "petActionTargetChanged": "Host alterado. Reabrir pergunta rápida; seu texto é mantido.",
   "petActionSendFailed": "Não foi possível enviar. Seu texto é mantido; tente novamente.",
-  "petActionBusy": "Este conversa está ocupado. Escolha Novo conversa.",
+  "petActionBusy": "Esta conversa está ocupado. Escolha Nova conversa.",
   "petActionVoiceMissing": "Baixe primeiro o modelo de voz offline no aplicativo.",
   "petActionVoiceTitle": "Voz para pergunta rápida",
   "petActionVoiceReturn": "De volta ao animal de estimação",

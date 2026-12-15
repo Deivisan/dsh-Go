@@ -3,7 +3,7 @@
   "@companionPhoneConnectionReplaced": {
     "description": "A newer callback owner replaced this pending phone connection."
   },
-  "companionPhoneSessionUnavailable": "O host não encontra esta sessão do companheiro (ou o preset dela mudou). Reabra o quarto dela.",
+  "companionPhoneSessionUnavailable": "O host não encontra esta sessão do companheiro (ou o preset dele mudou). Reabra o quarto dele.",
   "@companionPhoneSessionUnavailable": {
     "description": "The current session no longer resolves to the selected companion."
   },

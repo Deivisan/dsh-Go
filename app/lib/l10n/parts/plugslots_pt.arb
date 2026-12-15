@@ -22,7 +22,7 @@
   "plugslotsAllow": "Permitir",
   "plugslotsNoResponse": "{plugin} não respondeu",
   "plugslotsFailed": "{plugin} encontrou um problema",
-  "plugslotsNeedsChat": "Abra um conversa primeiro",
+  "plugslotsNeedsChat": "Abra uma conversa primeiro",
   "plugslotsFromPlugin": "De {plugin}",
   "plugslotsPanelOffline": "Não é possível acessar o plug-in",
   "plugslotsIssueTooMany": "Até {max}; o resto está escondido",

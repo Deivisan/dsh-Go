@@ -20,7 +20,7 @@
   "wallpaperPreviewPaused": "Visualização · Movimento pausado",
   "wallpaperPreviewReducedMotion": "Visualização · Primeiro quadro (movimento reduzido)",
   "wallpaperPreviewLightweight": "Visualização · Primeiro quadro (Modo leve)",
-  "wallpaperFooter": "Exibido na página inicial, nos conversas e na gaveta. Clarear se aplica no modo claro, Escurecer no modo escuro; o texto sempre permanece claro. PNG, JPEG ou WebP, até 15 MB.",
+  "wallpaperFooter": "Exibido na página inicial, nas conversas e na gaveta. Clarear se aplica no modo claro, Escurecer no modo escuro; o texto sempre permanece claro. PNG, JPEG ou WebP, até 15 MB.",
   "wallpaperFooterMedia": "Exibido na página inicial, nas conversas e na gaveta. Clarear vale no modo claro, Escurecer no modo escuro. Imagens (PNG, JPEG, WebP ou GIF) até 15 MB, vídeos MP4 até 30 MB; um vídeo fica em loop, com o som desligado a menos que você aumente.",
   "wallpaperChanged": "Papel de parede alterado",
   "wallpaperTooLarge": "A imagem tem mais de 15 MB",
@@ -38,5 +38,5 @@
   "wallpaperSampleAnswer": "Sim. A tarde de sábado está ensolarada com uma leve brisa e ondas abaixo de meio metro, o melhor dia desta semana.",
   "wallpaperSampleNote": "Esfria rápido à noite, então traga uma jaqueta leve.",
   "wallpaperSampleTool": "Verificamos 3 fontes meteorológicas",
-  "searchKwWallpaper": "plano de fundo, imagem de plano de fundo, plano de fundo do conversa, plano de fundo personalizado, pano de fundo, desfoque, foto"
+  "searchKwWallpaper": "plano de fundo, imagem de plano de fundo, plano de fundo da conversa, plano de fundo personalizado, pano de fundo, desfoque, foto"
 }
