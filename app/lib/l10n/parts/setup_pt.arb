@@ -1,0 +1,13 @@
+{
+  "setupAppearanceTitle": "Escolha a aparência",
+  "setupAppearanceMessage": "Você pode mudar isso quando quiser em Configurações",
+  "setupLightMode": "Modo leve",
+  "setupCapsulePreparing": "Preparando o ambiente de execução",
+  "setupCapsuleProgress": "Runtime {percent}%",
+  "setupCapsuleProgressSemantics": "Preparando o runtime, {percent}% concluído",
+  "setupCapsuleReady": "Runtime pronto",
+  "setupCapsuleFailed": "Falha na instalação",
+  "setupWaitingBody": "Continua sozinho quando estiver pronto",
+  "setupNotifyWhenDone": "Avisaremos quando terminar",
+  "setupAwaitSignIn": "O login do DeepSeek abre quando estiver pronto"
+}
