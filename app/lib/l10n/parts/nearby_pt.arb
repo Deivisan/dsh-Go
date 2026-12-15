@@ -1,0 +1,9 @@
+{
+  "nearbyThisChat": "Este conversa",
+  "nearbyPermissionTitle": "Permissões para este conversa",
+  "nearbyNewChatDefault": "Novos conversas: {name}",
+  "nearbySetAsDefault": "Use para novos conversas",
+  "nearbyManageModels": "Gerenciar modelos",
+  "nearbyPermissionPill": "Permissões para este conversa: {name}",
+  "nearbyChange": "Mudança"
+}

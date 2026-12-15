@@ -1,0 +1,18 @@
+{
+  "a11yRestoreTitle": "Restaure a acessibilidade automaticamente",
+  "searchKwA11yRestore": "acessibilidade, restaurar, reconectar, recuperação automática, permissão, ADB, Shizuku, Sui, root",
+  "a11yRestoreNeedsGrant": "Autorização necessária",
+  "a11yRestoreNotice": "Uma vez autorizada, a acessibilidade será reativada se estiver desativada nas configurações do sistema. Para interromper o controle do telefone, desligue-o no DSH Go.",
+  "a11yRestoreForceStop": "Após uma parada forçada, reabra o DSH Go para restaurar o serviço.",
+  "a11yRestoreGrant": "Autorizar e ativar",
+  "a11yRestoreGrantShizuku": "Conceda com Shizuku",
+  "a11yRestoreGrantShizukuPermission": "Autorize Shizuku e depois conceda",
+  "a11yRestoreGrantAdb": "Conceder com Direct ADB",
+  "a11yRestoreRootNote": "Usa a conexão raiz autorizada para conceder somente esta permissão.",
+  "a11yRestoreSetup": "Configure Shizuku ou depuração sem fio",
+  "a11yRestoreWaiting": "Permitir a solicitação em Shizuku",
+  "a11yRestoreWaitingSui": "Permitir a solicitação em Sui",
+  "a11yRestoreComputer": "Ou conecte-se a um computador e execute uma vez:",
+  "a11yRestoreCopy": "Comando copiar",
+  "a11yRestoreCopied": "Comando copiado"
+}

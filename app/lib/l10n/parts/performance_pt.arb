@@ -1,0 +1,22 @@
+{
+  "performanceTitle": "Desempenho",
+  "performanceAuto": "Automático",
+  "performanceFull": "Completo",
+  "performanceLight": "Luz",
+  "performanceAutoHint": "Ajustar os efeitos padrão para este dispositivo",
+  "performanceFullHint": "Mantenha o desfoque e a animação",
+  "performanceLightHint": "Reduzir os efeitos contínuos e o uso de recursos",
+  "performanceChoiceHint": "Suas escolhas de animal de estimação e mecanismo têm prioridade",
+  "performanceCooling": "Reduzindo efeitos até que o dispositivo esfrie",
+  "performanceEffects": "Efeitos de interface",
+  "performanceBlur": "Borrão de vidro",
+  "performanceAnimations": "Animação de interface",
+  "performanceSystemMotion": "Também segue a configuração de remoção de animações do sistema",
+  "performanceFollowMode": "Siga o modo de desempenho",
+  "performanceRemoteHint": "Conecte-se a um computador ou servidor para reduzir o trabalho neste telefone",
+  "performanceRefresh": "Taxa de atualização",
+  "performanceRefreshMax": "Máx.",
+  "performanceRefreshSystem": "Sistema",
+  "performanceRefreshHint": "Automático: mais rápido ao desenhar, devolvido quando parado; Sistema: o sistema decide.",
+  "searchKwRefreshRate": "taxa de atualização alta atualização 120 Hz 90 Hz suave"
+}

@@ -1,0 +1,9 @@
+{
+  "usageStatsTitle": "Envie estatísticas de uso anônimas",
+  "usageStatsSection": "Melhorar o DSH Go",
+  "usageStatsFooter": "Apenas contagens de uso, versões e fabricante do telefone. Nunca conversas, arquivos ou contas.",
+  "usageNoticeBody": "Sem conversas ou informações pessoais.\nDesligue a qualquer momento.",
+  "usageUpgradeNotice": "Novo: estatísticas de uso anônimas, para ajudar a melhorar o DSH Go.\nSem conversas ou informações pessoais.",
+  "usageUpgradeLearn": "Saiba mais",
+  "usageUpgradeOff": "Desligue"
+}
