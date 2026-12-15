@@ -7,6 +7,8 @@
   "hubSessionChangedFiles": "Arquivos alterados",
   "hubSessionTrajectoryHint": "As etapas e o tempo de cada turno aparecem aqui",
   "hubSessionLoadEarlier": "Carregar turnos anteriores",
+  "hubSessionShowInChat": "Mostrar na conversa",
+  "hubSessionShowSteps": "Mostrar etapas",
   "hubSessionError": "Erro",
   "hubSessionInterrupted": "Interrompido",
   "hubSessionOutputLimit": "Limite de saída atingido",
@@ -22,6 +24,7 @@
   "hubSessionPlanHint": "AI planeja primeiro, sem alterar arquivos",
   "hubSessionTodos": "Tarefas",
   "hubSessionNotStarted": "Não iniciado",
+  "hubSessionTokenSpeed": "tokens/s",
   "hubSessionTurnUsage": "Uso por turno",
   "hubSessionNoSubagents": "Nenhum subagente enviado",
   "hubSessionDelegations": "Histórico de delegação",
@@ -31,6 +34,8 @@
   "hubTabProgress": "Progresso",
   "hubTabContext": "Contexto",
   "hubTabSubagents": "Subagentes",
+  "hubTabJobs": "Trabalhos",
+  "hubSessionJobs": "Trabalhos",
   "hubPlugins": "Plug-ins",
   "hubSettingsFullAccessTitle": "Ativar acesso total?",
   "hubSettingsFullAccessBody": "A IA não perguntará antes de executar comandos ou alterar arquivos.",
@@ -145,6 +150,7 @@
   "hubTableTintNoneHint": "Apenas linhas de grade, as mais claras",
   "hubAbout": "Sobre DSH Go",
   "hubAboutAuthor": "Autor original de DSH Go",
+  "hubAboutWebsite": "Site pessoal",
   "hubAboutBilibili": "Perfil de Bilibili",
   "hubAboutX": "Perfil X",
   "hubAboutGithub": "Perfil GitHub",
@@ -167,5 +173,199 @@
   "hubQuickPanelSwipe": "Abra deslizando para a esquerda",
   "hubQuickPanelSwipeHint": "Deslize da direita para a esquerda no conversa. Blocos de código, tabelas e outros conteúdos rolados lateralmente não são afetados.",
   "hubQuickPanelItems": "O que lista",
-  "hubQuickPanelItemsNone": "Nada escolhido: deslizar para a esquerda não abre"
+  "hubQuickPanelItemsNone": "Nada escolhido: deslizar para a esquerda não abre",
+  "easterEggKnockHint": "{remaining, plural, =1{1 batida restante} other{{remaining} batidas restantes}}",
+  "@easterEggKnockHint": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "easterEggKeepsakePill": "{unlocked}/{total} lembranças",
+  "@easterEggKeepsakePill": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "easterEggTicketEyebrow": "SONAR DO MAR PROFUNDO · CANAL SECRETO",
+  "easterEggTicketTitle": "Você encontrou a porta embaixo da chaminé",
+  "easterEggTicketBody": "Obrigado por tocar até aqui embaixo. O DSH Go é um peixinho voador nadando dentro do seu telefone — que ele ajude a transformar suas ideias mais malucas em realidade.",
+  "easterEggTicketFirstEcho": "Primeiro eco",
+  "easterEggTicketHull": "Casco",
+  "easterEggTicketBadges": "Lembranças",
+  "easterEggOpenCabinet": "Abrir caixa de lembranças",
+  "easterEggKeepTicket": "Guardar passe",
+  "easterEggCabinetTitle": "Lembranças do mar profundo",
+  "easterEggCabinetSubtitle": "Marcas discretas ao longo da viagem, prontas para os futuros cartões de peixe-voador",
+  "easterEggViewTicket": "Ver passe de embarque",
+  "easterEggBadgeUnlit": "Não aceso",
+  "easterEggBadgeKnockerTitle": "Batedor da Chaminé",
+  "easterEggBadgeKnockerDesc": "Dez batidas no nome do autor acordaram um eco lá embaixo na chaminé",
+  "easterEggBadgeNightTitle": "Vigia da Noite",
+  "easterEggBadgeNightDesc": "Sintonizado no mar profundo durante as horas de silêncio depois da meia-noite",
+  "easterEggBadgeNightHint": "Dica: Visite aqui entre a meia-noite e as 5h da manhã",
+  "easterEggBadgeCabinTitle": "Confidente do Quarto",
+  "easterEggBadgeCabinDesc": "Alguém mora no Quarto do Companheiro para compartilhar o segredo",
+  "easterEggBadgeCabinHint": "Dica: Convide alguém para o Quarto do Companheiro e ouça o que ela diz",
+  "easterEggBadgeVoyagerTitle": "Viajante do Horizonte",
+  "easterEggBadgeVoyagerDesc": "Visitou a costa de chimneys.ai ou vinculou um host distante",
+  "easterEggBadgeVoyagerHint": "Dica: Visite chimneys.ai acima, ou adicione um host remoto",
+  "easterEggBadgeWorkshopTitle": "Criador do Workshop",
+  "easterEggBadgeWorkshopDesc": "Sua criação está no ar no Workshop para outros capitães aproveitarem",
+  "easterEggBadgeWorkshopHint": "Dica: Publique uma criação aprovada no Workshop",
+  "stargazerBadgeTitle": "Observador de Estrelas",
+  "stargazerBadgeDesc": "Acendeu uma estrela para o DSH Go no GitHub · Gravado para @{login}",
+  "@stargazerBadgeDesc": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerBadgeHint": "Dica: Marque o DSH Go com uma estrela no GitHub e verifique na página Sobre para forjar esta medalha dourada",
+  "stargazerInviteEyebrow": "OBSERVADOR DE ESTRELAS · MEDALHA DE LEMBRANÇA",
+  "stargazerInviteTitle": "Medalha Pixel de Observador de Estrelas",
+  "stargazerInviteBody": "Marque com uma estrela no GitHub para incrustar a estrela de ouro e carimbar o verso",
+  "stargazerInviteAction": "Inspecionar",
+  "stargazerPlaqueEyebrow": "PLACA DE OBSERVADOR DE ESTRELAS",
+  "stargazerPlaqueTitle": "Toque para inspecionar em 3D",
+  "stargazerTiltHint": "Arraste 360° para inspecionar · Vire para ver o carimbo do verso",
+  "stargazerSheetTitle": "Inspecionar placa",
+  "stargazerInspectFront": "Frente",
+  "stargazerInspectBack": "Verso",
+  "stargazerInspectZoom": "Macro",
+  "stargazerSheetLead": "Cada estrela no GitHub é um farol que guia este peixinho voador cada vez mais fundo no mar. Verifique com acesso somente leitura e escopo zero ao GitHub para gravar seu usuário para sempre.",
+  "stargazerSignInTitle": "Conecte o GitHub para verificar a estrela",
+  "stargazerSignInLead": "Lê apenas seu perfil público e seu status público de estrela (sem escopos de repositório ou de escrita).",
+  "stargazerVerifySignedIn": "Verificar @{login} e forjar a medalha",
+  "@stargazerVerifySignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerConnectAndVerify": "Conectar ao GitHub e verificar",
+  "stargazerOpenRepo": "Marque o DSH Go com uma estrela no GitHub",
+  "stargazerChecking": "Verificando o status de estrela no GitHub de @{login}…",
+  "@stargazerChecking": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerNotYetStarred": "Conectado como @{login}, mas nenhuma estrela encontrada no repositório ainda. Marque o repositório com uma estrela abaixo e toque em Verificar de novo para forjar sua medalha!",
+  "@stargazerNotYetStarred": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "stargazerVerifyAgain": "Já dei a estrela — verificar de novo",
+  "stargazerNetworkError": "Não consegui acessar o GitHub agora. Tente de novo em instantes.",
+  "stargazerUnconfigured": "O login no GitHub não está configurado nesta versão.",
+  "stargazerForgedTitle": "Sua Medalha de Estrela Dourada está forjada",
+  "stargazerForgedBody": "Exibida permanentemente no Sobre e na sua Caixa de Lembranças — e alguém no Quarto do Companheiro tem um agradecimento esperando por você.",
+  "stargazerEngravedAccount": "Gravado para",
+  "stargazerEngravedDate": "Estrela em",
+  "stargazerSwitchAccount": "Trocar conta do GitHub",
+  "whaleIslandTitle": "Ilha da Baleia · Cabine 3D",
+  "whaleIslandNumberedTitle": "Ilha da Baleia #{serialNo}",
+  "@whaleIslandNumberedTitle": {
+    "placeholders": {
+      "serialNo": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandCardLitPendingSubtitle": "A lâmpada quente está acesa · Sincronize seu número global da ilha",
+  "whaleIslandOneTapStarCta": "Marque com uma estrela no GitHub e reivindique sua ilha",
+  "whaleIslandVerifyNowSignedIn": "Já marcou? Verifique @{login}",
+  "@whaleIslandVerifyNowSignedIn": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "whaleIslandVerifyNowConnect": "Já marcou? Conecte o GitHub para reivindicar",
+  "whaleIslandReturnGuideSignedIn": "Volte aqui depois de marcar — verificaremos e gravaremos seu número automaticamente",
+  "whaleIslandReturnGuideSignIn": "Depois de marcar, conecte o GitHub em um passo para reivindicar seu número único",
+  "whaleIslandDaysTogether": "{days, plural, =1{1 dia juntos} other{{days} dias juntos}}",
+  "@whaleIslandDaysTogether": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandMoodNight": "Noite",
+  "whaleIslandMoodSunset": "Pôr do sol",
+  "whaleIslandMoodMorning": "Manhã",
+  "whaleIslandCamOverview": "Visão geral",
+  "whaleIslandCamWhale": "Baleia",
+  "whaleIslandCamPlaque": "Placa",
+  "whaleIslandSyncNumber": "Sincronizar número da ilha",
+  "whaleIslandSyncingNumber": "Reivindicando seu número global da ilha…",
+  "whaleIslandClaimSyncError": "Sua estrela foi verificada! Não consegui acessar o registro da ilha agora — toque em Sincronizar número da ilha quando quiser para reivindicar seu número sequencial.",
+  "whaleIslandClaimUnauthorized": "Seu login no GitHub expirou. Reconecte o GitHub para sincronizar seu número da ilha.",
+  "whaleIslandStageLoading": "Acendendo a lâmpada da cabine 3D…",
+  "whaleIslandStageUnavailable": "Não foi possível carregar a cena 3D da Ilha da Baleia agora. Tente de novo.",
+  "whaleIslandZeroScopeNote": "Zero escopo de escrita · Verifica apenas o status público de estrela",
+  "whaleIslandUnlockCelebration": "Bem-vindo ao lar, guardião da Ilha da Baleia #{serialNo}",
+  "@whaleIslandUnlockCelebration": {
+    "placeholders": {
+      "serialNo": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandStatsScarcity": "{claimed} observadores de estrelas se estabeleceram · Próximo NO. {nextSerial}",
+  "@whaleIslandStatsScarcity": {
+    "placeholders": {
+      "claimed": {
+        "type": "int"
+      },
+      "nextSerial": {
+        "type": "String"
+      }
+    }
+  },
+  "whaleIslandSettingsEntryTitle": "Ilha da Baleia · Diorama 3D",
+  "whaleIslandSettingsEntryUnlit": "Marque com uma estrela para reivindicar seu número",
+  "whaleIslandEntryValueUnlit": "Marque com uma estrela para reivindicar",
+  "whaleIslandSettingsEntryLit": "Ilha #{serial} · Entrar no diorama 360°",
+  "@whaleIslandSettingsEntryLit": {
+    "placeholders": {
+      "serial": {
+        "type": "int"
+      }
+    }
+  },
+  "whaleIslandStarPromptCardTitle": "Marque com uma estrela para reivindicar seu diorama 3D numerado e único",
+  "whaleIslandStarPromptCardSub": "829.440 quartos únicos · Placa de número em relevo",
+  "whaleIslandStarPromptPreviewBtn": "Ver prévia 3D",
+  "whaleIslandPosterBtn": "Cartão",
+  "whaleIslandPosterTitle": "Cartão da Ilha da Baleia",
+  "whaleIslandPosterSave": "Salvar nas Fotos",
+  "whaleIslandPosterShare": "Compartilhar cartão",
+  "whaleIslandPosterSaved": "Salvo nas Fotos",
+  "whaleIslandPosterSaveFailed": "Não consegui salvar — tente compartilhar pelo sistema",
+  "whaleIslandPosterUnlitHint": "Marque o DSH Go com uma estrela para ganhar seu número",
+  "whaleIslandCardUnnumbered": "Ilha da Baleia · sem número",
+  "whaleIslandCardPalette": "Cores do cartão",
+  "whaleIslandCardVerseCreamStudio": "Luz da tarde sobre a tela.\nNada está com pressa.",
+  "whaleIslandCardVerseMidnightGalaxy": "No fundo da noite,\nas estrelas e a lâmpada ainda estão acordadas.",
+  "whaleIslandCardVerseForestLetter": "No meio de uma carta,\nas árvores lá fora ficaram um pouco mais verdes.",
+  "whaleIslandCardVerseSunsetAmber": "Quando o sol se pôs,\na casinha se acendeu.",
+  "whaleIslandCardVerseDeepseaCabin": "Lá fora, o mar profundo.\nAqui dentro, uma lâmpada quente.",
+  "whaleIslandCardVerseSakuraLoft": "O chá meio frio,\nas flores ainda caindo."
 }
