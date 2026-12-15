@@ -78,14 +78,9 @@ body > [class*="_overlay"] {
 /* ── Drawer layout: one column, the sidebar a drawer ──────────────────────── */
 
 /* DSH 0.2.2 on, below 768px: the official drawer (data-sidebar-drawer on the
-   frame) in place of the one below. Its opener sits under the app's buttons,
-   which drive it; the header's own room for it is _headerLeading's, below. */
-:root[data-dsh-app-layout="drawer"] [data-sidebar-drawer] {
-  --dsh-frame-leading-clearance: 0px !important;
-}
-:root[data-dsh-app-layout="drawer"] [data-sidebar-drawer] [data-sidebar-opener] {
-  visibility: hidden;
-}
+   frame) in place of the one below. DeiviCel keeps the official opener button
+   and clearance (--dsh-frame-leading-clearance = 48px from the DSH CSS); no
+   app-provided floating buttons cover it. */
 /* Edge to edge like the app's own: it and its scrim run under the status bar
    and the gesture bar, its content starts clear of them (below). */
 :root[data-dsh-app-layout="drawer"] [data-slot="root"] > [class*="_frame"][data-sidebar-drawer] > [class*="_sidebarCol"],
