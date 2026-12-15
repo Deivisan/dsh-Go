@@ -144,17 +144,32 @@ jobs:
           path: runtime/.cache
           key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
 
+      # The licensed companion pack stays out of the repository (upstream
+      # convention, .gitignore) and is attached to this fork's release as
+      # companion-pack-whale-girl.zip; place it so the APK carries the
+      # companion room natively, like upstream release builds do.
+      - name: Fetch the companion pack
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download v0.0.1 --repo "$GITHUB_REPOSITORY" \
+            -p companion-pack-whale-girl.zip -O "$RUNNER_TEMP/companion-pack-whale-girl.zip"
+          python3 -I tooling/companion_pack.py place "$RUNNER_TEMP/companion-pack-whale-girl.zip"
+
       # v1 is debug-signed on purpose: no key.properties in the checkout, so
       # the release build falls back to the debug key (build.gradle.kts).
-      # --no-companion: the licensed companion pack is not available here.
-      - name: Build the arm64 APK (debug-signed, no companion pack)
+      - name: Build the arm64 APK (debug-signed, with companion pack)
         env:
           VERSION_NAME: ${{ steps.version.outputs.name }}
           # runtime/tawcroot/build.py pins this exact NDK (source.json).
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.NDK_VERSION }}
         run: |
           rm -f app/android/key.properties
-          tooling/build-apk.sh --no-companion --keep-daemon --build-name "$VERSION_NAME"
+          tooling/build-apk.sh --keep-daemon --build-name "$VERSION_NAME"
+
+      - name: Check the companion pack is embedded
+        run: python3 -I tooling/companion_pack.py check app/build/app/outputs/flutter-apk/app-arm64-release.apk
 
       - name: Rename to the release asset name and checksum
         id: assets
