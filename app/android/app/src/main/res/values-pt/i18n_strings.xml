@@ -18,6 +18,8 @@
     <string name="notify_group_chats">Conversas</string>
     <string name="notify_channel_done">Turno concluído</string>
     <string name="notify_channel_done_description">Um turno de conversa termina, falha ou para enquanto o aplicativo está em segundo plano</string>
+    <string name="notify_channel_failed">Turno com falha</string>
+    <string name="notify_channel_failed_description">Um turno de conversa falha ou dá erro enquanto o aplicativo está em segundo plano</string>
     <string name="notify_channel_attention">Precisa de aprovação</string>
     <string name="notify_channel_attention_description">O agente precisa de aprovação ou de uma resposta</string>
     <string name="notify_action_failed">Não foi possível concluir</string>

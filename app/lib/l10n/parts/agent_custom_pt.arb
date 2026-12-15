@@ -1,0 +1,17 @@
+{
+  "agentCustomTitle": "Agentes personalizados",
+  "agentCustomIntro": "Qualquer agente de linha de comando que fale ACP pode ser adicionado. Ele executa neste host.",
+  "agentCustomEmpty": "Ainda não há agentes personalizados",
+  "agentCustomAdd": "Adicionar agente",
+  "agentCustomAdding": "Adicionando…",
+  "agentCustomLoadFailed": "Não foi possível carregar os agentes personalizados",
+  "agentCustomPresets": "Comuns",
+  "agentCustomCommand": "Comando",
+  "agentCustomCommandHelper": "Executa no host. Instale-o lá primeiro.",
+  "agentCustomRuns": "Executa",
+  "agentCustomCopyCommand": "Copiar comando",
+  "agentCustomRemoveTitle": "Remover “{name}”?",
+  "agentCustomRemoveBody": "Ele apenas sai da lista de agentes deste host. O programa permanece instalado.",
+  "agentCustomRemoveFailed": "Não foi possível remover: {detail}",
+  "agentCustomEntryHint": "Adicionar qualquer agente de linha de comando que fale ACP"
+}

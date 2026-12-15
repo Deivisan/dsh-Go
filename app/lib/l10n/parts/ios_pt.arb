@@ -5,6 +5,7 @@
   "iosCommandExportDescription": "Exportar o histórico completo desta conversa como ZIP para compartilhar ou salvar nos Arquivos",
   "iosEnableBanners": "Ative os Banners em Configurações se eles não aparecerem",
   "iosNotificationSettingsFailed": "Não foi possível abrir as configurações do sistema. Ative as notificações em Configurações → DSH Go → Notificações.",
+  "iosRemoteAlertsRequirement": "Os alertas de host remoto precisam do app aberto — o iOS suspende as conexões remotas pouco depois de você sair; as tarefas locais continuam em execução com a proteção em segundo plano",
   "iosVoiceSystemHint": "Usar o reconhecimento de fala do sistema",
   "iosVoiceAllowSystem": "Permitir o reconhecimento de fala em Configurações",
   "iosPluginsPermissionLocalThirdParty": "Executa com as permissões do DSH: pode ler/gravar arquivos, executar comandos e ler chaves de API fora da sandbox.\n\nDe terceiros; não revisado pelo DSH.",

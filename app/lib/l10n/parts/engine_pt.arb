@@ -153,6 +153,7 @@
   "engineGeneralAppSidebar": "Barra lateral do aplicativo",
   "engineGeneralDefaultBrowser": "Navegador padrão",
   "engineGeneralBusySend": "Envie enquanto a IA está funcionando",
+  "engineGeneralBusySendHint": "As conversas com agentes também seguem isso",
   "engineGeneralQueueSend": "Fila",
   "engineGeneralSteerSend": "Dirigir",
   "engineFieldTheme": "Tema",

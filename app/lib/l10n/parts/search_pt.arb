@@ -124,5 +124,6 @@
   "searchKwUsageStats": "estatísticas,estatísticas,dados de uso,análises,telemetria,anônimo,privacidade,dados",
   "searchKwQuickPanel": "deslizar, deslizar para a esquerda, atalhos, gestos, painel rápido, acesso rápido",
   "searchNeedsSlimShown": "Guardado no Modo simples",
-  "searchKwSlimMode": "simples, simplificar, ocultar, descomplicar, recursos demais, inchaço, companheiro, quarto, taverna, pet, ilha da baleia, comunidade, fórum"
+  "searchKwSlimMode": "simples, simplificar, ocultar, descomplicar, recursos demais, inchaço, companheiro, quarto, taverna, pet, ilha da baleia, comunidade, fórum",
+  "searchKwAgents": "agentes,Claude,Codex,Antigravity,agy,agente externo,login do agente,modo de permissão"
 }
