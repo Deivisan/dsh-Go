@@ -1,0 +1,170 @@
+# Fork (Deivisan/dsh-Go) APK build: arm64, debug-signed, manual-only.
+# Mirrors the upstream hosted setup (ci.yml setups, release-apk.yml build
+# steps) without the self-hosted runner, keystore secrets or CN toolchain
+# mirrors from tooling/setup-toolchain.sh. No push trigger: dispatch by hand.
+name: Build APK (fork pt-BR)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version name, without a leading v (e.g. 1.9.2-ptbr.1)
+        required: true
+        default: 1.9.2-ptbr.1
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-apk-fork-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: 3.47.7
+  NODE_VERSION: 24.22.3
+  GRADLE_VERSION: 9.3.1
+  TZ: Asia/Shanghai
+  # Aliyun Maven mirrors are slow from a hosted US runner (ci.yml android job).
+  DSH_MAVEN_MIRRORS: "0"
+  # Same bounds as release-apk.yml: no daemon, capped workers/heap.
+  GRADLE_OPTS: -Xmx2560m -XX:MaxMetaspaceSize=768m -XX:ReservedCodeCacheSize=256m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2
+
+jobs:
+  apk:
+    name: Build arm64 APK (debug-signed)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Read the version name
+        id: version
+        env:
+          FROM_INPUT: ${{ inputs.version }}
+        run: |
+          name="${FROM_INPUT#v}"
+          [ -n "$name" ] || { echo 'No version name' >&2; exit 1; }
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # ci.yml parity. runtime/build-runtime.sh fetches its own pinned x64
+      # Node for the host npm trees (host_npm), so this is for parity only.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      # Same resolution as tooling/setup-toolchain.sh: the NDK and compileSdk
+      # versions are whatever this Flutter's Gradle plugin defaults to.
+      - name: Resolve Android SDK versions from Flutter
+        run: |
+          set -euo pipefail
+          gradle_ext=$(find "$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main" -name 'FlutterExtension.*' -print -quit)
+          ndk_version=$(grep -oE 'ndkVersion[^"]*"[0-9.]+"' "$gradle_ext" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+          compile_sdk=$(grep -oE 'compileSdkVersion[^0-9]*[0-9]+' "$gradle_ext" | grep -oE '[0-9]+$' | head -1)
+          [ -n "$ndk_version" ] || { echo 'Could not resolve the Flutter NDK version' >&2; exit 1; }
+          echo "NDK_VERSION=$ndk_version" >> "$GITHUB_ENV"
+          echo "COMPILE_SDK=${compile_sdk:-36}" >> "$GITHUB_ENV"
+          echo "Flutter defaults: compileSdk=${compile_sdk:-36} ndk=$ndk_version"
+
+      - name: Install Android SDK packages
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$sdkmanager" ] || sdkmanager="$(command -v sdkmanager)"
+          yes | "$sdkmanager" --sdk_root="$sdk_root" --licenses >/dev/null || true
+          # Same packages as tooling/setup-toolchain.sh, minus emulator/image.
+          "$sdkmanager" --sdk_root="$sdk_root" \
+            "platform-tools" "platforms;android-${COMPILE_SDK}" "build-tools;${COMPILE_SDK}.0.0" \
+            "ndk;${NDK_VERSION}" "cmake;3.22.1"
+          flutter config --no-analytics --android-sdk "$sdk_root" --jdk-dir "$JAVA_HOME" >/dev/null
+
+      - name: Cache pub packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ runner.arch }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('app/pubspec.lock', 'packages/*/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-${{ runner.arch }}-${{ env.FLUTTER_VERSION }}-
+
+      # gen-l10n is explicit preparation (ci.yml runtime job): merge with the
+      # pt locale opted in, then generate. Output stays runner-local.
+      - name: Pub get, local.properties and localization generation
+        working-directory: app
+        run: |
+          flutter pub get --enforce-lockfile
+          printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+          python3 tool/l10n_merge.py --locale pt --no-gen
+          flutter gen-l10n
+
+      - name: Restore the runtime download cache
+        id: runtime-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runtime/.cache
+          key: runtime-downloads-fork-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
+          restore-keys: runtime-downloads-fork-v1-
+
+      - name: Build the arm64 runtime
+        run: bash runtime/build-runtime.sh arm64-v8a
+
+      - name: Save the runtime download cache
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runtime/.cache
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+
+      # v1 is debug-signed on purpose: no key.properties in the checkout, so
+      # the release build falls back to the debug key (build.gradle.kts).
+      # --no-companion: the licensed companion pack is not available here.
+      - name: Build the arm64 APK (debug-signed, no companion pack)
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: |
+          rm -f app/android/key.properties
+          tooling/build-apk.sh --no-companion --keep-daemon --build-name "$VERSION_NAME"
+
+      - name: Rename to the release asset name and checksum
+        id: assets
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          out=app/build/app/outputs/flutter-apk
+          rm -f "$out"/dsh-go-*.apk "$out/SHA256SUMS"
+          release_apk="dsh-go-$VERSION_NAME-arm64.apk"
+          mv "$out/app-arm64-release.apk" "$out/$release_apk"
+          (cd "$out" && sha256sum "$release_apk" > SHA256SUMS)
+          {
+            echo "release=$release_apk"
+            echo "out=$out"
+          } >> "$GITHUB_OUTPUT"
+          cat "$out/SHA256SUMS"
+
+      - name: Keep the APK as a run artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apk-${{ steps.version.outputs.name }}
+          path: |
+            ${{ steps.assets.outputs.out }}/dsh-go-*.apk
+            ${{ steps.assets.outputs.out }}/SHA256SUMS
+          retention-days: 14
