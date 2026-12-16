@@ -78,9 +78,65 @@ body > [class*="_overlay"] {
 /* ── Drawer layout: one column, the sidebar a drawer ──────────────────────── */
 
 /* DSH 0.2.2 on, below 768px: the official drawer (data-sidebar-drawer on the
-   frame) in place of the one below. DeiviCel keeps the official opener button
-   and clearance (--dsh-frame-leading-clearance = 48px from the DSH CSS); no
-   app-provided floating buttons cover it. */
+   frame) in place of the one below. DeiviCel keeps the official opener button;
+   no app-provided floating buttons cover it. */
+/* Toque confortável no opener oficial e nos toggles do sidebar do DS Bot.
+   O DS Bot substitui o drawer oficial por uma rail fixa (fora de #root) e
+   posiciona o .bt-title-toggle em top:8px do viewport — sem o inset do host
+   ele fica atrás da barra de status. Aqui os dois toggles ficam abaixo da
+   safe area, com 44×44px e ícone 22px; a folga do header cresce para 64px. */
+:root[data-dsh-app-layout="drawer"] [data-slot="root"] > [class*="_frame"][data-sidebar-drawer] {
+  --dsh-frame-leading-clearance: 64px !important;
+}
+:root[data-dsh-app-layout="drawer"] [data-slot="root"] > [class*="_frame"][data-sidebar-drawer] [class*="_leadingSeat"] {
+  top: 6px !important;
+  left: 12px !important;
+}
+:root[data-dsh-app-layout="drawer"] [data-sidebar-opener] {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 12px !important;
+  color: var(--dsw-alias-label-primary) !important;
+  background: var(--dsw-alias-interactive-bg-hover, rgba(127, 127, 127, 0.12)) !important;
+}
+:root[data-dsh-app-layout="drawer"] [data-sidebar-opener] svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-title-toggle {
+  top: calc(max(var(--dsh-app-inset-top, 0px), env(safe-area-inset-top, 0px)) + 6px) !important;
+  left: 12px !important;
+  width: 44px !important;
+  height: 44px !important;
+  z-index: 60 !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-title-toggle svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-leftcol[data-left="rail"] {
+  padding-top: calc(max(var(--dsh-app-inset-top, 0px), env(safe-area-inset-top, 0px)) + 12px) !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-rail-top .bt-round,
+:root[data-dsh-app-layout="drawer"] .bt-leftcol-foot-rail > :is(.bt-round, .bt-account) {
+  width: 44px !important;
+  height: 44px !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-rail-top > .bt-round svg,
+:root[data-dsh-app-layout="drawer"] .bt-leftcol-foot-rail > :is(.bt-round, .bt-account) svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-side-top .bt-round.bt-side-collapse {
+  width: 44px !important;
+  height: 44px !important;
+}
+:root[data-dsh-app-layout="drawer"] .bt-side-top .bt-round.bt-side-collapse svg {
+  width: 22px !important;
+  height: 22px !important;
+}
 /* Edge to edge like the app's own: it and its scrim run under the status bar
    and the gesture bar, its content starts clear of them (below). */
 :root[data-dsh-app-layout="drawer"] [data-slot="root"] > [class*="_frame"][data-sidebar-drawer] > [class*="_sidebarCol"],
