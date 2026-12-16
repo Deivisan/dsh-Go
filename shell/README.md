@@ -167,6 +167,35 @@ provider próprio `host/deivicel-tts.mjs`:
   com VAD/streaming exigiria provider STT streaming (ex.: Cartesia WS `ink-2`
   ou ElevenLabs Scribe realtime) + plugin cliente novo.
 
+### Sem DeepSeek original (perspectiva DeiviCel)
+
+`shell/host/install-dsh-deepseek-free.sh` (idempotente, backup em
+`~/.dsh/backups/deepseek-free-<TS>/`) desliga no perfil `web` tudo que falava
+com a API/conta original da DeepSeek e liga a busca própria:
+
+- **DSH Web:** `disabled: true` em `deepseek-account`, `deepseek-auth`,
+  `llm-deepseek`, `llm-deepseek-account`, `web-search-deepseek`,
+  `web-deepseek-api`, `speech-to-text-deepseek`, `text-to-speech-deepseek`,
+  `deepseek-chat-import`, `ui-settings-account`, `ui-account-notifications`,
+  `ui-brand-official`, `deepseek-llm-api-extensions`, `session-log-deepseek`,
+  `plugin-package-inventory-deepseek`. `speech-to-text.autoOrder` fica só
+  `[groq-whisper]` e `text-to-speech` só `cartesia-tts`.
+- **Busca do DSH (`ctx.web`):** `web.searchProvider: deivicel` +
+  `plugins/deivicel-websearch.mjs` (`shell/host/deivicel-websearch.mjs`) —
+  cascata **Exa → Tavily → Firecrawl** com `EXA_API_KEY`, `TAVILY_API_KEY`,
+  `FIRECRAWL_API_KEY` de `~/.secrets/env` (Firecrawl em `/v2/search`); sem
+  DeepSeek. `fetchProvider` segue `auto` (ds-bot/web-fetch).
+- **DS Bot (patch no pacote npm `ds-bot` 0.4.13):** módulo
+  `deepseekServices` removido de `MODULES` (`index.js`, some a página
+  "DeepSeek services", OCR/ASR/TTS DeepSeek e o erro de provider duplicado
+  `deepseek-asr`); `client.js` perde o action `deepseekServices` e as entradas
+  do índice de busca; `provider-presets.js` oculta `deepseek`,
+  `deepseek-official` e `deepseek-account` do "Add a provider" e da grade
+  Popular. **Reaplicar após upgrade do DS Bot.**
+- Continua usando o modelo `opencode-go/deepseek-v4.1-flash` (servido pelo
+  OpenCode Go, sem chave/conta DeepSeek) e o DS Bot cloud OAuth (Google/GitHub/
+  Zhihu, opcional) — não é a API original.
+
 ### Instalação / operação
 
 - **Pilha de voz completa (idempotente):**
@@ -180,6 +209,9 @@ provider próprio `host/deivicel-tts.mjs`:
   define `DSH_PERMISSION_MODE=danger-full-access` por padrão. Todas as 7
   sessões históricas existentes foram migradas para `danger-full-access`/`never`
   (eventos anexados aos logs com backup em `~/.dsh/backups/`).
+- **Sem DeepSeek original (idempotente):** `shell/host/install-dsh-deepseek-free.sh`
+  — rodar depois dos instaladores de voz (ver seção acima) para manter o
+  perfil sem conta/API/voz/busca originais e com a busca DeiviCel.
 - Reiniciar após instalar: matar `$(cat ~/.dsh-web/web.pid)` e rodar
   `shell/host/dsh-web-serve.sh` (regrava `dsh-web.url`; o APK relê no próximo
   start/reload).

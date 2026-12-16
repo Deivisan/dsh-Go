@@ -42,8 +42,6 @@ if 'speech-to-text-groq' not in text:
   config:
     autoOrder:
       - groq-whisper
-      - deepseek-asr
-      - sensevoice-local
     defaultProvider: groq-whisper
     language: pt
 - insert:
