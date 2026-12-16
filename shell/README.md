@@ -65,28 +65,123 @@ debug key, como o APK Flutter do fork).
   breakpoint do drawer com o DSH (768px) e não esconde o opener oficial.
 - Package/applicationId: `io.github.deivisan.deivicel` em `app/build.gradle.kts`.
 
-## Modo voz (STT): Groq Whisper Large V3 Turbo
+## Voz (STT + TTS + Modo conversa)
+
+### STT — Groq Whisper com fallback automático
 
 O DSH Web usa o bundle experimental `@deepseek-ai/dsh-experimental-voice-input-bundle`
 (botão de microfone no compositor) + o provider próprio `groq-whisper`
-(`host/deivicel-stt-groq.mjs`, modelo **`whisper-large-v3-turbo`** na Groq,
-endpoint `/openai/v1/audio/transcriptions`, idioma padrão `pt`).
+(`host/deivicel-stt-groq.mjs`).
 
-- Instalação idempotente no perfil web: `shell/host/install-dsh-stt-groq.sh`
-  (copia o plugin para `~/.dsh/profiles/web/plugins/`, adiciona o bundle em
-  `dsh.profile.bundles` e insere o provider + `defaultProvider: groq-whisper`
-  / `autoOrder: [groq-whisper, deepseek-asr, sensevoice-local]` / `language: pt`
-  no `cordis.patch.yml`).
-- A chave vem de `GROQ_API_KEY` em `~/.secrets/env`, carregada só no processo
-  filho pelo `host/dsh-web-serve.sh` (nunca vai para argv/log).
-- Teste direto do provider (voz sintética espeak-ng, 16 kHz mono PCM16):
-  transcrição OK em ~0,77 s para 6,17 s de áudio; WAV inválido devolve
-  `SpeechTranscriptionError` com `code=invalid-audio`.
-- UI verificada no display virtual (build 26a4f1158): Plugins → **Entrada de
-  voz** habilitada; em detalhes aparece **“Em uso: Reconhecimento na nuvem da
-  Groq Whisper Large V3 Turbo”**, linguagem **português** e status verde
-  “O reconhecimento de fala na nuvem está pronto”. Permissão `RECORD_AUDIO`
-  concedida (durante o uso).
+- **Principal:** Groq Whisper Large V3 Turbo (`/openai/v1/audio/transcriptions`,
+  `GROQ_API_KEY`, idioma padrão `pt`).
+- **Fallback automático** quando a Groq falha (ex.: limite diário de 100
+  requisições → HTTP 429, timeout, 5xx) ou devolve loop degenerado:
+  1. **Cartesia STT batch** `ink-whisper` (`POST /stt`, PCM s16le 16 kHz,
+     `CARTESIA_API_KEY`, `Cartesia-Version: 2026-08-14`);
+  2. **ElevenLabs Scribe** `scribe_v2` (`POST /v1/speech-to-text`,
+     `ELEVENLABS_API_KEY`).
+- **Loop do Whisper** (ex.: “e aí e aí e aí”): `looksDegenerate()` detecta
+  frase curta repetida; tenta fallback e, se ambos falharem, reenvia à Groq
+  com `temperature=0.3`. O texto final recebe `trim()`.
+- **Limites de gravação:** `api-speech-to-text` configurado em **300 s /
+  10 MiB** (antes 120 s / 4 MiB). O WAV canônico de 300 s tem ~9,6 MB. O
+  provider valida `maxDurationSeconds=300` e `maxRequestBytes=24 MiB`.
+- **Por que um áudio longo falhou:** o cliente antigo auto-parava em 120 s e
+  descartava o áudio em erro/limite; além disso o Whisper pode entrar em loop
+  em trechos longos/silenciosos. O áudio antigo perdido não é recuperável;
+  agora os limites foram ampliados, o último WAV é preservado e há fallback.
+- **Testes medidos (frases sintéticas espeak-ng, WAV 16 kHz mono PCM16):**
+  - 135 s (4.320.078 bytes, acima dos dois limites antigos): Groq OK em
+    **1,33 s**, 1.867 chars;
+  - com a cota diária da Groq esgotada (HTTP 429): fallback Cartesia OK em
+    **3,25 s** (4,17 s total), 1.874 chars;
+  - WAV inválido → `SpeechTranscriptionError code=invalid-audio`.
+- **Chaves:** `~/.secrets/env` (`GROQ_API_KEY`, `CARTESIA_API_KEY`,
+  `ELEVENLABS_API_KEY`), carregadas só no processo filho pelo
+  `host/dsh-web-serve.sh` (nunca vão para argv/log).
+- **UI:** Plugins → Entrada de voz habilitada, “Em uso: Reconhecimento na
+  nuvem da Groq Whisper Large V3 Turbo”, português, status verde; `RECORD_AUDIO`
+  concedida.
+
+### Fallback de reenvio do último áudio (patch do cliente de voz)
+
+`host/patch-dsh-voice-client.py` (idempotente, backup `client.js.bak-deivicel`)
+patcheia `@deepseek-ai/dsh-experimental-client-ui-voice-input/lib/client.js`:
+
+- guarda o último WAV gravado (`lastTake`) **antes** de checar tamanho/chamar
+  a transcrição, junto com provider, idioma, seleção do rascunho e texto;
+- em erro/vazio/resultado ruim, a linha de feedback mostra **“Reenviar áudio
+  (2)”**; no compositor ocioso fica um botão compacto de ícone de refresh com
+  tooltip “Reenviar o último áudio gravado (2 restantes)”;
+- máximo de **2 reenvios** por gravação (contador zera em nova gravação; o
+  último áudio é descartado ao trocar de sessão ou recarregar a página);
+- se o rascunho ainda está igual ao que foi inserido, a nova transcrição
+  substitui o texto no lugar; se o usuário editou/enviou, ela fica pendente
+  para inserir com um toque, sem duplicar;
+- verificado no display virtual: gravou, transcreveu, mostrou botão, 1º clique
+  → “Reenviar áudio (1)” (texto único, sem duplicar), 2º clique → botão some.
+
+### TTS — voz de volta do Agente
+
+Bundle oficial `@deepseek-ai/dsh-read-aloud-bundle` habilitado no perfil +
+provider próprio `host/deivicel-tts.mjs`:
+
+- **`cartesia-tts`** (padrão, `defaultProvider: cartesia-tts`, voz
+  **`larissa`**): Cartesia Sonic `sonic-3.5`, `POST /tts/bytes`, streaming
+  PCM s16le mono 24 kHz, `language: pt`; vozes cadastradas: Larissa, Beatriz,
+  Isabella, Rafael, Tiago, Heitor. `CARTESIA_API_KEY`, `Cartesia-Version:
+  2026-08-14`.
+- **`elevenlabs-tts`** (provider alternativo): ElevenLabs Flash v2.5
+  (`eleven_flash_v2_5`), `POST /v1/text-to-speech/{voice}/stream?output_format=pcm_24000`,
+  vozes Sarah, Roger, Laura, George, Alice, Liam; `ELEVENLABS_API_KEY`.
+- O botão de alto-falante aparece sob respostas finalizadas; o cliente usa
+  `AudioContext` PCM 16-bit (24 kHz). Respostas em streaming só são lidas
+  quando finalizam.
+- Teste direto: Cartesia primeiro chunk ~1,78 s / total 2,45 s (176.640 bytes,
+  `sonic-3.5`); ElevenLabs ~0,49 s / total 0,60 s.
+- Teste ponta a ponta no display virtual: toque no alto-falante sob resposta →
+  ícone vira barras animadas e o logcat mostra `AudioTrack.createTrack_l` no
+  processo do WebView; áudio toca (setor de mídia).
+
+### Modo conversa por voz
+
+`host/patch-dsh-read-aloud-auto.py` + o patch do cliente de voz:
+
+- botão de alto-falante compacto no compositor (ao lado do microfone) liga/
+  desliga o modo; estado em `localStorage` `deivicel.voice.conversation` (`1`/`0`),
+  desligado por padrão;
+- **ligado:** ao terminar a transcrição, o texto é inserido e **enviado
+  automaticamente** (`inputActions.submit()`), e quando a resposta finalizada
+  do Agente monta, o read-aloud recebe `window.__deivicelAutoReadPending` e
+  **começa a ler sozinho** (flag em memória, não repete ao recarregar);
+- verificado no display virtual: gravação → transcrição “E aí Não, não é tudo?”
+  enviada sozinha → resposta do Agente finalizada → ícone de leitura animado
+  automaticamente (Cartesia TTS); modo desligado depois do teste.
+- **Limite conhecido:** ainda é turno a turno (um toque para iniciar/parar a
+  gravação). DSH só oferece STT one-shot (sem transcrição parcial em tempo
+  real) e read-aloud só de mensagens finalizadas; escuta contínua hands-free
+  com VAD/streaming exigiria provider STT streaming (ex.: Cartesia WS `ink-2`
+  ou ElevenLabs Scribe realtime) + plugin cliente novo.
+
+### Instalação / operação
+
+- **Pilha de voz completa (idempotente):**
+  `shell/host/install-dsh-voice-deivicel.sh` — instala STT/TTS, bundles
+  voice-input + read-aloud, limites 300 s/10 MiB, configs e patches dos
+  clientes. (O antigo `install-dsh-stt-groq.sh` continua para STT-only.)
+- **Acesso total + YOLO por padrão:** `shell/host/install-dsh-yolo.sh` —
+  `sandbox-policy.mode: danger-full-access`, `approval.policy: never`,
+  `permission.defaultPreset: danger-full-access` (presets read-only/
+  workspace-write/danger-full-access mantidos). `dsh-web-serve.sh` também
+  define `DSH_PERMISSION_MODE=danger-full-access` por padrão. Todas as 7
+  sessões históricas existentes foram migradas para `danger-full-access`/`never`
+  (eventos anexados aos logs com backup em `~/.dsh/backups/`).
+- Reiniciar após instalar: matar `$(cat ~/.dsh-web/web.pid)` e rodar
+  `shell/host/dsh-web-serve.sh` (regrava `dsh-web.url`; o APK relê no próximo
+  start/reload).
+- Se o cache npx do DSH atualizar e sobrescrever `client.js`, rode os dois
+  scripts de patch novamente (ou o instalador completo).
 
 ## Ideias / backlog
 
