@@ -143,7 +143,7 @@ if 'web-search-deivicel' not in text:
     lines = text.splitlines(keepends=True)
 
 text = ''.join(lines)
-if 'sem DeepSeek original' not in text:
+if 'DeiviCel: sem API/conta/voz/busca originais da DeepSeek' not in text:
     text = text.rstrip() + '\n\n# DeiviCel: sem API/conta/voz/busca originais da DeepSeek (ver install-dsh-deepseek-free.sh)\n'
 patch.write_text(text)
 print('cordis.patch.yml atualizado')
