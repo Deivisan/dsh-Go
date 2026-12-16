@@ -1,0 +1,121 @@
+/* DeiviCel AMOLED — tokens do shell DSH Web (paleta dark) em preto puro.
+ * Aplicado pelo stylesheet do DS Bot (Settings -> Appearance -> Custom stylesheet,
+ * prefs.appearance.css) via adoptedStyleSheets; vale para toda a dashboard:
+ * Settings, Plugins, menus, cards, code blocks, composer e chat do DS Bot.
+ * Só age quando o tema escuro do DSH está ativo (body[data-ds-dark-theme]). */
+
+html body[data-ds-dark-theme] {
+  /* Escala neutra azulada: superfícies escuras viram preto/cinza neutro. */
+  --dsw-static-neutral-bluish-950: #000000;
+  --dsw-static-neutral-bluish-900: #000000;
+  --dsw-static-neutral-bluish-875: #050505;
+  --dsw-static-neutral-bluish-850: #0b0b0b;
+  --dsw-static-neutral-bluish-800: #131313;
+  --dsw-static-neutral-bluish-750: #1b1b1b;
+  --dsw-static-neutral-bluish-700: #262626;
+
+  /* Escala neutra (cards, botões, scrollbar). */
+  --dsw-static-neutral-850: #0b0b0b;
+  --dsw-static-neutral-800: #141414;
+  --dsw-static-neutral-700: #222222;
+  --dsw-static-neutral-600: #333333;
+  --dsw-static-neutral-550: #404040;
+
+  /* Fundos principais e camadas. */
+  --dsw-alias-bg-base: #000000;
+  --dsw-alias-bg-document-preview: #000000;
+  --dsw-alias-bg-layer-1: #050505;
+  --dsw-alias-bg-layer-2: #0b0b0b;
+  --dsw-alias-bg-layer-3: #121212;
+  --dsw-alias-bg-overlay: #0f0f0f;
+  --dsw-alias-bg-module-platform: #101010;
+  --dsw-alias-bg-multi-select: #141414;
+  --dsw-alias-bg-skeleton: rgba(255, 255, 255, 0.07);
+
+  /* Cards e superfícies elevadas. */
+  --dsw-alias-card-fill: #090909;
+  --dsw-alias-card-fill-hover: #121212;
+  --dsw-alias-card-tile-fill: rgba(255, 255, 255, 0.05);
+  --dsw-alias-hovercard-bg: #0e0e0e;
+  --dsw-alias-settings-card-fill: #090909;
+  --dsw-alias-settings-card-stroke: rgba(255, 255, 255, 0.10);
+  --dsw-alias-toast-bg: #1a1a1a;
+  --dsw-alias-tooltip-bg: #1a1a1a;
+
+  /* Botões e estados interativos. */
+  --dsw-alias-button-floating-fill: #0b0b0b;
+  --dsw-alias-button-floating-hover: #151515;
+  --dsw-alias-button-elevated-fill: #1a1a1a;
+  --dsw-alias-button-ghost-active-fill: #1c1c1c;
+  --dsw-alias-button-ghost-active-hover: #252525;
+  --dsw-alias-button-primary-dimmed: #1c1c1c;
+  --dsw-alias-button-tool-bar-fill: rgba(38, 38, 38, 0.62);
+  --dsw-alias-button-tool-bar-hover: rgba(52, 52, 52, 0.72);
+  --dsw-alias-button-tool-bar-fill-invisible: rgba(12, 12, 12, 0.36);
+  --dsw-alias-interactive-bg-hover: rgba(255, 255, 255, 0.07);
+  --dsw-alias-interactive-bg-active: rgba(255, 255, 255, 0.13);
+  --dsw-alias-interactive-bg-hover-solid: #161616;
+  --dsw-alias-appearance-selected-fill: #1c1c1c;
+
+  /* Bordas. */
+  --dsw-alias-border-l1: rgba(255, 255, 255, 0.07);
+  --dsw-alias-border-l2: rgba(255, 255, 255, 0.11);
+  --dsw-alias-border-l2-darkmode-thin: rgba(255, 255, 255, 0.08);
+  --dsw-alias-border-l3: rgba(255, 255, 255, 0.15);
+  --dsw-alias-border-l4: rgba(255, 255, 255, 0.19);
+  --dsw-elevation-stroke-color: rgba(255, 255, 255, 0.08);
+
+  /* Markdown, código e citações. */
+  --dsw-alias-markdown-code-block: #050505;
+  --dsw-alias-markdown-code-block-banner: #0d0d0d;
+  --dsw-alias-markdown-code-segment-selected: #131313;
+  --dsw-alias-markdown-code-segment-unselected: #050505;
+  --dsw-alias-markdown-inline-code: #141414;
+  --dsw-alias-markdown-placeholder: #0a0a0a;
+  --dsw-alias-markdown-tag: #0d0d0d;
+  --dsw-alias-markdown-citation: #161616;
+  --dsw-alias-json-tree-hover: rgb(255 255 255 / 5%);
+
+  /* Menus e overlays. */
+  --dsw-menu-surface-fill: rgba(10, 10, 10, 0.92);
+  --dsw-menu-backdrop-filter: blur(18px);
+  --dsw-alias-menu-group-header-fill: rgba(10, 10, 10, 0.96);
+  --dsw-specific-menu: rgba(10, 10, 10, 0.96);
+
+  /* Sidebar / painéis específicos. */
+  --dsw-specific-sidebar-fill: #000000;
+  --dsw-specific-sidebar-nav-item-active: #1b1b1b;
+  --dsw-specific-sidebar-nav-item-active-accent: #131313;
+  --dsw-specific-sidebar-right-flash: #ffffff;
+  --dsw-specific-bubble: #0e0e0e;
+  --dsw-specific-bubble-highlight: #1e1e1e;
+  --dsw-specific-guide-hero: #161616;
+  --dsw-specific-input-major: #000000;
+  --dsw-specific-login-input: #080808;
+  --dsw-specific-selector: #131313;
+  --dsw-specific-tip: #0e0e0e;
+
+  /* Ilustrações (onboarding, empty states). */
+  --dsw-alias-illustration-background: #0b0b0b;
+  --dsw-alias-illustration-backing: #181818;
+  --dsw-alias-illustration-detail: #333333;
+  --dsw-alias-illustration-surface: #262626;
+
+  /* Scrollbar. */
+  --dsw-alias-scrollbar-bg-l1: #1a1a1a;
+  --dsw-alias-scrollbar-bg-l2: #262626;
+  --dsw-alias-scrollbar-hover-l1: #2a2a2a;
+  --dsw-alias-scrollbar-hover-l2: #343434;
+
+  background-color: #000000;
+  color-scheme: dark;
+}
+
+html[data-ds-theme-source='dark'],
+html[data-ds-theme-source='dark'] body {
+  background-color: #000000;
+}
+
+html body[data-ds-dark-theme] #root {
+  background-color: #000000;
+}

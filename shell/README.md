@@ -196,6 +196,30 @@ com a API/conta original da DeepSeek e liga a busca própria:
   OpenCode Go, sem chave/conta DeepSeek) e o DS Bot cloud OAuth (Google/GitHub/
   Zhihu, opcional) — não é a API original.
 
+### Tema AMOLED (dashboard inteira)
+
+`shell/host/install-dsh-amoled.sh` (idempotente, backup em
+`~/.dsh/backups/amoled-<TS>/`) instala o tema **AMOLED** (preto puro):
+
+- **DSH Web (`ui-theme`):** fixa `preference: dark` no `cordis.patch.yml` do
+  perfil e o `patch-dsh-amoled.py` injeta `shell/host/deivicel-amoled.css`
+  dentro do recurso `design-platform.css` do
+  `@deepseek-ai/dsh-client-ui-theme/lib/client.js` (backup
+  `.bak-deivicel-amoled`). Os tokens `--dsw-*` da paleta escura viram
+  preto/cinza neutro (#000 base, camadas #050505/#0b0b0b/#121212, cards
+  #090909, bordas brancas translúcidas) — vale para Settings, Plugins, menus,
+  cards, code blocks, composer e **Classic Agent mode** (mesmo sem o DS Bot).
+  Reaplicar após atualizar o núcleo DSH.
+- **DS Bot:** tema próprio `my-amoled` ("AMOLED", id `my-amoled`) em
+  `prefs.themes`, selecionado em `prefs.theme` (`bg`/`sidebar` #000000,
+  `bubble` #0e0e0e, `card` #070707, `user` #1a1a1a, `text` #f2f2f2, acento
+  #4d6bfe) e o mesmo CSS em `prefs.appearance.css` (Settings → Appearance →
+  Custom stylesheet) como reforço. Aparece na grade de temas do DS Bot;
+  "Restore default appearance" do DS Bot não quebra o shell (o patch do
+  `ui-theme` continua).
+- `html body[data-ds-dark-theme]` garante que o override só age no modo escuro;
+  em Appearance → Light o DSH volta à paleta clara padrão.
+
 ### Instalação / operação
 
 - **Pilha de voz completa (idempotente):**
@@ -212,11 +236,16 @@ com a API/conta original da DeepSeek e liga a busca própria:
 - **Sem DeepSeek original (idempotente):** `shell/host/install-dsh-deepseek-free.sh`
   — rodar depois dos instaladores de voz (ver seção acima) para manter o
   perfil sem conta/API/voz/busca originais e com a busca DeiviCel.
+- **Tema AMOLED (idempotente):** `shell/host/install-dsh-amoled.sh` — fixa
+  `ui-theme` em dark, instala o tema `my-amoled` no DS Bot e patcheia o
+  `ui-theme` do núcleo (`patch-dsh-amoled.py`). Rodar também após update do
+  núcleo DSH.
 - Reiniciar após instalar: matar `$(cat ~/.dsh-web/web.pid)` e rodar
   `shell/host/dsh-web-serve.sh` (regrava `dsh-web.url`; o APK relê no próximo
   start/reload).
-- Se o cache npx do DSH atualizar e sobrescrever `client.js`, rode os dois
-  scripts de patch novamente (ou o instalador completo).
+- Se o cache npx do DSH atualizar e sobrescrever `client.js`, rode os patches
+  novamente (`patch-dsh-voice-client.py`, `patch-dsh-read-aloud-auto.py`,
+  `patch-dsh-amoled.py`) ou os instaladores completos.
 
 ## Ideias / backlog
 
