@@ -220,6 +220,41 @@ com a API/conta original da DeepSeek e liga a busca própria:
 - `html body[data-ds-dark-theme]` garante que o override só age no modo escuro;
   em Appearance → Light o DSH volta à paleta clara padrão.
 
+### CUA Driver no Android (display virtual + cliques)
+
+`shell/host/install-dsh-cua-android.sh` adapta o Cua Driver instalado
+(`~/.local/opt/cua-driver`, v0.69.1) para o rodin usando o display virtual
+Android 12 como monitor virtual:
+
+- `shell/host/deivicel-cua-open.sh` (instalado em
+  `~/.local/bin/cua-driver-mcp-open` e `...-deivi`) garante:
+  - `Xvfb :97` 1280×1600 + `openbox` (root);
+  - janela scrcpy `Android CUA` espelhando o display virtual 12 em 610×1356
+    (metade de 1220×2712) com `LIBGL_ALWAYS_SOFTWARE=1`;
+  - um daemon `cua-driver serve` por uid (root para o OpenCode; deivi para o
+    DSH — o cua-driver rejeita conexões de outro uid). Os dois compartilham o
+    Xvfb e a janela `Android CUA`.
+- **OpenCode:** o MCP `cua_driver` (`cua-driver-mcp-open`) enxerga a janela
+  `Android CUA` em `list_windows`; `get_window_state` captura o screenshot
+  (610×1356) e `run_steps`/`click`/`type_text` com
+  `delivery_mode:"foreground"` controlam o display 12 via XTest + scrcpy (o
+  SDL do scrcpy ignora o modo `background`/XSendEvent).
+- **DSH/Chief:** linha `mcp-server-cua-driver` no bloco `insert` do
+  `cordis.patch.yml` (`@deepseek-ai/dsh-mcp-manager/server`, serverName
+  `cua_driver`, `toolLoading: on-demand`, comando
+  `cua-driver-mcp-open-deivi`) expõe as ferramentas como
+  `mcp__cua_driver__*` (carregar com `mcp__cua_driver__load_tools`).
+  `dsh-web-serve.sh` chama o wrapper root `--ensure` antes de subir o DSH.
+  Nota de uso gravada em `~/.dsh/bot/workspace/AGENTS.md`
+  (`<!-- DEIVICEL-CUA-ANDROID -->`).
+- O display físico (id 0) nunca é exposto nem tocado. Pré-requisito: display
+  virtual 12 ativo (VirtualDisplay-MCP `vd_start`). Validado no rodin: clique
+  no toggle da sidebar em `(31,79)` da janela colapsou/expandiu o DS Bot no
+  display 12 pelos daemons root e deivi; `type_text` abriu o IME e escreveu
+  no composer.
+- `cua-driver-mcp-open [--ensure]`: `--ensure` só sobe/verifica Xvfb, openbox,
+  janela scrcpy e o daemon do uid atual.
+
 ### Instalação / operação
 
 - **Pilha de voz completa (idempotente):**
@@ -240,6 +275,11 @@ com a API/conta original da DeepSeek e liga a busca própria:
   `ui-theme` em dark, instala o tema `my-amoled` no DS Bot e patcheia o
   `ui-theme` do núcleo (`patch-dsh-amoled.py`). Rodar também após update do
   núcleo DSH.
+- **CUA Driver Android (idempotente):** `shell/host/install-dsh-cua-android.sh`
+  — instala os wrappers `cua-driver-mcp-open{,-deivi}`, libera o binário
+  `cua-driver` para o deivi, adiciona o servidor MCP `cua_driver` ao perfil e
+  grava a nota CUA no `AGENTS.md` do workspace. `dsh-web-serve.sh` garante o
+  ambiente `--ensure` do root ao subir o DSH.
 - Reiniciar após instalar: matar `$(cat ~/.dsh-web/web.pid)` e rodar
   `shell/host/dsh-web-serve.sh` (regrava `dsh-web.url`; o APK relê no próximo
   start/reload).

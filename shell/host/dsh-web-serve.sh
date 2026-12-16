@@ -28,6 +28,11 @@ fi
 
 if [ "$running" -eq 0 ]; then
   rm -f "$PIDFILE"
+  # Garante o ambiente CUA Driver (Xvfb :97 + janela scrcpy "Android CUA" do
+  # display virtual 12 + daemon root) para o DSH/Chief usar as ferramentas MCP.
+  if [ -x "/home/${DSH_USER}/.local/bin/cua-driver-mcp-open" ]; then
+    "/home/${DSH_USER}/.local/bin/cua-driver-mcp-open" --ensure >/dev/null 2>&1 || true
+  fi
   : > "$LOG"
   mkdir -p "/home/${DSH_USER}/.cache/tmp"
   chown "${DSH_USER}:${DSH_USER}" "/home/${DSH_USER}/.cache" "/home/${DSH_USER}/.cache/tmp" 2>/dev/null || true
