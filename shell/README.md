@@ -20,8 +20,11 @@ editável em `assets/web/visual.css` + `visual.js`.
 - **Visual:** splash com logo pulsante; a página do DSH Web aparece no visual
   padrão dele, **sem molduras, brilhos ou botões injetados**. A barra lateral
   usa o opener e o drawer oficiais do DSH Web (`[data-sidebar-opener]` /
-  `data-sidebar-drawer`). `visual.css`/`visual.js` continuam editáveis (vazios
-  por padrão, com exemplos comentados; o JS só mantém a sonda de FPS).
+  `data-sidebar-drawer`) com alvo de toque de 44 px; com o DS Bot ativo, a rail
+  e o botão recolher/abrir dele também têm 44 px, ficam abaixo da barra de
+  status e o header do bot (pílula Chief) vira uma linha em fluxo, então o
+  botão nunca cobre mensagens. `visual.css`/`visual.js` continuam editáveis
+  (vazios por padrão, com exemplos comentados; o JS só mantém a sonda de FPS).
 
 ## Backend (host)
 
@@ -211,6 +214,14 @@ provider próprio `host/deivicel-tts.mjs`:
   drawer oficial abre com Plug-ins, Tarefas de automação, Espaços de trabalho e
   histórico de chats, sem sobreposição no logo; fecha tocando no scrim ou com
   back (`step=layer`; depois fecha o app com `step=none`).
+- Sidebar do DS Bot (build 3a085f5f5+CSS, display virtual widthDp=680, inset
+  topo 56,9 px): toggle `.bt-title-toggle` em `(12,63)` 44×44 com ícone 22 px
+  (antes ficava em `top:8px`, atrás da barra de status, com 36 px); rail recolhe
+  em botão 44×44 em `(22,69)`/`(22,121)` conforme o botão de update; header do
+  bot em fluxo `(0,57,680,51)` com pílula Chief 44 px alinhada ao toggle; lista
+  de mensagens começa em y=107 sem sobreposição. Toques reais no display
+  virtual: abrir (61,152) → rail 88 px, centro desloca para x=88; recolher
+  (79,163) → toggle e scroll em x=0 de volta, sem overlap (0 px).
 - **120 Hz reais (tela física, app em foreground):**
   `dumpsys SurfaceFlinger` → display integrado `activeMode id=1`,
   `vsyncRate=120.00 Hz`; `dumpsys display` → `modeId 5`,

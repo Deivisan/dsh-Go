@@ -80,11 +80,14 @@ body > [class*="_overlay"] {
 /* DSH 0.2.2 on, below 768px: the official drawer (data-sidebar-drawer on the
    frame) in place of the one below. DeiviCel keeps the official opener button;
    no app-provided floating buttons cover it. */
-/* Toque confortável no opener oficial e nos toggles do sidebar do DS Bot.
-   O DS Bot substitui o drawer oficial por uma rail fixa (fora de #root) e
-   posiciona o .bt-title-toggle em top:8px do viewport — sem o inset do host
-   ele fica atrás da barra de status. Aqui os dois toggles ficam abaixo da
-   safe area, com 44×44px e ícone 22px; a folga do header cresce para 64px. */
+/* Toque confortável nos openers de sidebar (DS Bot e drawer oficial).
+   O DS Bot substitui o drawer oficial por uma rail fixa fora de #root e
+   posiciona o botão de recolher/abrir (.bt-title-toggle) em top:8px do
+   viewport — sem o inset do host ele fica atrás da barra de status e, com
+   36px, é quase impossível de tocar. Aqui ele fica logo abaixo da safe area,
+   com 44×44px e ícone 22px, alinhado à linha do header do bot (o header
+   vira uma linha em fluxo, então o botão nunca cobre mensagens). A rail, o
+   botão de recolher e o opener oficial do drawer também ganham 44px. */
 :root[data-dsh-app-layout="drawer"] [data-slot="root"] > [class*="_frame"][data-sidebar-drawer] {
   --dsh-frame-leading-clearance: 64px !important;
 }
@@ -129,11 +132,11 @@ body > [class*="_overlay"] {
   width: 22px !important;
   height: 22px !important;
 }
-:root[data-dsh-app-layout="drawer"] .bt-side-top .bt-round.bt-side-collapse {
+:root[data-dsh-app-layout="drawer"] .bt-side-top .bt-round {
   width: 44px !important;
   height: 44px !important;
 }
-:root[data-dsh-app-layout="drawer"] .bt-side-top .bt-round.bt-side-collapse svg {
+:root[data-dsh-app-layout="drawer"] .bt-side-top .bt-round svg {
   width: 22px !important;
   height: 22px !important;
 }
@@ -261,6 +264,27 @@ body > [class*="_overlay"] {
    goes down. */
 :root[data-dsh-app-layout="drawer"][data-dsh-app-compact] [data-slot="conversation.header"] {
   display: none !important;
+}
+
+/* DS Bot mounts its own header row (.bt-head: bot pill and islands) in the
+   conversation header slot. Hiding that slot would hide the bot pill, and
+   DS Bot's DSH-host CSS floats the row over the messages; in the drawer
+   layout keep it as an in-flow row instead: the 44px sidebar toggle sits at
+   its left, the bot pill stays centered, and messages start below both. */
+:root[data-dsh-app-layout="drawer"] [data-slot="conversation.header"]:has(.bt-head) {
+  display: contents !important;
+}
+:root[data-dsh-app-layout="drawer"] [data-slot="conversation.header"] header[class*="_header"]:has(.bt-head) {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  flex: none !important;
+  align-self: stretch !important;
+  width: auto !important;
+}
+:root[data-dsh-app-layout="drawer"] [data-slot="conversation.header"] header[class*="_header"]:has(.bt-head)::before {
+  content: none !important;
 }
 
 /* Touch targets: 28px icon buttons → 40px hit areas. */
